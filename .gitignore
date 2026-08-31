@@ -1,0 +1,52 @@
+# Private authoring workspace is versioned; other TMP content remains local.
+/TMP/*
+!/TMP/course-design-workspace/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+node_modules/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated files
+build/
+dist/
+exports/
+**/exports/
+*.log
+*.tmp
+*.temp
+
+# Local models and large runtime data
+models/
+**/models/
+.ollama/
+ollama-data/
+
+# Local caches and downloaded artifacts
+.cache/
+cache/
+downloads/

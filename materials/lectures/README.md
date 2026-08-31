@@ -1,0 +1,11 @@
+# Лекції та виконувані приклади
+
+У цьому репозиторії доступні перевірені студентські матеріали тем 1–3. Наступні теми з’являтимуться через оновлення репозиторію після навчальної перевірки.
+
+| № | Тема |
+|---:|---|
+| 1 | [Від проблеми до AI-рішення](lt01-introduction-and-ai-solution-choice/README.md) |
+| 2 | [LLM як програмна залежність](lt02-llm-contract-prompt-context-and-evals/README.md) |
+| 3 | [Розробка на основі специфікацій та AI-assisted engineering](lt03-specification-driven-ai-assisted-engineering/README.md) |
+
+Перед запуском notebook виконайте [налаштування середовища](../setup/environment-setup.md). Live cells роблять справжні model calls; перевіряйте provider, model і можливу вартість. Якщо платний доступ недоступний, дотримуйтеся вказаного в матеріалі Ollama path.

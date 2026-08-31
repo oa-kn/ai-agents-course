@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="650" viewBox="0 0 1600 650" role="img" aria-labelledby="title desc">
+  <title id="title">Спектр мінімально достатніх AI-рішень</title>
+  <desc id="desc">Чотири рівні: deterministic rules, bounded LLM call, workflow, bounded agent. Праворуч зростають гнучкість і burden перевірки.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><path d="M0 0 L14 7 L0 14 Z" fill="#475569"/></marker>
+    <style>.t{font:700 42px system-ui,sans-serif;fill:#0f172a}.s{font:400 22px system-ui,sans-serif;fill:#475569}.h{font:700 27px system-ui,sans-serif;fill:#fff}.b{font:400 19px system-ui,sans-serif;fill:#fff}.cap{font:700 22px system-ui,sans-serif;fill:#0f172a}.note{font:600 20px system-ui,sans-serif;fill:#7c2d12}</style>
+  </defs>
+  <rect width="1600" height="650" fill="#f8fafc"/>
+  <text x="80" y="72" class="t">Не «просте → розумне», а «достатнє → обґрунтовано складніше»</text>
+  <text x="80" y="112" class="s">Рухайтеся праворуч лише коли requirements і evidence показують потребу</text>
+  <g transform="translate(80 190)"><rect width="330" height="235" rx="24" fill="#2563eb"/><text x="165" y="62" text-anchor="middle" class="h">Rules</text><text x="35" y="112" class="b">• відомі умови</text><text x="35" y="148" class="b">• repeatable output</text><text x="35" y="184" class="b">• низька вартість</text></g>
+  <g transform="translate(450 190)"><rect width="330" height="235" rx="24" fill="#7c3aed"/><text x="165" y="62" text-anchor="middle" class="h">Bounded LLM</text><text x="35" y="112" class="b">• semantic variation</text><text x="35" y="148" class="b">• один вузький call</text><text x="35" y="184" class="b">• validation потрібна</text></g>
+  <g transform="translate(820 190)"><rect width="330" height="235" rx="24" fill="#0f766e"/><text x="165" y="62" text-anchor="middle" class="h">Workflow</text><text x="35" y="112" class="b">• явні кроки</text><text x="35" y="148" class="b">• state + transitions</text><text x="35" y="184" class="b">• recovery path</text></g>
+  <g transform="translate(1190 190)"><rect width="330" height="235" rx="24" fill="#c2410c"/><text x="165" y="62" text-anchor="middle" class="h">Bounded agent</text><text x="35" y="108" class="b">• вибір tool/action</text><text x="35" y="142" class="b">• permissions + approval</text><text x="35" y="176" class="b">• високий burden</text><text x="58" y="206" class="b">перевірки</text></g>
+  <path d="M110 495 H1480" stroke="#475569" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="110" y="545" class="cap">Зростає semantic flexibility</text>
+  <text x="1490" y="545" text-anchor="end" class="cap">Зростає uncertainty, cost і verification burden</text>
+  <text x="800" y="605" text-anchor="middle" class="note">Найкраще рішення — найлівіше, яке виконує вимоги й проходить перевірку</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+  <title id="title">Мінімальний mental model LLM як програмної залежності</title>
+  <desc id="desc">Input перетворюється на tokens і context, модель послідовно генерує tokens, а application окремо перевіряє результат.</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 Z" fill="#475569"/></marker>
+    <style>.h{font:700 34px system-ui,sans-serif;fill:#0f172a}.t{font:650 24px system-ui,sans-serif;fill:#0f172a;text-anchor:middle}.s{font:19px system-ui,sans-serif;fill:#334155;text-anchor:middle}.b{rx:22;stroke-width:4}.p{stroke:#475569;stroke-width:5;fill:none;marker-end:url(#a)}</style>
+  </defs>
+  <rect width="1400" height="620" fill="#f8fafc"/>
+  <text class="h" x="70" y="66">Fluent output не містить вбудованого proof of correctness</text>
+  <rect class="b" x="60" y="155" width="220" height="130" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="t" x="170" y="205">Input</text><text class="s" x="170" y="240">instruction + data</text>
+  <path class="p" d="M280 220 H345"/>
+  <rect class="b" x="350" y="135" width="250" height="170" fill="#ede9fe" stroke="#7c3aed"/>
+  <text class="t" x="475" y="185">Tokens + context</text><text class="s" x="475" y="225">обмежений budget</text><text class="s" x="475" y="260">не database/memory</text>
+  <path class="p" d="M600 220 H665"/>
+  <rect class="b" x="670" y="115" width="330" height="210" fill="#fef3c7" stroke="#d97706"/>
+  <text class="t" x="835" y="165">LLM generation</text><text class="s" x="835" y="205">distribution(next token)</text><text class="s" x="835" y="240">→ token → new context</text><text class="s" x="835" y="275">→ repeat until stop</text>
+  <path class="p" d="M1000 220 H1065"/>
+  <rect class="b" x="1070" y="155" width="270" height="130" fill="#fee2e2" stroke="#dc2626"/>
+  <text class="t" x="1205" y="205">Candidate output</text><text class="s" x="1205" y="240">plausible ≠ accepted</text>
+  <path class="p" d="M1205 285 V390 H900"/>
+  <rect class="b" x="500" y="380" width="620" height="155" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="t" x="810" y="425">Application verification</text>
+  <text class="s" x="810" y="465">schema → consistency → evidence → business/action policy</text>
+  <text class="s" x="810" y="500">accept · retry · fallback · human review</text>
+</svg>
