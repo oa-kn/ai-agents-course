@@ -139,6 +139,8 @@ Agent потрібний не тому, що модель генерує тек�
 
 Один LLM classifier не є агентом. Навіть якщо він «розумний», він не має автономного циклу вибору й виконання інструментів.
 
+Цю межу корисно звірити з практичним формулюванням Sam Bhagwat: direct model call підходить для одноразового перетворення, тоді як agent працює в циклі вибору й виклику інструментів. У LT01 це лише додаткове conceptual source, а не підстава додавати Mastra або інший framework: наш classifier лишається bounded LLM feature, а наступний крок контролює application ([*Principles of Building AI Agents*, ch. 4, printed pp. 15–17](https://mastra.ai/books/principles-of-building-ai-agents)).
+
 ![Спектр рішень від deterministic rules до bounded agent із одночасним зростанням flexibility та verification burden](visuals/custom/solution-spectrum.svg)
 
 *Рисунок 1. Спектр рішень не є шкалою якості: рух праворуч потребує обґрунтування новою вимогою або evidence. Авторська схема курсу.*
@@ -175,19 +177,33 @@ Agent потрібний не тому, що модель генерує тек�
 
 ## 5. Детермінований baseline
 
-Найпростіша реалізація може використовувати keywords:
+Найпростіша реалізація може використовувати keywords. Для теми важливий не весь notebook, а функція, яка реалізує обіцяну межу: один однозначний маршрут або `human_review`.
 
 ```python
 KEYWORD_RULES = {
-    "schedule_access": ["zoom", "розклад", "посилання"],
-    "assignment_deadline": ["до якого числа", "дедлайн", "здати"],
-    "technical_problem": ["помилка", "не працює", "error"],
-    "grading": ["бал", "оцінк"],
-    "administrative": ["довідк", "заяв"],
+    "schedule_access": ["zoom", "посилання", "розклад"],
+    "assignment_deadline": ["до якого числа", "дедлайн", "строк", "лабораторн"],
+    "technical_problem": ["помилка", "не працює", "error", "500"],
+    "grading": ["балів", "оцінк", "feedback"],
+    "administrative": ["довідк", "деканат", "наказ"],
 }
+
+def classify_with_rules(message):
+    normalized = message.lower()
+    matches = [
+        label
+        for label, words in KEYWORD_RULES.items()
+        if any(word in normalized for word in words)
+    ]
+    return matches[0] if len(matches) == 1 else "human_review"
 ```
 
-Цей baseline успішно обробить багато очевидних повідомлень. Він швидкий, локальний, безкоштовний і відтворюваний. Якщо category не знайдено, система повертає `human_review`.
+`normalized` робить порівняння незалежним від регістру. `any(...)` шукає хоча б один keyword для кожної категорії. Умова `len(matches) == 1` не дозволяє вибрати маршрут при нулі або конфлікті збігів: обидва стани повертають `human_review`. Цей baseline успішно обробить багато очевидних повідомлень. Він швидкий, локальний, безкоштовний і відтворюваний.
+
+```text
+C01 → schedule_access
+C03 → human_review
+```
 
 Саме C03 показує важливу прогалину. Фраза «кнопка нічого не робить» описує технічну проблему, але не містить слів `помилка`, `не працює` чи `error`. Людина легко розуміє сенс, а буквальний keyword classifier може повернути `human_review`.
 
@@ -218,6 +234,18 @@ Python application
 - **Runtime/application checks** — код, який перевіряє result і контролює подальшу дію.
 
 В OpenAI Python SDK `response.output_text` є зручною властивістю, яка збирає текстові частини відповіді; це не весь response і не доказ правильності результату. Саме видима межа між model proposal та application checks робить приклад інженерним, а не лише демонстраційним.
+
+Найкоротший live-виклик із Notebook 1 такий:
+
+```python
+response = openai_client.responses.create(
+    model=MODEL,
+    input=messages,
+)
+response.output_text
+```
+
+`model` фіксує модель, для якої ми описуємо evidence, а `input` передає сформований Python-список повідомлень. Result — текстова пропозиція моделі. Якщо live-виклик не запускався через відсутню конфігурацію або доступ, результатом є чесний `not_run`/`skipped`, а не наперед підготовлений текст. Навіть успішний текст не є рішенням застосунку: йому ще потрібні перевірка формату, дозволених значень і продуктова policy.
 
 Основний навчальний шлях використовує OpenAI, але синтаксис і залежність від provider мають бути видимими. Тому Notebook 1 окремо показує Ollama як локальний шлях без оплати API, `openrouter/free` як безкоштовний low-volume router із мінливою моделлю та rate limits, а також `deepseek-v4-flash` через окремий бюджетний DeepSeek API. У кожному прикладі явно задані provider, model ID, endpoint і джерело ключа; жоден підготовлений текст не подається як відповідь LLM.
 
@@ -251,6 +279,26 @@ rules result
 LLM result
 correct / incorrect / review
 ```
+
+У Notebook 2 живий виклик повертає JSON, який application одразу перетворює на дані для порівняння:
+
+```python
+response = client.chat.completions.create(
+    model=MODEL,
+    messages=[{"role": "user", "content": prompt}],
+    response_format={"type": "json_object"},
+)
+payload = json.loads(response.choices[0].message.content or "{}")
+allowed_case_ids = {case["id"] for case in CASES}
+llm_results = {
+    item.get("id"): item.get("label")
+    for item in payload.get("decisions", [])
+    if item.get("id") in allowed_case_ids
+    and item.get("label") in ALLOWED_LABELS
+}
+```
+
+`response_format` обмежує форму transport-відповіді JSON-об’єктом, але не робить label правильним. `json.loads(...)` переводить текст у Python-дані. Далі `allowed_case_ids` і `ALLOWED_LABELS` лишають лише відомі кейси та дозволені мітки, а `llm_results` створює відповідність case ID і прийнятної пропозиції. Лише після цього можна отримати спостережений output на кшталт `C03 → technical_problem` і порівняти його з expected label. Невідому пару відхиляє application validation; якщо live-виклик не виконався або JSON не пройшов обробку, результат лишається відсутнім/помилковим статусом, а не замінюється правдоподібною відповіддю.
 
 Порівняння має охоплювати кілька dimensions:
 

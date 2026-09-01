@@ -64,6 +64,7 @@
 | LIT-054 | Положення про оцінювання знань здобувачів вищої освіти |
 | LIT-055 | Private Educational Use License |
 | LIT-056 | Sclar et al.: *Quantifying Language Models’ Sensitivity to Spurious Features in Prompt Design* |
+| LIT-057 | Bhagwat: *Principles of Building AI Agents* |
 
 ## Нумерація для програми дисципліни
 
@@ -142,6 +143,7 @@
 13. Wiesinger, J., Marlow, P., Vuskovic, V. [*Agents*](https://cloud.google.com/resources/core-concepts-ai-agents) (Google, 2025) — додатковий conceptual overview моделі, tools та orchestration. Поточні API й продуктові твердження перевіряйте в офіційній документації.
 14. Google Workspace. [*Prompting Guide 101*](https://workspace.google.com/learning/content/gemini-prompt-guide) — історичний, необов’язковий контраст для LT02 між end-user prompting і програмним LLM-контрактом; не є інструкцією з розроблення AI-систем.
 15. Koenigstein, N. [*AI Agents: The Definitive Guide*](https://www.oreilly.com/library/view/ai-agents-the/0642572247775/) (O’Reilly Media, 2026) — додаткове поглиблене читання для LT06–LT08 про state machines, tools, evaluation, security та threat modeling. Використовуйте лише законний доступ через придбання або бібліотеку.
+16. Sam Bhagwat. [*Principles of Building AI Agents*](https://mastra.ai/books/principles-of-building-ai-agents) (Mastra, 3rd edition, 2026) — додаткове читання: межа між одноразовим викликом моделі й агентним циклом, structured output, tools та observability. Це vendor-authored джерело; поточні API й framework-приклади звіряйте з офіційною документацією.
 
 ## Інституційний та освітній контекст
 
