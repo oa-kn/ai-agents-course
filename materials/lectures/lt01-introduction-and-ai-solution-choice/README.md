@@ -1,5 +1,11 @@
 # Тема 1. Від проблеми до AI-рішення
 
+## Доступ до заняття
+
+- Zoom і розклад: https://edutrack.kleban.page/timetable
+- Moodle: https://moodle.oa.edu.ua/course/view.php?id=3003 — код доступу: `Agents`
+- Google Chat: https://chat.google.com/room/AAQAWGJKlNk?cls=1
+
 Почніть з [тексту лекції](LECTURE_TEXT.md), потім виконайте [консолідований матеріал студента](STUDENT_HANDOUT.md) і notebooks у порядку `01` → `02`.
 
 Перед першим запуском виконайте [налаштування середовища](../../setup/environment-setup.md). Не додавайте API keys у code, output, commits або чат.

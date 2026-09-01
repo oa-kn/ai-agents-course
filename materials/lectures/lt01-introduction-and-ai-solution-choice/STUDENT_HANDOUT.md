@@ -1,5 +1,13 @@
 # LT01 — матеріал для самостійного опрацювання
 
+## Доступ до заняття
+
+- Zoom і актуальний розклад: https://edutrack.kleban.page/timetable
+- Moodle: https://moodle.oa.edu.ua/course/view.php?id=3003 — код доступу: `Agents`
+- Google Chat: https://chat.google.com/room/AAQAWGJKlNk?cls=1
+
+Повні URL наведено навмисно, щоб їх можна було скопіювати навіть поза Markdown-переглядачем.
+
 ## Від проблеми до AI-рішення: problem framing і minimum-sufficient architecture
 
 ### Результат заняття
@@ -89,21 +97,25 @@ bounded problem
 
 Усі завдання формативні: вони допомагають перевірити міркування, а не оцінюються. Працюйте самостійно або в парі; короткий результат можна подати в чаті чи зберегти в notebook.
 
-### 1. Карта сигналів — 3 хв
+### 1. Notebook 1: прогноз першого виклику — 2 хв
 
-Для C01–C06 позначте підставу рішення: **keyword**, **meaning** або **insufficient context**. Для C06 одним реченням поясніть, чому безпечнішим є `human_review`.
+Перед `Restart Kernel → Run All` у `01_first_llm_call.ipynb` запишіть очікуваний зміст відповіді й дві умови, яких ще не доводить успішний API response. Після запуску зафіксуйте provider, model, observed status/output і одну limitation. Успіх: ви відрізняєте доступність сервісу від придатності результату. Recovery: якщо provider недоступний, запишіть error category і скористайтеся документованою альтернативою або deterministic evidence.
 
-### 2. Прогноз перед кодом — 3 хв
+### 2. Notebook 2: прогноз C01, C03 і C06 — 3 хв
 
-До запуску `02_rules_vs_llm.ipynb` передбачте strongest keyword case, semantic gap і результат, який не можна назвати успіхом лише тому, що код повернув label. Після запуску зафіксуйте один збіг або розбіжність із таблицею.
+До запуску `02_rules_vs_llm.ipynb` заповніть `rules prediction / LLM hypothesis / safe fallback`. Після запуску знайдіть одну збіжність, одну semantic gap і одну межу автоматизації. Очікуваний evidence: C01 показує силу rules, C03 — прогалину literal keyword, C06 — потребу зупинитися на `human_review`.
 
-### 3. Мінімально достатнє рішення — 5 хв
+### 3. Порівняння однакових кейсів — 3 хв
 
-Для C01–C06 виберіть `rules` або `bounded LLM call` і заповніть Mini Decision Brief. Окремо назвіть наслідок помилкового route та спостережувану умову, яка має зупинити автоматизацію. `Workflow` чи `agent` називайте лише якщо можете вказати потрібний state, дозволену action/tool і спосіб перевірки.
+Для C01–C06 порівняйте `expected label / rules result / LLM proposal / validated result`. Одним реченням поясніть, що LLM додала для C03 і чого вона не виправила для C06. Не робіть загального висновку про всі задачі з одного case set.
 
 ### 4. Failure policy — 2 хв
 
-Якщо provider недоступний, запишіть policy «якщо …, то …»: коли можна повернути результат rules, а коли потрібні `human_review` або явна недоступність. Trigger має бути спостережуваним: наприклад, `даних недостатньо`, `label не входить до allowed set`, `validation failed` або `provider unavailable і rules не покривають case`. Не використовуйте нечітке «якщо модель не впевнена», якщо система цю ознаку не вимірює, і не вигадуйте route без evidence.
+Якщо provider недоступний або output не входить до allowlist, запишіть policy «якщо …, то …»: коли можна повернути результат rules, а коли потрібні `human_review` або явна недоступність. Trigger має бути спостережуваним: `даних недостатньо`, `label не входить до allowed set`, `validation failed` або `provider unavailable і rules не покривають case`.
+
+### 5. Рішення для команди — 4 хв
+
+Для C01–C06 сформулюйте backlog item, acceptance criteria, missing evidence і revisit trigger, а потім заповніть Mini Decision Brief нижче. Окремо назвіть наслідок помилкового route, спостережувану умову human review і fallback. `Workflow` чи `agent` називайте лише якщо можете вказати потрібний state, дозволену action/tool і спосіб перевірки.
 
 ## Короткий глосарій
 
@@ -122,16 +134,17 @@ bounded problem
 
 Заповніть після демонстрації:
 
-1. **Problem:** ______________________________________________
+1. **Backlog item / потрібна поведінка:** ______________________
 2. **User, context / success і negative conditions:** _________
 3. **Where baseline fails:** _________________________________
 4. **Minimum solution:** _____________________________________
-5. **Evidence:** _____________________________________________
-6. **Failure consequence:** __________________________________
-7. **Human-review trigger:** _________________________________
-8. **Fallback / response:** __________________________________
+5. **Acceptance criteria та evidence:** _______________________
+6. **Missing evidence:** _____________________________________
+7. **Failure consequence:** __________________________________
+8. **Human-review trigger і fallback / response:** ____________
+9. **Revisit trigger:** ______________________________________
 
-`Failure consequence` відповідає на питання «якої шкоди завдасть помилка?». `Human-review trigger` — це конкретна умова, яку application може побачити й перевірити. `Fallback / response` визначає, що система робить після цієї умови.
+`Failure consequence` відповідає на питання «якої шкоди завдасть помилка?». `Human-review trigger` — це конкретна умова, яку application може побачити й перевірити. `Fallback / response` визначає, що система робить після цієї умови. `Missing evidence` чесно називає, чого ще не довели cases або запуск. `Revisit trigger` визначає вимірювану зміну, після якої команда знову відкриває рішення.
 
 ## Самостійне відтворення notebooks
 
