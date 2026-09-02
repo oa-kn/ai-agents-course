@@ -172,6 +172,59 @@ python -X utf8 -m unittest discover -s tests -v
 
 ## Формативна практична частина
 
+### Практика з GitHub Spec Kit у VS Code
+
+Виконайте цю практику в **окремому новому Git-репозиторії**, а не в репозиторії курсу. Мета — створити малу AI-enabled функцію за специфікацією, а не побудувати агента чи реальний сервіс.
+
+**Мала задача:** Python-функція `route_request(text, proposed_category)` отримує текст звернення та AI-proposal з категорією. Якщо текст містить явну апеляцію, вона повертає `human_review` і `decision_source=application_policy`; звичайне запитання про пояснення оцінки зберігає `grading`.
+
+**Non-goals (поза межами):** OpenAI API, ключі, `.env`, база даних, UI, tool calling, MCP, мережеві запити та багатомовна класифікація.
+
+#### Налаштування у VS Code
+
+1. Встановіть VS Code, Git, Python 3.11+ та `uv`; у VS Code додайте розширення Python.
+2. Відкрийте **Terminal → New Terminal** і виконайте:
+
+```powershell
+uv tool install specify-cli
+mkdir spec-kit-practice
+cd spec-kit-practice
+git init
+uv init --bare
+```
+
+3. Оберіть один agent:
+
+```powershell
+# Codex
+specify init --here --force --non-interactive --integration codex --integration-options="--skills"
+
+# Claude Code — використати замість рядка для Codex
+specify init --here --force --non-interactive --integration claude
+```
+
+4. Перезапустіть agent у цьому каталозі. У Codex використовуйте `$speckit-*`; у Claude Code — `/speckit.*`.
+
+#### Послідовність роботи
+
+1. Один раз виконайте `constitution`: забороніть secrets/network, вимагайте Python standard library, `unittest`, acceptance criteria і tests.
+2. У `specify` вставте мале ТЗ вище. Перевірте, що є два критерії: звичайне питання → `grading`; апеляція → `human_review` із `application_policy`.
+3. Виконайте `clarify`, потім `plan`. У plan вимагайте лише `app.py`, `test_app.py`, `README.md` і pure function без нових бібліотек.
+4. Виконайте `tasks`, перевірте порядок «tests → функція → CLI/README → test run», потім `implement`.
+5. У VS Code перегляньте Diff. Переконайтеся, що policy виконується у Python-коді, а не тільки в тексті AI prompt.
+6. Запустіть `converge`, після чого виконайте `python -m unittest -v` у terminal.
+7. Тимчасово приберіть guard для апеляції. Покажіть, що падає test для `human_review`, поверніть guard і повторіть tests.
+
+#### Ваш evidence
+
+- посилання або вміст `spec.md` із 2–4 acceptance criteria і non-goals;
+- `plan.md` та `tasks.md`;
+- короткий diff `app.py` і `test_app.py`;
+- normal test result та один focused failure після mutation;
+- 5–7 речень: що AI зробив, що ви відхилили/перевірили, яке обмеження прикладу й коли рішення треба переглянути.
+
+Не здавайте screenshot однієї зеленої команди як єдиний доказ. Якщо Spec Kit або agent недоступний, вручну створіть ті самі `spec.md`, `plan.md`, `tasks.md`, код і tests: оцінюється traceability, а не доступ до платного інструмента.
+
 Оберіть невелику зміну поведінки у власному або синтетичному Python-проєкті. Зміна не повинна потребувати database, web API, RAG або external side effects.
 
 1. Запишіть request одним абзацом.

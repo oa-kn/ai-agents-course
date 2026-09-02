@@ -20,7 +20,7 @@ AI coding assistant може швидко запропонувати код, т�
 intent → specification → examples → plan → implementation → verification → review → evidence
 ```
 
-Сучасний GitHub Spec Kit використовує близький поділ `Spec → Plan → Tasks → Implement` і створює окремий Markdown artifact на кожній фазі. Для курсу важливий сам принцип — спочатку уточнити intent і критерії, а не обов’язкове використання Spec Kit. [GitHub Spec Kit](https://github.github.com/spec-kit/)
+У LT03 ми використовуємо GitHub Spec Kit як конкретний, але не єдино можливий спосіб пройти цей ланцюг у Codex або Claude Code: `constitution → specify → clarify → plan → tasks → implement → converge`. Kit створює Markdown artifacts для кожної фази й зменшує рутинне написання шаблонів; він не приймає технічних рішень замість людини. Якщо доступу до agent немає, студент вручну створює ті самі specification, plan, tasks, code і tests — оцінюється зв’язок intent → evidence, а не доступ до інструмента. [GitHub Spec Kit](https://github.github.com/spec-kit/)
 
 ### 1.1. Мініагент як міст від LT02 до SDD
 
