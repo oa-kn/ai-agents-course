@@ -4,6 +4,14 @@
 
 **Як перетворити нечіткий запит на малу програмну зміну, правильність якої можна незалежно перевірити?**
 
+## Карта B1–B5
+
+1. **B1 — від запиту до специфікації:** відокремити intent, model proposal та application authority.
+2. **B2 — перевірюваний контракт:** визначити examples, acceptance criteria, non-goals і Verification Matrix.
+3. **B3 — мала application-owned зміна:** перенести правило у справжні files і не покладатися лише на prompt.
+4. **B4 — незалежна перевірка:** звірити diff, виконати tests і test-the-test через mutation.
+5. **B5 — ownership і transfer:** сформулювати verdict, limitation, revisit trigger і повторити метод в іншому domain.
+
 Після теми ви зможете відокремити request від specification і plan, сформулювати observable acceptance criteria, пов’язати criteria з evidence, перевірити proposal через diff і незалежні tests, а також виконати `test-the-test` через контрольовану mutation.
 
 ## Головний ланцюг
@@ -172,13 +180,11 @@ python -X utf8 -m unittest discover -s tests -v
 
 ## Формативна практична частина
 
-### Практика з GitHub Spec Kit у VS Code
+### Transfer-практична: мініагент від issue до specification
 
-Виконайте цю практику в **окремому новому Git-репозиторії**, а не в репозиторії курсу. Мета — створити малу AI-enabled функцію за специфікацією, а не побудувати агента чи реальний сервіс.
+Спочатку виконайте окрему [інструкцію налаштування GitHub Spec Kit для Codex або Claude Code](SPEC_KIT_SETUP.md). Потім відкрийте [practice-starter](practice-starter/README.md) і оберіть інший domain, ніж у викладацькому demo: `bug-report clarifier`, `API-change spec assistant` або `accessibility-fix planner`. Мета — завершити bounded Issue-to-Spec Agent із рівно трьома actions, application-owned двокроковим budget, semantic validator і окремим human approval. Модель не редагує files і не встановлює `approved`.
 
-**Мала задача:** Python-функція `route_request(text, proposed_category)` отримує текст звернення та AI-proposal з категорією. Якщо текст містить явну апеляцію, вона повертає `human_review` і `decision_source=application_policy`; звичайне запитання про пояснення оцінки зберігає `grading`.
-
-**Non-goals (поза межами):** OpenAI API, ключі, `.env`, база даних, UI, tool calling, MCP, мережеві запити та багатомовна класифікація.
+**Non-goals:** готовий production agent, web API, database, RAG, MCP, зовнішні side effects або повна laboratory solution.
 
 #### Налаштування у VS Code
 
@@ -186,7 +192,8 @@ python -X utf8 -m unittest discover -s tests -v
 2. Відкрийте **Terminal → New Terminal** і виконайте:
 
 ```powershell
-uv tool install specify-cli
+uv tool install specify-cli --from git+https://github.com/github/spec-kit.git@v1.0.4
+specify version
 mkdir spec-kit-practice
 cd spec-kit-practice
 git init
@@ -197,7 +204,7 @@ uv init --bare
 
 ```powershell
 # Codex
-specify init --here --force --non-interactive --integration codex --integration-options="--skills"
+specify init --here --force --non-interactive --integration codex
 
 # Claude Code — використати замість рядка для Codex
 specify init --here --force --non-interactive --integration claude
@@ -207,36 +214,23 @@ specify init --here --force --non-interactive --integration claude
 
 #### Послідовність роботи
 
-1. Один раз виконайте `constitution`: забороніть secrets/network, вимагайте Python standard library, `unittest`, acceptance criteria і tests.
-2. У `specify` вставте мале ТЗ вище. Перевірте, що є два критерії: звичайне питання → `grading`; апеляція → `human_review` із `application_policy`.
-3. Виконайте `clarify`, потім `plan`. У plan вимагайте лише `app.py`, `test_app.py`, `README.md` і pure function без нових бібліотек.
-4. Виконайте `tasks`, перевірте порядок «tests → функція → CLI/README → test run», потім `implement`.
-5. У VS Code перегляньте Diff. Переконайтеся, що policy виконується у Python-коді, а не тільки в тексті AI prompt.
-6. Запустіть `converge`, після чого виконайте `python -m unittest -v` у terminal.
-7. Тимчасово приберіть guard для апеляції. Покажіть, що падає test для `human_review`, поверніть guard і повторіть tests.
+1. У B1 створіть specification для обраного domain і зафіксуйте три actions: `ask_clarification`, `draft_specification`, `escalate_to_human`.
+2. У B2 визначте normal, ambiguous та plausible-but-incomplete cases, criteria, non-goals і Verification Matrix.
+3. У B3 реалізуйте TODO в `issue_to_spec/policy.py`: максимум два agent steps; повний draft переходить лише в `awaiting_human_approval`; неповний — у `human_review`.
+4. У B4 додайте focused tests, виконайте suite, внесіть одну intentional mutation і переконайтеся, що потрібний test падає; поверніть accepted state.
+5. У B5 перегляньте diff і заповніть AI Usage & Verification Note з limitation та revisit trigger.
+6. GitHub Spec Kit можна використати для `constitution → specify → clarify → plan → tasks → implement → converge`, але ті самі artifacts дозволено створити вручну.
 
 #### Ваш evidence
 
-- посилання або вміст `spec.md` із 2–4 acceptance criteria і non-goals;
-- `plan.md` та `tasks.md`;
-- короткий diff `app.py` і `test_app.py`;
-- normal test result та один focused failure після mutation;
-- 5–7 речень: що AI зробив, що ви відхилили/перевірили, яке обмеження прикладу й коли рішення треба переглянути.
+- Change Specification із normal/ambiguous/incomplete cases і Verification Matrix;
+- trace переходів state/action/status;
+- короткий diff policy та focused tests;
+- normal result, incomplete-draft result, mutation failure і restored suite;
+- AI Usage & Verification Note або чесне зазначення, що AI не використовувався;
+- технічний verdict: application-owned boundary, limitation і revisit trigger.
 
 Не здавайте screenshot однієї зеленої команди як єдиний доказ. Якщо Spec Kit або agent недоступний, вручну створіть ті самі `spec.md`, `plan.md`, `tasks.md`, код і tests: оцінюється traceability, а не доступ до платного інструмента.
-
-Оберіть невелику зміну поведінки у власному або синтетичному Python-проєкті. Зміна не повинна потребувати database, web API, RAG або external side effects.
-
-1. Запишіть request одним абзацом.
-2. Сформулюйте 2–4 acceptance criteria.
-3. Додайте positive, negative і regression example.
-4. Вкажіть щонайменше два non-goals.
-5. Побудуйте Verification Matrix.
-6. Перед implementation запишіть прогноз, які tests мають бути red.
-7. Реалізуйте малий patch і перегляньте diff.
-8. Виконайте tests.
-9. Внесіть одну intentional mutation і покажіть focused failure.
-10. Поверніть accepted state та напишіть коротку AI Usage & Verification Note або зазначте, що AI не використовувався.
 
 ### Evidence завершення
 

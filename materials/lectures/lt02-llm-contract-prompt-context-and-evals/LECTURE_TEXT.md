@@ -6,6 +6,18 @@
 
 Це повне пояснення теми. На занятті частину матеріалу буде розглянуто швидше, а notebooks допоможуть перевірити ідеї на виконуваних прикладах. Після читання ви маєте розуміти, чому одного успішного LLM-виклику недостатньо для надійної програмної функції.
 
+## Карта заняття
+
+Матеріал розгортається у п’ятьох пов’язаних блоках. Ця карта потрібна не для скорочення тексту до тез, а щоб було видно, яке проміжне рішення готує наступний крок.
+
+| Блок | Контрольне питання | Основний доказ | Перехід |
+|---|---|---|---|
+| 1. Залежність і контракт | Чому успішної відповіді API недостатньо? | lifecycle, чотири gates успіху, versioned contract | від факту варіативності — до явної межі відповідальності |
+| 2. Вхід і перевірений результат | Як відділити правила, дані та машинний результат? | trust boundary, structured output, structural/semantic/policy validation | від одного result — до перевірки конфігурації на cases |
+| 3. Оцінювання зміни | Як довести, що configuration B краща за A? | fixed-case eval, Experiment Card, advisory judge boundary | від локального score — до поведінки при failure |
+| 4. Failure і відновлення | Що робить application, коли accepted result немає? | status taxonomy, bounded retry, fallback, safe trace | від окремих exits — до цілісного evidence package |
+| 5. Evidence і наступна специфікація | Яке свідчення достатнє для наступного інженерного рішення? | contract + cases + validators + failure evidence | від working slice LT02 — до executable specification LT03 |
+
 ## 1. Від переконливої відповіді до програмної поведінки
 
 На першому занятті ми порівняли детерміновані правила, обмежену LLM-функцію, workflow та AI-агента. Тепер припустімо, що обмежена LLM-функція справді потрібна. Наступне питання вже не «чи вміє модель відповісти?», а **«як програмний продукт зрозуміє, що відповідь придатна для подальшої дії?»**
@@ -106,6 +118,8 @@ SDK допомагає з transport, structured-output feature — з части
 Тому lifecycle не завершується після `client.responses.create(...)`. Він завершується лише після application validation і явного рішення: прийняти, повторити в обмежених межах, використати fallback або передати людині.
 
 ![Конвеєр контракту LLM](visuals/custom/llm-contract-pipeline.svg)
+
+Отже, перший блок дає не список «особливостей LLM», а причинний висновок: варіативна зовнішня залежність потребує кількох явних контрактів і application-owned gates. Наступний блок деталізує цю межу на конкретному студентському зверненні: що є правилом, що є даними, яку форму може гарантувати schema і що все одно мусить перевірити application.
 
 ## 3. LLM Integration Contract
 
@@ -422,6 +436,7 @@ Exact label accuracy важлива для routing, але її недостат
 
 - **development cases** — для швидких змін;
 - **held-out/check cases** — для фінального порівняння;
+- **production/incident cases** — майбутні sanitized regressions.
 
 Навіть зміна формату без зміни смислу може змінити результат. Sclar et al. показали значну чутливість досліджених LLM до випадкових особливостей prompt formatting; тому один «вдалий» шаблон або один запуск не підтверджує стабільність конфігурації. Інженерний висновок має містити діапазон перевірених варіантів, точні provider/model/version, незмінний case set і межі перенесення результату [Sclar et al., ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html).
 
@@ -436,9 +451,10 @@ Exact label accuracy важлива для routing, але її недостат
 5. критерії з однозначною правильною відповіддю залишаються детермінованими.
 
 Judge сам є варіативною програмною залежністю: він може віддавати перевагу довшим відповідям, певній позиції в парі або стилю, схожому на власний. Тому його треба калібрувати на прикладах із human/SME labels, міняти порядок candidates, перевіряти adversarial cases і вимірювати agreement. Один ranking не є benchmark і не встановлює істину. У LT02 цей підхід використовується лише як коротке розширення після deterministic evaluation; повний сценарій наведено в [окремому практичному блоці](MODEL_JUDGE_RANKING_EXTENSION.md).
-- **production/incident cases** — майбутні sanitized regressions.
 
 У LT02 ми лише вводимо цю ідею. Повний eval lifecycle розвиватиметься у наступних темах.
+
+Таким чином, evaluation порівнює конфігурації, але не скасовує runtime uncertainty. Навіть configuration, що виграла на fixed cases, може повернути refusal, timeout або schema-valid semantic error. Тому наступний блок переходить від питання «яка конфігурація краща?» до питання «яку явну поведінку має application для кожного неуспішного status?».
 
 ## 8. Failure taxonomy
 
@@ -480,6 +496,8 @@ result_status, latency_ms, attempt
 ```
 
 За потреби додають model/provider identifiers і token usage, але не API key. Для provider exception достатньо безпечних полів на кшталт HTTP `status`, типу помилки та `request_id`; не слід логувати повний error object, headers або request body, бо вони можуть містити sensitive data. Сирий student text або персональні дані не повинні автоматично потрапляти в repository чи демонстраційні logs.
+
+Failure taxonomy, retry policy і safe trace пов’язані однією відповідальністю: application не лише помічає помилку, а й обирає дозволений exit та залишає мінімальне свідчення для відтворення рішення. Це готує останній блок, де окремі contracts, cases і statuses збираються в один evidence package.
 
 ### 10.1. Extended: streaming, usage, caching, Batch API і model routing
 
@@ -528,6 +546,8 @@ Notebook також містить flat cost calculator із цінами в о�
 *Рисунок. Contract, Experiment Card, Eval Card і Failure Table разом утворюють перевірюваний working slice. Авторська схема курсу.*
 
 Це ще не agent і не production integration. Але це основа, без якої agent лише швидше поширюватиме неперевірені model outputs по більшій кількості кроків.
+
+Підсумковий зв’язок важливіший за кількість створених артефактів: contract визначає очікування, cases перевіряють його на прикладах, validators відокремлюють форму від змісту, а failure policy не дозволяє видати помилку за успіх. Саме цю зв’язану систему гарантій LT03 перетворить на явну специфікацію і контрольований процес зміни.
 
 ## 12. Перехід до specification-driven development
 

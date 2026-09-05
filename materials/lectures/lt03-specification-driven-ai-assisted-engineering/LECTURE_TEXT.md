@@ -2,6 +2,14 @@
 
 **English title:** *Specification-Driven Development and AI-Assisted Software Engineering*
 
+## Карта заняття: п’ять блоків однієї зміни
+
+У LT02 ми перевіряли один результат великої мовної моделі. Сьогодні додаємо нову технічну спроможність: перетворювати нечіткий запит на малу зміну коду, для якої людина може показати незалежні докази. Маршрут має п’ять блоків: B1 від запиту до специфікації; B2 від прикладів до критеріїв і Verification Matrix; B3 від model proposal до application-owned policy; B4 від passing tests до test-the-test і review; B5 від evidence до відповідального рішення та перенесення методу в інший domain.
+
+Кожний блок завершується проміжним результатом. B1 дає bounded specification, B2 — перевірюваний контракт, B3 — малу реалізацію з правильною межею повноважень, B4 — незалежну перевірку, B5 — ownership note і умову перегляду рішення. Саме ця послідовність, а не назва інструмента, є основним методом заняття.
+
+## B1. Від результату моделі до специфікації
+
 Центральне питання теми: **як перетворити нечіткий запит на малу програмну зміну, правильність якої можна незалежно перевірити?** Для відповіді простежимо один ланцюг без розривів: `intent → specification → examples → plan → patch → diff → verification → evidence`. Кожний наступний artifact уточнює або перевіряє попередній, але не має права непомітно змінити початковий намір.
 
 ## 1. Від надійного LLM-виклику до контрольованої зміни
@@ -20,7 +28,7 @@ AI coding assistant може швидко запропонувати код, т�
 intent → specification → examples → plan → implementation → verification → review → evidence
 ```
 
-У LT03 ми використовуємо GitHub Spec Kit як конкретний, але не єдино можливий спосіб пройти цей ланцюг у Codex або Claude Code: `constitution → specify → clarify → plan → tasks → implement → converge`. Kit створює Markdown artifacts для кожної фази й зменшує рутинне написання шаблонів; він не приймає технічних рішень замість людини. Якщо доступу до agent немає, студент вручну створює ті самі specification, plan, tasks, code і tests — оцінюється зв’язок intent → evidence, а не доступ до інструмента. [GitHub Spec Kit](https://github.github.com/spec-kit/)
+У LT03 ми використовуємо GitHub Spec Kit як конкретний, але не єдино можливий спосіб пройти цей ланцюг у Codex або Claude Code: `constitution → specify → clarify → plan → tasks → implement → converge`. Kit створює Markdown artifacts для кожної фази й зменшує рутинне написання шаблонів; він не приймає технічних рішень замість людини. Якщо доступу до agent немає, студент вручну створює ті самі specification, plan, tasks, code і tests — оцінюється зв’язок intent → evidence, а не доступ до інструмента. Покроковий setup винесено в [студентську інструкцію](SPEC_KIT_SETUP.md). [GitHub Spec Kit](https://github.github.com/spec-kit/)
 
 ### 1.1. Мініагент як міст від LT02 до SDD
 
@@ -77,6 +85,10 @@ vague issue
 Конкретні зміни у code, tests і документації. Implementation є лише одним можливим способом задовольнити specification. Переконливий patch не має права непомітно переписати intent.
 
 Практична перевірка: якщо artifact уже містить назви функцій і точні рядки коду, але ще не визначає observable outcome, це не specification, а передчасний implementation proposal.
+
+## B2. Специфікація як перевірюваний контракт
+
+Наступні розділи відповідають на питання, як перетворити bounded intent із B1 на спостережувані приклади, критерії та заплановані докази. Результатом B2 буде специфікація, яку можна перенести з notebook у реальні файли без прихованих припущень.
 
 ## 3. Lightweight Change Specification
 
@@ -214,6 +226,10 @@ Specification говорить, що потрібно. Verification Matrix за�
 
 Не кожний criterion перевіряється unit test. Evidence може бути test, eval, type/schema check, manual inspection, security review або runtime observation. Але для кожного важливого criterion повинно бути зрозуміло, хто і як винесе verdict.
 
+## B3. Мала зміна під контролем application
+
+Специфікація вже визначає потрібну поведінку. Тепер перевіримо, чи model proposal змінює саме ту enforcement boundary, якою володіє application, а не лише формулювання prompt.
+
 ## 7. Context package для AI coding assistant
 
 Виклик «зроби це безпечніше» дає AI надто багато свободи. Minimum useful context package для малої зміни містить:
@@ -283,6 +299,10 @@ if policy_name is not None:
 
 У production правила можуть походити з policy engine, database configuration або окремого service. Але відповідальність однакова: mandatory product rule не повинно існувати лише як прохання до probabilistic model.
 
+## B4. Незалежна перевірка зміни
+
+Green tests після власного patch ще не завершують reasoning loop: implementation і generated test можуть поділяти одну помилкову передумову. Тому B4 перевіряє diff, oracle і чутливість suite через intentional mutation.
+
 ## 10. Small change і diff review
 
 Малий patch легше зрозуміти, перевірити й відкотити. Google Engineering Practices рекомендує small changes, оскільки їх швидше й ретельніше review, вони рідше створюють defects і простіші для rollback. [Google Engineering Practices: Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)
@@ -342,6 +362,10 @@ Passing test у такому випадку доводить лише внутр
 Падіння одного потрібного test не доводить повноти suite. Воно дає локальний evidence, що конкретна гарантія observable.
 
 Стандартний Python `unittest` достатній для цієї ранньої теми: він підтримує test cases, fixtures, suites і command-line discovery без зовнішньої залежності. [Python `unittest` documentation](https://docs.python.org/3/library/unittest.html)
+
+## B5. Передача методу й межі доказу
+
+Після виконання tests потрібно сформулювати, що evidence підтримує, чого не доводить і за якої зміни контексту рішення слід переглянути. Цей блок також переносить метод на інший domain у студентській практичній, щоб робота не була простим replay викладацького кейсу.
 
 ## 13. AI Usage & Verification Note
 
