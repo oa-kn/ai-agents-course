@@ -182,11 +182,26 @@ python -X utf8 -m unittest discover -s tests -v
 
 ### Transfer-практична: мініагент від issue до specification
 
-Спочатку виконайте окрему [інструкцію налаштування GitHub Spec Kit для Codex або Claude Code](SPEC_KIT_SETUP.md). Потім відкрийте [practice-starter](practice-starter/README.md) і оберіть інший domain, ніж у викладацькому demo: `bug-report clarifier`, `API-change spec assistant` або `accessibility-fix planner`. Мета — завершити bounded Issue-to-Spec Agent із рівно трьома actions, application-owned двокроковим budget, semantic validator і окремим human approval. Модель не редагує files і не встановлює `approved`.
+Відкрийте [practice-starter](practice-starter/README.md) і оберіть інший domain, ніж у викладацькому demo: `bug-report clarifier`, `API-change spec assistant` або `accessibility-fix planner`. Практика має два маршрути: коротке ядро для заняття та повне самостійне розширення. Модель не редагує files і не встановлює `approved`.
 
 **Non-goals:** готовий production agent, web API, database, RAG, MCP, зовнішні side effects або повна laboratory solution.
 
-#### Налаштування у VS Code
+#### Ядро на занятті — 20–25 хв
+
+Працюйте з уже підготовленим starter; встановлення GitHub Spec Kit не входить у цей timebox.
+
+1. **3 хв:** оберіть domain, прочитайте межі й запустіть smoke test.
+2. **7 хв:** сформулюйте один observable criterion і normal/ambiguous або incomplete case.
+3. **10 хв:** реалізуйте один пов’язаний TODO у `issue_to_spec/policy.py` та один focused test.
+4. **5 хв:** запустіть test, перегляньте focused diff і сформулюйте verdict.
+
+**Evidence:** criterion/case, focused diff, normal або boundary test output і короткий verdict. **Успіх:** criterion простежується до test і code boundary; application зберігає authority; студент пояснює limitation. **Recovery:** якщо implementation не завершено, подайте failing focused test, мінімальний diff або псевдокод і точний next check; import error виправляйте з working directory, а не зміною policy.
+
+#### Повне самостійне розширення — 60–90 хв
+
+Завершіть bounded Issue-to-Spec Agent із рівно трьома actions, application-owned двокроковим budget, semantic validator, окремим human approval і mutation evidence. За бажанням спочатку виконайте [інструкцію налаштування GitHub Spec Kit для Codex або Claude Code](SPEC_KIT_SETUP.md); ті самі artifacts дозволено створити вручну.
+
+#### Налаштування у VS Code для повного маршруту
 
 1. Встановіть VS Code, Git, Python 3.11+ та `uv`; у VS Code додайте розширення Python.
 2. Відкрийте **Terminal → New Terminal** і виконайте:
@@ -242,6 +257,8 @@ specify init --here --force --non-interactive --integration claude
 - коротке пояснення limitation і власного ownership.
 
 Не подавайте screenshot успішної команди як єдиний доказ. Evidence має показувати зв’язок між criterion, check і verdict.
+
+**Повний маршрут готовий, коли:** suite повернуто в green state після intentional mutation; normal, ambiguous та incomplete paths мають окреме evidence; Verification Matrix не містить criterion без check; diff не додає зовнішніх side effects; note фіксує limitation і revisit trigger. Якщо mutation не ловиться, не приймайте зміну: звузьте mutation або додайте focused test і повторіть перевірку.
 
 ## Короткий глосарій
 
