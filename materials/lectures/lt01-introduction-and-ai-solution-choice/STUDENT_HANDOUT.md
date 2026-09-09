@@ -175,7 +175,7 @@ bounded problem
 1. Відкрийте [Notebook 1](notebooks/01_first_llm_call.ipynb), виконайте `Restart Kernel → Run All` і зафіксуйте provider/model та terminal status. Якщо доступ не налаштовано, notebook має чесно позначити call як пропущений, а не показати підготовлену відповідь.
 2. Відкрийте [Notebook 2](notebooks/02_rules_vs_llm.ipynb). До запуску передбачте C01, C03 і C06; після запуску порівняйте rules та live LLM на тих самих expected labels.
 3. Очікуване спостереження: rules добре працюють на явних signals; C03 показує semantic gap; C06 має залишатися safe `human_review`. Один live run не доводить універсальної переваги LLM.
-4. Якщо provider недоступний, перевірте видиму configuration cell. Для локального безплатного маршруту використайте задокументований Ollama path; не вставляйте ключ у notebook або screenshot.
+4. Перед live run у видимій configuration cell оберіть `openai` або `openrouter`, внесіть лише відповідний локальний ключ у Git-ignored `.env` і зафіксуйте provider/model. Якщо route недоступний, не вставляйте ключ у notebook або screenshot: зафіксуйте error category та перейдіть до deterministic evidence.
 
 ## Самоперевірка
 

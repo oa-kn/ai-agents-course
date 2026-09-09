@@ -464,7 +464,7 @@ Judge сам є варіативною програмною залежністю
 - **invalid_semantics:** форма правильна, але значення суперечать evidence або business rule. Сліпий retry того самого запиту не гарантує виправлення; безпечніше human review або змінена, перевірена configuration.
 - **refusal:** модель явно не виконує запит. Не маскувати як порожній success.
 - **timeout/rate_limited:** transient transport/service failure; retry можливий лише з межею й backoff/`Retry-After`.
-- **provider_unavailable:** перейти до Ollama, іншого налаштованого provider або deterministic/human-review fallback, якщо контракт дозволяє.
+- **provider_unavailable:** для звичайного Chat Completions-виклику перейти між прямим OpenAI та OpenRouter лише після фіксації нового provider/model і повторного eval; інакше використати deterministic/human-review fallback, якщо контракт дозволяє.
 
 Fallback не означає «вигадати правдоподібний AI-result». Він повертає чесний status і безпечну альтернативну поведінку: deterministic routing для очевидних cases або human review для невизначених.
 
@@ -501,7 +501,7 @@ Failure taxonomy, retry policy і safe trace пов’язані однією в
 
 ### 10.1. Extended: streaming, usage, caching, Batch API і model routing
 
-Ці механіки достатньо прості, щоб побачити їх уже в LT02, але вони не входять до обов'язкового ядра заняття. У четвертому notebook один Responses API request повертає typed events. Перша `response.output_text.delta` дає **time to first text delta**, а `response.completed` — повний latency та usage. Streaming покращує відчуття швидкості, але не скорочує гарантовано повний час генерації й не робить відповідь правильнішою.
+Ці механіки достатньо прості, щоб побачити їх уже в LT02, але вони не входять до обов'язкового ядра заняття. У четвертому notebook один OpenAI Responses API request повертає typed events. Перша `response.output_text.delta` дає **time to first text delta**, а `response.completed` — повний latency та usage. Це vendor-specific evidence: OpenRouter має сумісний Chat Completions route, але не є підставою припускати тотожність Responses events, usage fields або caching behavior. Streaming покращує відчуття швидкості, але не скорочує гарантовано повний час генерації й не робить відповідь правильнішою.
 
 Usage треба читати як evidence конкретного run: `input_tokens`, `output_tokens`, а для підтримуваних моделей — `cached_tokens` і `cache_write_tokens`. Cache hit не слід припускати наперед. Eligibility і billing model-specific, тому короткий prompt не доповнюють штучним текстом, а поточні правила перевіряють перед заняттям за офіційною документацією.
 
@@ -509,7 +509,7 @@ Model routing на цьому рівні — проста policy application: д
 
 Notebook також містить flat cost calculator із цінами в окремій configuration cell та датою перевірки. Щоб не рахувати cache двічі, звичайний input дорівнює `input_tokens - cached_tokens - cache_write_tokens`; кожна частина множиться на власну ставку, output рахується окремо. Якщо ціни немає, calculator повертає `None` і причину. Перед live run pricing snapshot потрібно оновити; цей estimate не враховує service tiers, long-context multipliers або Batch.
 
-**Batch API** — це асинхронний спосіб виконати велику кількість незалежних API-запитів. Він не робить відповідь у чаті швидшою: OpenAI документує completion window до 24 годин, тому Batch доречний для нічного eval, масової класифікації або підготовки embeddings, а не для інтерактивного діалогу, agent tool call чи human approval, який очікує негайного результату. Поточна документація також заявляє 50% знижку; це комерційна умова, яку перед class run потрібно повторно перевірити, а не закладати в business case назавжди.
+**Batch API** — це асинхронний спосіб виконати велику кількість незалежних API-запитів. Він не робить відповідь у чаті швидшою: OpenAI документує completion window до 24 годин, тому Batch доречний для нічного eval, масової класифікації або підготовки embeddings, а не для інтерактивного діалогу, agent tool call чи human approval, який очікує негайного результату. Це окремий OpenAI-specific lifecycle, а не portable substitute для OpenRouter Chat Completions; поточні можливості OpenRouter треба звіряти з його документацією перед окремою демонстрацією. Поточна документація також заявляє 50% знижку; це комерційна умова, яку перед class run потрібно повторно перевірити, а не закладати в business case назавжди.
 
 У Batch job application спочатку серіалізує незалежні запити у JSONL. Кожен рядок отримує власний стабільний `custom_id`; output може прийти не в початковому порядку, тож результат зіставляють із case саме за `custom_id`, а не за позицією рядка. Після завершення job потрібно обробити і output file, і error file: `completed` batch не означає, що кожен окремий request дав прийнятний result. Для кожного рядка ми застосовуємо ті самі structural, semantic та product-policy gates, що й для синхронного виклику.
 

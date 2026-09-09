@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="520" viewBox="0 0 1440 520" role="img" aria-labelledby="title desc">
+<svg class="chart" xmlns="http://www.w3.org/2000/svg" width="1440" height="520" viewBox="0 0 1440 520" role="img" aria-labelledby="title desc"><style id="course-chart-contract">.chart text{font-size:26px!important;fill-opacity:.75!important}.chart .edge path,.chart .edge polygon,.chart .node polygon,.chart .node ellipse,.chart .box,.chart .arrow,.chart .a,.chart .p,.chart .b{stroke-width:2.5px}</style>
   <title id="title">Конвеєр LLM Integration Contract</title>
   <desc id="desc">Від bounded task через model request, два рівні validation до accept, retry, fallback або human review.</desc>
   <defs>

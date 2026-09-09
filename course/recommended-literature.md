@@ -190,6 +190,7 @@
 - [Академічна доброчесність у НаУОА](https://www.oa.edu.ua/ua/info/upravlinya_zvo/yakist_osvitnyoi_diyalnosti/kodeks_akademichnoj_dobrochesnosti) — актуальна сторінка Кодексу, роз’яснень і пов’язаних документів.
 - [Положення про запобігання академічному плагіату та порядок перевірки робіт](https://www.oa.edu.ua/publik_information/polojennia_pro_perevirku_plagiatu.pdf) — вимоги до цитування, перевірки робіт і відповідальності.
 - [Положення про оцінювання знань здобувачів вищої освіти](https://www.oa.edu.ua/publik_information/polojennia_pro_otsiniuvannia_znan.pdf) — порядок оцінювання та оскарження результатів.
+- [Положення про порядок ліквідації академічної заборгованості](https://www.oa.edu.ua/publik_information/likvid_academ_z.PDF) — офіційний порядок перескладання за FX і повторного вивчення за F.
 - [Private Educational Use License](../LICENSE.md) — правила приватного використання матеріалів цього репозиторію.
 
 Посилання перевірено 23 серпня 2026 року. Якщо зовнішня документація змінила адресу, знайдіть сторінку через офіційний домен і повідомте про застаріле посилання в Google Chat.

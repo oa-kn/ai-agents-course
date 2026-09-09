@@ -1,4 +1,4 @@
-# LT03 — starter: мініагент від issue до specification
+# P03 — starter: мініагент від issue до specification
 
 Це формативна transfer-практична, а не повтор викладацького routing demo. Оберіть один domain: `bug-report clarifier`, `API-change spec assistant` або `accessibility-fix planner`. Не додавайте web API, базу даних, RAG, MCP чи зовнішні side effects.
 
@@ -18,7 +18,7 @@
 ## Старт
 
 ```powershell
-Set-Location materials/lectures/lt03-specification-driven-ai-assisted-engineering/practice-starter
+Set-Location materials/practicals/p03-specification-driven-change/starter-code
 python -X utf8 -m unittest discover -s tests -v
 python -X utf8 -m issue_to_spec.cli
 ```

@@ -194,42 +194,6 @@ LLM-as-a-Judge може бути додатковим оцінювачем дл�
 
 Зберігайте лише необхідне: `request_id`, `mode`, `config_version`, `status`, `latency_ms`, `attempt`. Не логувати API keys. Сирі персональні дані не потрапляють у repository.
 
-## Практичні завдання під час заняття
-
-Це 31-хвилинна формативна робота в трьох notebooks. Live-модель бажана, але доступ до paid provider не визначає завершення: без нього оберіть Ollama або виконайте deterministic validation/failure cells і чесно позначте live observation як `not run`. Підготуйте один спільний evidence package: виправлений result, Experiment Card, Failure/Fallback Table і вертикальний contract slice.
-
-### 1. Відрізніть два відхилення — 8 хв
-
-У `01_contract_and_validation.ipynb` передбачте gate для C08 і C09. Запустіть cells та виправте result так, щоб він пройшов structural і semantic validation, не послаблюючи schema чи business rule.
-
-**Evidence:** для обох cases запишіть gate, причину verdict і допустиму зміну. **Успіх:** C08 зупиняється структурно, C09 — після schema; виправлення не послаблює contract. **Recovery:** якщо notebook не запускається, використайте наведені failure objects і вручну пройдіть ті самі gates.
-
-### 2. Проведіть контрольований A/B-експеримент — 10 хв
-
-У `02_prompt_context_eval.ipynb` заповніть Experiment Card: baseline A, одну зміну в B, незмінні provider/model і cases, metric, локальний висновок і limitation. Відокремте observed live result від твердження про всі моделі.
-
-**Evidence:** заповнена картка з прогнозом і observed/not-run status. **Успіх:** між A і B змінено рівно один control layer, а висновок обмежено fixed cases. **Recovery:** якщо live call недоступний, опишіть дизайн експерименту та очікуваний decision rule без вигаданих результатів.
-
-### 3. Призначте policy, а не `except` — 8 хв
-
-У `03_failures_retry_fallback.ipynb` заповніть Failure/Fallback Table для C09, C11 і C12: retryability, ліміт спроб і чесний user-visible result. Для C09 поясніть, чому identical retry не є виправленням policy.
-
-**Evidence:** три рядки таблиці з terminal status. **Успіх:** semantic failure не отримує сліпого retry, transient failures мають bounded attempt budget, а кожен exit має user-visible result. **Recovery:** якщо provider failure неможливо відтворити, використайте позначену application-level failure injection notebook.
-
-### 4. Зберіть вертикальний зріз — 5 хв
-
-На одному case запишіть bounded task, output schema, negative case, semantic rule і fallback. Це компактний contract, а не новий застосунок або лабораторна.
-
-**Evidence:** один узгоджений contract slice. **Успіх:** усі п’ять елементів стосуються одного case і не суперечать попереднім verdicts. **Recovery:** якщо елемент не виводиться з evidence, позначте `missing evidence` і сформулюйте наступний check.
-
-**Готово, коли:** усі чотири artifacts пов’язані з тими самими cases; для кожного є observed evidence або чесний `not run`; фінальний verdict називає acceptance criterion, limitation і наступну дію.
-
-### 5. Extended/self-study: offline Batch API, streaming і routing
-
-У `05_batch_api_lifecycle.ipynb` створіть JSONL для synthetic cases, запустіть один batch і збережіть локальний `batch_id`. Пізніше у новій session отримайте status з сервера, а після завершення — output/error package. Зіставляйте records за `custom_id`, а не за порядком рядків, і для кожного record застосуйте той самий validation/fallback disposition, що й для звичайного виклику. Batch доречний для незалежних нічних evals, масової класифікації або embeddings; він не є шляхом для чату чи interactive agent, бо completion може тривати до 24 годин.
-
-Потім виконайте demo cells: `task kind → fast/main + max_output_tokens`, GET/POST transport choice і flat cost estimate на synthetic usage. За явної згоди виконайте live stream та запишіть TTFT, total latency, input/output/reasoning tokens, доступні cache metrics, terminal status і estimated cost за актуальним pricing snapshot. Не робіть висновок «більша модель завжди краща» з одного run і не вважайте відсутність cache hit помилкою. Live Batch submission не є обов’язковою вправою: він потребує повторної перевірки поточних pricing/data rules, synthetic data та часу поза заняттям.
-
 ## Короткий глосарій
 
 - **Token / context window:** частина тексту, яку обробляє LLM / обмежений бюджет context одного виклику.

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+<svg class="chart" xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc"><style id="course-chart-contract">.chart text{font-size:26px!important;fill-opacity:.75!important}.chart .edge path,.chart .edge polygon,.chart .node polygon,.chart .node ellipse,.chart .box,.chart .arrow,.chart .a,.chart .p,.chart .b{stroke-width:2.5px}</style>
   <title id="title">Цикл контрольованого prompt/context experiment</title>
   <desc id="desc">Success criteria, fixed cases, baseline, одна зміна, eval і локальний висновок утворюють повторюваний цикл.</desc>
   <defs>
