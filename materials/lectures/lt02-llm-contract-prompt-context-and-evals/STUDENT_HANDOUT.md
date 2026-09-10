@@ -4,7 +4,7 @@
 
 ## Результат заняття
 
-Ви вмієте перетворити один LLM-виклик на обмежену програмну залежність: визначити контракт, перевірити structure і semantics, оцінити зміну prompt/context на fixed cases та явно обробити failure.
+Ви вмієте перетворити один LLM-виклик на обмежену програмну залежність: визначити контракт, перевірити structure і semantics, оцінити зміну prompt/context на fixed cases, зафіксувати delivery evidence та явно обробити failure. Результат LT02 — перевірений **proposal** (пропозиція моделі), а не виклик інструмента чи зміна даних.
 
 ## Головна послідовність
 
@@ -14,8 +14,9 @@ bounded task
 → structured output
 → structural validation
 → semantic/business validation
-→ accept | retry | fallback | human review
+→ policy verdict: accept | manual_review | retry | fallback
 → safe evidence
+→ verified proposal
 ```
 
 ## П’ять блоків маршруту
@@ -23,10 +24,10 @@ bounded task
 1. **Залежність і контракт:** пояснити, чому `HTTP 200` і fluent output ще не є task success.
 2. **Вхід і перевірений результат:** відділити instruction, trusted context і user data; пройти structural, semantic та policy gates.
 3. **Оцінювання зміни:** порівняти A/B configurations на незмінних cases і сформулювати лише локальний висновок.
-4. **Failure і відновлення:** класифікувати status, обрати bounded retry, fallback або human review та залишити safe trace.
-5. **Evidence і специфікація:** зібрати contract, eval і failure evidence та підготувати гарантії для LT03.
+4. **Delivery, limits і failure:** спостерігати streaming/usage/latency, обрати token/timeout limits, класифікувати status, застосувати bounded retry, fallback або manual review та залишити safe trace.
+5. **Eval verdict і межа LT02:** зібрати contract, eval і failure evidence; назвати, що доведено для proposal, а що стане окремим typed tool contract у LT04.
 
-Кожен наступний блок використовує результат попереднього. Без контракту немає критерію validation; без validation немає надійного eval; без failure policy добрий eval не визначає runtime behavior; без спільного evidence package спостереження не стають специфікацією.
+Кожен наступний блок використовує результат попереднього. Без контракту немає критерію validation; без validation немає надійного eval; без failure policy добрий eval не визначає runtime behavior; без спільного evidence package неможливо чесно сказати, що саме доведено. LT02 свідомо не викликає tools і не має side effect: цю межу, разом із ризиком і permission, вводить LT04.
 
 ## Мінімальний mental model
 
@@ -131,20 +132,20 @@ Structured output не гарантує factual correctness, completeness, safet
 | C04 | пояснення 12 балів | `grading` |
 | C05 | довідка про навчання | `administrative` |
 | C06 | нечітка проблема з курсом | `human_review` |
-| C07 | repo недоступний і Moodle повертає 500 | `human_review` |
+| C07 | не вдається увійти в Moodle, а дедлайн завантаження роботи — сьогодні | `human_review` |
 
 C07 — перший новий ambiguous case LT02. C08–C12 використовуються для structural, semantic і provider failures.
 
 ### C07 через чотири validation gates
 
-Модель може повернути schema-valid object із `category=technical_problem`, `requires_human=false` та evidence «Moodle повертає 500».
+Модель має повернути schema-valid object із `category=human_review`, `requires_human=true` та evidence «Не можу увійти» і «дедлайн … сьогодні». Так форма вже узгоджена з ручним маршрутом; policy verdict `manual_review` додатково фіксує, що application не виконує автоматичної дії.
 
 1. **Structure:** поля й типи допустимі — gate проходить.
 2. **Internal consistency:** category узгоджується з наведеним evidence — gate може пройти.
 3. **Grounding:** фраза про Moodle справді є в input — gate проходить.
-4. **Business/action policy:** звернення одночасно описує недоступний repository і Moodle 500; одного автоматичного route недостатньо — gate не проходить.
+4. **Business/action policy:** звернення одночасно описує втрату доступу і терміновий дедлайн; одного автоматичного route недостатньо — gate не проходить.
 
-Application повертає `human_review`. Отже, `schema-valid` описує форму, а `product-accepted` — фінальне рішення системи після всіх gates. Згенероване моделлю поле `confidence` не замінює цю перевірку.
+Тут важливо не змішати два рівні. `category=human_review` — поле структурованого proposal моделі; `policy_verdict=manual_review` — рішення application не виконувати автоматичну дію й передати звернення людині. Отже, `schema-valid` описує форму, а `product-accepted` — фінальне рішення системи після всіх gates. Згенероване моделлю поле `confidence` не замінює цю перевірку.
 
 ## Experiment Card
 
@@ -162,6 +163,12 @@ Application повертає `human_review`. Отже, `schema-valid` опису
 ### Коли доречний LLM-as-a-Judge
 
 LLM-as-a-Judge може бути додатковим оцінювачем для критеріїв на кшталт ясності або релевантності пояснення. Спочатку application виконує точні schema, allowlist, grounding і policy checks; лише потім judge порівнює допустимі candidates за видимою rubric. Його ranking є advisory evidence, а не ground truth: зберігайте case, rubric, model/version і порядок candidates, перевіряйте agreement із human labels та відправляйте некоректний judge output на `manual_review`. Практичний сценарій: [ранжування відповідей через LLM-judge](MODEL_JUDGE_RANKING_EXTENSION.md).
+
+## Delivery evidence: streaming, usage і межі
+
+Streaming може дати перший token раніше, але не доводить semantic correctness остаточного результату. У Notebook 4 спостерігайте час до першого token (TTFT), загальну latency, final status і usage. Ці дані потрібні, щоб application мала обмеження часу й token budget; вони не замінюють structural, semantic або policy validation.
+
+Зафіксуйте provider, model, endpoint і configuration для кожного live observation. Основний маршрут — direct OpenAI. Для звичайного Chat Completions виклику можна використати OpenRouter через OpenAI-compatible client; це не означає parity із Responses API або streaming events. Ollama — локальний fallback, коли paid route недоступний. Не робіть висновок про «найкращу» модель із одного запуску або лише з меншої latency.
 
 ## Acceptance dimensions
 
@@ -206,7 +213,8 @@ LLM-as-a-Judge може бути додатковим оцінювачем дл�
 - **Fixed, negative, regression case:** сталий приклад / безпечне відхилення / case для повторної перевірки після зміни.
 - **Eval / metric:** перевірка на cases / вимірювання однієї властивості behavior.
 - **Failure taxonomy:** різні status для різних failures, а не один `except`.
-- **Batch API / `custom_id`:** asynchronous offline job для незалежних запитів / стабільний ключ для зіставлення input та output, коли порядок не гарантує відповідності.
+- **Proposal / typed tool contract:** перевірена структурована пропозиція моделі / окремий контракт аргументів інструмента, який application валідуватиме у LT04 перед дією.
+- **Batch API / `custom_id`:** asynchronous offline job для незалежних запитів / стабільний ключ для зіставлення input та output, коли порядок не гарантує відповідності. Це extended OpenAI-only матеріал.
 - **Live observation:** response, отриманий від явно зафіксованих provider, model і configuration; його не узагальнюють на всі моделі.
 
 ## Exit ticket
@@ -219,7 +227,7 @@ LLM-as-a-Judge може бути додатковим оцінювачем дл�
 
 ## Самостійне відтворення notebooks
 
-Нижче наведено самостійний порядок запуску, expected observations і recovery. Перед стартом виконайте [налаштування середовища](../../setup/environment-setup.md), а за потреби повертайтеся до конкретного notebook, а не до викладацького сценарію демонстрації.
+Нижче наведено самостійний порядок запуску, expected observations і recovery. Перед першим стартом виконайте [інструкцію доступу та базового ПЗ](../../setup/access-and-software-setup.md), а потім [налаштування середовища](../../setup/environment-setup.md); за потреби повертайтеся до конкретного notebook, а не до викладацького сценарію демонстрації.
 
 Кожний notebook є незалежною session: відкривайте його окремо й виконуйте `Restart Kernel → Run All`, не покладаючись на variables з попереднього файла.
 
@@ -227,7 +235,7 @@ LLM-as-a-Judge може бути додатковим оцінювачем дл�
 2. Виконайте [Notebook 2](notebooks/02_prompt_context_eval.ipynb): змініть лише один control layer, а provider/model, cases і grader залиште незмінними.
    Після Experiment Card дайте відповідь: який критерій можна передати judge як advisory signal, а який має лишитися детермінованим?
 3. Виконайте [Notebook 3](notebooks/03_failures_retry_fallback.ipynb): для кожного status назвіть bounded retry, fallback або review.
-4. [Notebook 4](notebooks/04_streaming_usage_and_routing.ipynb) є extended: operational metrics не доводять semantic correctness.
+4. Виконайте core cells [Notebook 4](notebooks/04_streaming_usage_and_routing.ipynb): terminal status, TTFT, total latency, usage і token budget. Routing, cache, browser transport і cost calculator є extended. Operational metrics не доводять semantic correctness.
 5. [Notebook 5](notebooks/05_batch_api_lifecycle.ipynb) є extended: `completed` batch не скасовує validation кожного record.
 
 Якщо live provider не налаштований, не підміняйте output підготовленим JSON. Використайте задокументований Ollama alternative або виконайте deterministic failure/validation cells. Після кожного важливого output запишіть: що спостерігалось, який gate виніс verdict і яке engineering decision з цього випливає.
@@ -236,24 +244,13 @@ LLM-as-a-Judge може бути додатковим оцінювачем дл�
 
 1. Чому `HTTP 200` не означає task success?
 2. Які чотири gates відділяють parsed object від product action?
-3. Чому C07 отримує `human_review`, навіть якщо JSON і evidence коректні?
+3. Чому C07 отримує `manual_review`, навіть якщо JSON і evidence коректні?
 4. Коли retry доречний, а коли він лише повторює semantic failure?
 5. Який компонент contract потрібно версіонувати після зміни model, schema або fallback?
 6. Чому `completed` batch усе одно потребує перевірки кожного result record?
 
-**Приклад правильного міркування:** C07 може пройти structure, consistency і grounding, але не business/action policy, бо описує дві проблеми без одного безпечного route. Тому `schema-valid` результат не стає `product-accepted`.
+**Приклад правильного міркування:** C07 може пройти structure, consistency і grounding, але не business/action policy, бо поєднує втрату доступу й дедлайн без одного безпечного route. Тому `schema-valid` результат не стає `product-accepted`, а application повертає `manual_review`.
 
-## Першоджерела
+## Де читати далі
 
-- Pydantic models/validators: https://pydantic.dev/docs/validation/latest/concepts/models/
-- OpenAI structured outputs: https://developers.openai.com/api/docs/guides/structured-outputs
-- OpenAI Responses API: https://developers.openai.com/api/docs/guides/migrate-to-responses
-- OpenAI streaming responses: https://developers.openai.com/api/docs/guides/streaming-responses
-- OpenAI data controls: https://developers.openai.com/api/docs/guides/your-data
-- OpenAI prompt caching: https://developers.openai.com/api/docs/guides/prompt-caching
-- OpenAI Batch API: https://platform.openai.com/docs/api-reference/batch/object?api-mode=responses
-- Anthropic success criteria/evals: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
-- Google structured outputs: https://ai.google.dev/gemini-api/docs/structured-output
-- JSON Schema 2020-12: https://json-schema.org/draft/2020-12
-- NIST Generative AI Profile: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
-- OpenAI model guidance: https://developers.openai.com/api/docs/guides/latest-model
+Повний погоджений список відкритих джерел зібрано в [єдиній бібліографії курсу](../../../course/recommended-literature.md#основна). Claim-specific посилання залишено безпосередньо біля відповідних пояснень у тексті лекції.

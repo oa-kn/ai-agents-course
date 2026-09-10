@@ -8,4 +8,4 @@
 | 2 | [LLM як програмна залежність](lt02-llm-contract-prompt-context-and-evals/README.md) |
 | 3 | [Розробка на основі специфікацій та AI-assisted engineering](lt03-specification-driven-ai-assisted-engineering/README.md) |
 
-Перед запуском notebook виконайте [налаштування середовища](../setup/environment-setup.md). Live cells роблять справжні model calls; перевіряйте provider, model і можливу вартість. Якщо платний доступ недоступний, дотримуйтеся вказаного в матеріалі Ollama path.
+Перед першим запуском notebook виконайте [інструкцію доступу та базового ПЗ](../setup/access-and-software-setup.md), а потім [налаштування середовища](../setup/environment-setup.md). Live cells роблять справжні model calls; перевіряйте provider, model і можливу вартість. Якщо платний доступ недоступний, дотримуйтеся вказаного в матеріалі Ollama path.

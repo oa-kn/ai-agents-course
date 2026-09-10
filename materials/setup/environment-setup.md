@@ -1,39 +1,31 @@
 # Розгортання навчального середовища
 
-Це єдина інструкція для Windows, macOS і Linux. Після виконання ви матимете Python `3.14.7`, локальне середовище `.venv`, JupyterLab, kernel `Python (AI Agents Course)` і приватний файл `.env`.
+Це інструкція для Windows, macOS і Linux **після** [отримання доступу та встановлення базового ПЗ](access-and-software-setup.md). Вона не описує створення GitHub-акаунту, fork, clone, Git, GitHub Desktop або VS Code. Після виконання ви матимете Python `3.14.7`, локальне середовище `.venv`, JupyterLab, kernel `Python (AI Agents Course)` і приватний файл `.env`.
 
 ## Перед початком
 
-- Отримайте доступ до приватного репозиторію від викладача.
-- Підготуйте HTTPS-адресу репозиторію замість `<REPOSITORY_URL>`.
+- Виконайте [інструкцію доступу та базового ПЗ](access-and-software-setup.md): прийміть доступ, створіть fork і клон repository локально.
+- Відкрийте PowerShell, Command Prompt або Terminal **у корені клонованого репозиторію**.
 - Усі LLM-вправи виконуються live з явно вказаною моделлю.
 - Використовуйте лише власний ключ вибраного сервісу. Локальний Ollama не потребує API-ключа; `openrouter/free` дає обмежений безкоштовний API-шлях.
 
 ## Windows PowerShell
 
-1. Встановіть [Git for Windows](https://git-scm.com/download/win), відкрийте нове вікно PowerShell і перевірте:
-
-   ```powershell
-   git --version
-   ```
-
-2. Встановіть `uv`, перезапустіть PowerShell і перевірте версію:
+1. Встановіть `uv`, перезапустіть PowerShell і перевірте версію:
 
    ```powershell
    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    uv --version
    ```
 
-3. Клонуйте репозиторій і встановіть залежності:
+2. Встановіть зафіксовану версію Python і залежності:
 
    ```powershell
-   git clone <REPOSITORY_URL>
-   Set-Location ai-agents-course
    uv python install 3.14.7
    uv sync --group dev
    ```
 
-4. Створіть приватний `.env`:
+3. Створіть приватний `.env`:
 
    ```powershell
    Copy-Item -LiteralPath .env.example -Destination .env
@@ -43,29 +35,21 @@
 
 ## Windows Command Prompt
 
-1. Встановіть [Git for Windows](https://git-scm.com/download/win), відкрийте нове вікно Command Prompt і перевірте:
-
-   ```bat
-   git --version
-   ```
-
-2. Встановіть `uv`, перезапустіть Command Prompt і перевірте версію:
+1. Встановіть `uv`, перезапустіть Command Prompt і перевірте версію:
 
    ```bat
    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
    uv --version
    ```
 
-3. Клонуйте репозиторій і встановіть залежності:
+2. Встановіть зафіксовану версію Python і залежності:
 
    ```bat
-   git clone <REPOSITORY_URL>
-   cd ai-agents-course
    uv python install 3.14.7
    uv sync --group dev
    ```
 
-4. Створіть приватний `.env`:
+3. Створіть приватний `.env`:
 
    ```bat
    copy .env.example .env
@@ -75,20 +59,16 @@
 
 ## macOS
 
-1. Відкрийте Terminal, встановіть Command Line Tools і `uv`, потім перезапустіть Terminal:
+1. Відкрийте Terminal і встановіть `uv`, потім перезапустіть Terminal:
 
    ```bash
-   xcode-select --install
-   git --version
    curl -LsSf https://astral.sh/uv/install.sh | sh
    uv --version
    ```
 
-2. Клонуйте репозиторій і встановіть залежності:
+2. Встановіть зафіксовану версію Python і залежності:
 
    ```bash
-   git clone <REPOSITORY_URL>
-   cd ai-agents-course
    uv python install 3.14.7
    uv sync --group dev
    ```
@@ -103,23 +83,20 @@
 
 ## Linux
 
-Приклади системних команд наведено для Ubuntu/Debian. В іншому дистрибутиві встановіть `git` і `curl` через його package manager.
+Приклади системних команд наведено для Ubuntu/Debian.
 
-1. Відкрийте Terminal, встановіть Git, `curl` і `uv`, потім перезапустіть Terminal:
+1. Відкрийте Terminal, встановіть `curl` і `uv`, потім перезапустіть Terminal:
 
    ```bash
    sudo apt update
-   sudo apt install -y git curl
+   sudo apt install -y curl
    curl -LsSf https://astral.sh/uv/install.sh | sh
-   git --version
    uv --version
    ```
 
-2. Клонуйте репозиторій і встановіть залежності:
+2. Встановіть зафіксовану версію Python і залежності:
 
    ```bash
-   git clone <REPOSITORY_URL>
-   cd ai-agents-course
    uv python install 3.14.7
    uv sync --group dev
    ```

@@ -2,7 +2,8 @@
 
 ## Доступні розділи
 
-- [Налаштування робочого середовища](setup/environment-setup.md)
+- [Доступ до репозиторію та базове ПЗ](setup/access-and-software-setup.md)
+- [Розгортання робочого середовища](setup/environment-setup.md)
 - [Лекції та notebooks](lectures/README.md)
 - [Практичні заняття P01–P02](practicals/README.md)
 

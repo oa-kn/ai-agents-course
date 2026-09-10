@@ -1,6 +1,6 @@
-# LLM як програмна залежність: інструкції, контекст, структурований результат та оцінювання
+# LLM як програмна залежність: контракт, структурований результат, валідація та eval
 
-**English title:** *LLM as a Software Dependency: Instructions, Context, Structured Output, and Evaluation*
+**English title:** *LLM as a Software Dependency: Contract, Structured Output, Validation, and Evaluation*
 
 ## Як працювати з текстом
 
@@ -12,15 +12,15 @@
 
 | Блок | Контрольне питання | Основний доказ | Перехід |
 |---|---|---|---|
-| 1. Залежність і контракт | Чому успішної відповіді API недостатньо? | lifecycle, чотири gates успіху, versioned contract | від факту варіативності — до явної межі відповідальності |
-| 2. Вхід і перевірений результат | Як відділити правила, дані та машинний результат? | trust boundary, structured output, structural/semantic/policy validation | від одного result — до перевірки конфігурації на cases |
-| 3. Оцінювання зміни | Як довести, що configuration B краща за A? | fixed-case eval, Experiment Card, advisory judge boundary | від локального score — до поведінки при failure |
-| 4. Failure і відновлення | Що робить application, коли accepted result немає? | status taxonomy, bounded retry, fallback, safe trace | від окремих exits — до цілісного evidence package |
-| 5. Evidence і наступна специфікація | Яке свідчення достатнє для наступного інженерного рішення? | contract + cases + validators + failure evidence | від working slice LT02 — до executable specification LT03 |
+| 1. Від відповіді до контракту | Що application фактично отримує від LLM? | raw response, parsed proposal, trace; `transport success ≠ task success` | від переконливого тексту — до перевірюваної специфікації |
+| 2. Структура не дорівнює прийняттю | Які умови має пройти proposal? | Pydantic schema, structural/semantic/policy matrix, `manual_review` | від valid JSON — до контрольованого рішення application |
+| 3. Prompt/context як перевірювана зміна | Як порівняти A і B чесно? | fixed cases, development/check split, Experiment Card | від враження — до локального evidence |
+| 4. Delivery, limits і failure | Що робити, коли відповідь повільна, дорога або непридатна? | streaming/usage/latency trace, budgets, retry/fallback/refusal | від response — до bounded runtime behavior |
+| 5. Eval verdict і межа LT02 | Що достатньо доведено і чого ще немає? | regression verdict, safe trace, extended judge/Batch boundary | від перевіреного proposal — до typed tool contract у LT04 |
 
 ## 1. Від переконливої відповіді до програмної поведінки
 
-На першому занятті ми порівняли детерміновані правила, обмежену LLM-функцію, workflow та AI-агента. Тепер припустімо, що обмежена LLM-функція справді потрібна. Наступне питання вже не «чи вміє модель відповісти?», а **«як програмний продукт зрозуміє, що відповідь придатна для подальшої дії?»**
+На першому занятті ми порівняли детерміновані правила, обмежену LLM-функцію, workflow та AI-агента. Тепер припустімо, що обмежена LLM-функція справді потрібна. Наступне питання вже не «чи вміє модель відповісти?», а **«як програмний продукт зрозуміє, що відповідь придатна як proposal (пропозиція), але ще не є дією?»**
 
 Людина може прочитати абзац, пробачити зайву фразу й здогадатися, що автор мав на увазі. Програма потребує чіткішої межі. Вона повинна відрізнити успішний результат від відмови, неправильного формату, змістовної помилки, timeout або недоступності сервісу. Інакше LLM залишається цікавою демонстрацією, але не надійною залежністю.
 
@@ -149,7 +149,7 @@ LT02 не вводить нову таксономію. Контракт усп�
 | C04 | пояснення 12 балів | `grading` |
 | C05 | довідка про навчання | `administrative` |
 | C06 | нечітка проблема з курсом | `human_review` |
-| C07 | одночасно немає repo і Moodle повертає 500 | `human_review` |
+| C07 | не вдається увійти в Moodle, а дедлайн завантаження роботи — сьогодні | `human_review` |
 
 C07 є першим новим case LT02: він додає конфлікт кількох можливих маршрутів. C08–C12 далі представляють structural, semantic і provider failures. Завдяки цьому студент бачить розвиток однієї системи, а не повторне використання тих самих IDs для інших даних.
 
@@ -366,7 +366,7 @@ Structured output не гарантує:
 
 ### 6.4. Наскрізний приклад: schema-valid відповідь, яку продукт не приймає
 
-Уявімо звернення: «Не можу відкрити репозиторій, а Moodle повертає 500». Модель може повернути цілком коректний JSON:
+Уявімо звернення: «Не можу увійти в Moodle і дедлайн завантаження роботи сьогодні». Модель може повернути цілком коректний JSON:
 
 ```json
 {
@@ -378,7 +378,7 @@ Structured output не гарантує:
 
 Parsing і structural gate проходять: JSON читається, поля мають правильні типи, category дозволена. Internal consistency також може пройти: `technical_problem` не суперечить наведеному evidence. Grounding gate підтвердить, що фраза про Moodle справді є у вхідному повідомленні.
 
-Але business/action policy може відхилити автоматичний маршрут. Повідомлення одночасно описує дві проблеми — доступ до репозиторію і збій Moodle — тому одного маршруту може бути недостатньо. Без уточнення ми не знаємо, яка проблема блокує роботу і хто має її обробляти. Фінальний результат application — `human_review`, хоча transport був успішним, JSON відповідав schema, а частина evidence була правдивою.
+Але business/action policy не дозволяє автоматично обрати один маршрут. Повідомлення одночасно описує втрату доступу до Moodle і терміновий дедлайн, тому без уточнення не зрозуміло, яку проблему обробляти першою. Модель повертає `category=human_review`, а application фіксує окремий `policy_verdict=manual_review`: transport був успішним і JSON відповідає schema, проте жодна автоматична дія не дозволена.
 
 Цей приклад показує головну межу: **schema-valid — властивість форми відповіді, а product-accepted — рішення всієї системи з урахуванням змісту й policy**. Число `confidence`, згенероване моделлю, не скасовує ці gates і не є автоматично product confidence.
 
@@ -499,9 +499,9 @@ result_status, latency_ms, attempt
 
 Failure taxonomy, retry policy і safe trace пов’язані однією відповідальністю: application не лише помічає помилку, а й обирає дозволений exit та залишає мінімальне свідчення для відтворення рішення. Це готує останній блок, де окремі contracts, cases і statuses збираються в один evidence package.
 
-### 10.1. Extended: streaming, usage, caching, Batch API і model routing
+### 10.1. Streaming, usage, caching, Batch API і model routing
 
-Ці механіки достатньо прості, щоб побачити їх уже в LT02, але вони не входять до обов'язкового ядра заняття. У четвертому notebook один OpenAI Responses API request повертає typed events. Перша `response.output_text.delta` дає **time to first text delta**, а `response.completed` — повний latency та usage. Це vendor-specific evidence: OpenRouter має сумісний Chat Completions route, але не є підставою припускати тотожність Responses events, usage fields або caching behavior. Streaming покращує відчуття швидкості, але не скорочує гарантовано повний час генерації й не робить відповідь правильнішою.
+Streaming, usage, latency, token/output budget і routing входять до core як спостережувана межа доставки: application має вміти встановити ліміт і прочитати evidence конкретного run. У четвертому notebook один OpenAI Responses API request повертає typed events. Перша `response.output_text.delta` дає **time to first text delta**, а `response.completed` — повний latency та usage. Це vendor-specific evidence: OpenRouter має сумісний Chat Completions route, але не є підставою припускати тотожність Responses events, usage fields або caching behavior. Streaming покращує відчуття швидкості, але не скорочує гарантовано повний час генерації й не робить відповідь правильнішою. Final validation виконується лише після terminal result.
 
 Usage треба читати як evidence конкретного run: `input_tokens`, `output_tokens`, а для підтримуваних моделей — `cached_tokens` і `cache_write_tokens`. Cache hit не слід припускати наперед. Eligibility і billing model-specific, тому короткий prompt не доповнюють штучним текстом, а поточні правила перевіряють перед заняттям за офіційною документацією.
 
@@ -545,13 +545,13 @@ Notebook також містить flat cost calculator із цінами в о�
 
 *Рисунок. Contract, Experiment Card, Eval Card і Failure Table разом утворюють перевірюваний working slice. Авторська схема курсу.*
 
-Це ще не agent і не production integration. Але це основа, без якої agent лише швидше поширюватиме неперевірені model outputs по більшій кількості кроків.
+Це ще не agent, не tool call і не production integration. Тут модель лише пропонує структурований результат; application його приймає, відхиляє або спрямовує на `manual_review`. Але це основа, без якої agent лише швидше поширюватиме неперевірені model outputs по більшій кількості кроків.
 
-Підсумковий зв’язок важливіший за кількість створених артефактів: contract визначає очікування, cases перевіряють його на прикладах, validators відокремлюють форму від змісту, а failure policy не дозволяє видати помилку за успіх. Саме цю зв’язану систему гарантій LT03 перетворить на явну специфікацію і контрольований процес зміни.
+Підсумковий зв’язок важливіший за кількість створених артефактів: contract визначає очікування, cases перевіряють його на прикладах, validators відокремлюють форму від змісту, а failure policy не дозволяє видати помилку за успіх. Саме цю зв’язану систему гарантій LT04 використає, коли model proposal уперше стане аргументом для виконання typed tool contract під контролем application.
 
-## 12. Перехід до specification-driven development
+## 12. Перехід до LT04: від proposal до безпечного виконання tool
 
-У notebooks ми вже маємо requirements, live observations, negative test cases і expected behavior, але вони розкидані між текстом, schema та validation code. Наступна тема покаже, як зробити ці гарантії явною специфікацією, використати AI для контрольованої зміни коду і перевірити не лише patch, а й самі tests.
+У LT02 ми навчилися не довіряти proposal лише тому, що він має valid JSON і переконливий текст. Але поки що програма не виконує жодної дії: не змінює файл, не викликає зовнішній сервіс і не обирає tool. У LT04 з’явиться наступна межа: typed tool contract, risk tier, application-owned permission/policy та human approval перед локальною write-like дією. Пізніша тема про агентів не скасує ці перевірки, а повторно використає їх.
 
 ## Глосарій понять
 

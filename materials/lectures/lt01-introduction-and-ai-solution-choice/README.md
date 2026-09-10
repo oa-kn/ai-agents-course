@@ -8,7 +8,7 @@
 
 Почніть з [тексту лекції](LECTURE_TEXT.md), потім виконайте [консолідований матеріал студента](STUDENT_HANDOUT.md) і notebooks у порядку `01` → `02`.
 
-Перед першим запуском виконайте [налаштування середовища](../../setup/environment-setup.md). Не додавайте API keys у code, output, commits або чат.
+Перед першим запуском виконайте [інструкцію доступу та базового ПЗ](../../setup/access-and-software-setup.md), а потім [налаштування середовища](../../setup/environment-setup.md). Не додавайте API keys у code, output, commits або чат.
 
 ## Маршрут теми
 
