@@ -8,6 +8,8 @@
 
 Кожний блок завершується проміжним результатом. B1 дає bounded specification, B2 — перевірюваний контракт, B3 — малу реалізацію з правильною межею повноважень, B4 — незалежну перевірку, B5 — ownership note і умову перегляду рішення. Саме ця послідовність, а не назва інструмента, є основним методом заняття.
 
+![Ланцюг SDD від наміру до обмеженого технічного висновку](visuals/evidence-chain.svg)
+
 ## B1. Від результату моделі до специфікації
 
 Центральне питання теми: **як перетворити нечіткий запит на малу програмну зміну, правильність якої можна незалежно перевірити?** Для відповіді простежимо один ланцюг без розривів: `intent → specification → examples → plan → patch → diff → verification → evidence`. Кожний наступний artifact уточнює або перевіряє попередній, але не має права непомітно змінити початковий намір.
@@ -22,13 +24,13 @@ AI coding assistant може швидко запропонувати код, т�
 
 > **Якщо зміна не має специфікації та незалежної перевірки, AI лише прискорює невизначеність.**
 
-У цій темі Specification-Driven Development (SDD) означає не великий документ і не конкретну CLI-команду. Це простежуваний зв’язок:
+У цій темі Specification-Driven Development (SDD) означає не великий документ і не конкретну CLI-команду. Це простежуваний зв’язок, який ми двічі проходимо на малих приростах:
 
 ```text
 intent → specification → examples → plan → implementation → verification → review → evidence
 ```
 
-У LT03 ми використовуємо GitHub Spec Kit як конкретний, але не єдино можливий спосіб пройти цей ланцюг у Codex або Claude Code: `constitution → specify → clarify → plan → tasks → implement → converge`. Kit створює Markdown artifacts для кожної фази й зменшує рутинне написання шаблонів; він не приймає технічних рішень замість людини. Якщо доступу до agent немає, студент вручну створює ті самі specification, plan, tasks, code і tests — оцінюється зв’язок intent → evidence, а не доступ до інструмента. Покроковий setup винесено в [студентську інструкцію](SPEC_KIT_SETUP.md). [GitHub Spec Kit](https://github.github.com/spec-kit/)
+Перший executable результат ми отримуємо без додаткової SDD-інфраструктури: три невеликі Python-файли, чотири тести й одна вузька зміна. GitHub Spec Kit залишається розширеним способом пройти той самий ланцюг у Codex або Claude Code: `constitution → specify → clarify → plan → tasks → implement → converge`. Kit створює Markdown artifacts для кожної фази й зменшує рутинне написання шаблонів; він не приймає технічних рішень замість людини. Якщо доступу до agent немає, той самий результат можна відтворити за підготовленими, явно позначеними checkpoints — оцінюється зв’язок intent → evidence, а не доступ до інструмента. Покроковий setup винесено в [студентську інструкцію](SPEC_KIT_SETUP.md). [GitHub Spec Kit](https://github.github.com/spec-kit/)
 
 ### 1.1. Мініагент як міст від LT02 до SDD
 
@@ -130,6 +132,10 @@ Non-goal не означає «це ніколи не потрібно». Він
 
 У цій темі ми використовуємо легкий гібрид **spec-first + spec-anchored**: спочатку визначаємо observable behavior, а потім зберігаємо зв’язок між criterion, test, diff і evidence. Ми не застосовуємо spec-as-source: навчальна зміна надто мала, щоб виправдати генераційну інфраструктуру й окремий процес синхронізації.
 
+![Офіційний GitHub Spec Kit Quickstart із рекомендованим процесом SDD](visuals/external/spec-kit-quickstart-2026-09-16.png)
+
+*Зовнішня ілюстрація: [GitHub Spec Kit Quickstart](https://github.github.com/spec-kit/quickstart.html), доступ 16.09.2026. Знімок показує реальний документований workflow; він не доводить перевагу конкретного інструмента.*
+
 Обсяг specification має бути пропорційним невизначеності, ризику та радіусу зміни:
 
 | Ситуація | Пропорційний artifact |
@@ -230,6 +236,8 @@ Specification говорить, що потрібно. Verification Matrix за�
 
 Специфікація вже визначає потрібну поведінку. Тепер перевіримо, чи model proposal змінює саме ту enforcement boundary, якою володіє application, а не лише формулювання prompt.
 
+![Модель пропонує, validator перевіряє, application policy та людина визначають остаточне рішення](visuals/proposal-authority-boundary.svg)
+
 ## 7. Context package для AI coding assistant
 
 Виклик «зроби це безпечніше» дає AI надто багато свободи. Minimum useful context package для малої зміни містить:
@@ -244,9 +252,21 @@ Specification говорить, що потрібно. Verification Matrix за�
 
 Не слід передавати credentials, `.env`, персональні дані, приватні повідомлення або весь proprietary repository без перевірки policy й authorization.
 
-AI-generated plan корисний як proposal для пошуку пропущених dependencies. Він не є автоматичним дозволом змінювати кожний названий файл.
+План, запропонований AI, корисний як proposal для пошуку пропущених dependencies. Він не є автоматичним дозволом змінювати кожний названий файл.
 
-### 7.1. Де залишається мислення розробника
+### 7.1. Два короткі цикли замість одного великого patch
+
+У синхронному показі робочий каталог починається з `routing_app.py`, `test_policy.py` та `change-spec.md`. У baseline application приймає валідну model category, якщо `requires_human=False`. Це навмисно не виконує AC1/AC2. Чотири тести дають 2 pass і 2 fail: нормальний маршрут та invalid-semantics fallback працюють, апеляція C13 і доброчесність C14 ще не захищені. Так ми маємо незалежне очікування **до** того, як coding agent запропонує patch.
+
+Перший цикл бере лише AC1: «апеляція/оскарження → `human_review` незалежно від `grading`». Малий plan називає один змінюваний модуль, focused test, regression C01 і review diff. Codex або Claude Code може обрати конкретний Python expression; після його кроку викладач сам запускає tests. У підготовленому checkpoint `05_appeal_only` проходять три з чотирьох: AC1 став green, AC2 лишився red. Це **завершений перший приріст**, якщо diff не захопив другу вимогу і не зламав нормальну поведінку.
+
+Другий цикл бере лише AC2: «академічна доброчесність/плагіат → `human_review` незалежно від `administrative`». Він починається з уже перевіреного AC1, а не з чистого baseline. Після нового patch очікуємо 4/4 `OK` і окремо перевіряємо, що AC1/C13 та C01 не регресували. Підготовлений `03_application_policy` слугує fallback, якщо live agent недоступний. Порівняння `2/4 → 3/4 → 4/4` показує причинний зв’язок між кожною частиною specification, code і evidence; самі числа не є оцінкою загальної якості моделі.
+
+Короткий цикл не дозволяє автоматично прийняти будь-який passing patch. Якщо агент змінив обидві вимоги в першому кроці, тестова зелень не компенсує порушення scope: ми втратили спостережувану межу між двома рішеннями. Якщо агент додав нову залежність, web UI або database, diff виходить за non-goals. Тут SDD — спосіб тримати зміну малою та перевірною, а не команда «згенеруй весь проєкт». [Google Engineering Practices: Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)
+
+![Baseline і два прирости: 2 з 4, 3 з 4 та 4 з 4 тести](visuals/sdd-two-increments.svg)
+
+### 7.2. Де залишається мислення розробника
 
 AI-assisted development не повинна стискати весь engineering process до одного кроку «попросити — прийняти». У нашому workflow людське професійне судження залишається в різних точках:
 
@@ -301,11 +321,15 @@ if policy_name is not None:
 
 ## B4. Незалежна перевірка зміни
 
-Green tests після власного patch ще не завершують reasoning loop: implementation і generated test можуть поділяти одну помилкову передумову. Тому B4 перевіряє diff, oracle і чутливість suite через intentional mutation.
+Green tests після двох patch ще не завершують reasoning loop: implementation і generated test можуть поділяти одну помилкову передумову. Тому B4 порівнює обидва малі diff, oracle і чутливість suite через intentional mutation. Перший diff має реалізувати тільки апеляцію; другий додає доброчесність і зберігає попередній результат.
 
 ## 10. Small change і diff review
 
 Малий patch легше зрозуміти, перевірити й відкотити. Google Engineering Practices рекомендує small changes, оскільки їх швидше й ретельніше review, вони рідше створюють defects і простіші для rollback. [Google Engineering Practices: Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html)
+
+![Офіційна сторінка Google Engineering Practices з аргументами на користь малих змін коду](visuals/external/google-small-cls-2026-09-16.png)
+
+*Зовнішня ілюстрація: [Google Engineering Practices — Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), доступ 16.09.2026. Це інженерна настанова, а не кількісний benchmark.*
 
 Під час diff review запитуємо:
 
@@ -400,13 +424,17 @@ Failure доводить, що application-owned validator бачить відс
 
 Інтерпретація: нові criteria справді описують behavior, якого ще немає. Це очікуваний red state, а не «зламаний урок».
 
+### Перший приріст проходить лише AC1
+
+У `05_appeal_only` три з чотирьох tests проходять; C14/AC2 навмисно лишається red. Це не «майже готовий весь patch», а завершений вузький результат для апеляції, якщо diff не захопив другу вимогу. Так студент бачить, де закінчується один reviewable increment і починається наступний.
+
 ### Prompt-only tests однаково падають
 
 Інтерпретація: зміни instructions недостатньо для mandatory application guarantee.
 
 ### Application-policy tests проходять
 
-Інтерпретація: поточний patch задовольняє зафіксовані cases у цьому runtime. Не можна робити висновок про всі формулювання, мови або production inputs.
+Інтерпретація: після другого приросту поточний patch задовольняє зафіксовані cases у цьому runtime: 4/4. Не можна робити висновок про всі формулювання, мови або production inputs.
 
 ### Mutated policy дає один focused failure
 

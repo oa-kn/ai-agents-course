@@ -16,7 +16,7 @@
   <text class="sub" x="800" y="100" text-anchor="middle">Відмінність визначає контроль наступного кроку, state, tools і side effects</text>
 
   <g transform="translate(40 140)">
-    <rect width="350" height="610" rx="28" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
+    <rect width="350" height="610" fill="#e2e8f0" stroke="#64748b" stroke-width="4"/>
     <text class="cardTitle" x="175" y="55" text-anchor="middle">1. Один LLM call</text>
     <line x1="30" y1="82" x2="320" y2="82" stroke="#94a3b8" stroke-width="2"/>
     <text class="label" x="28" y="125">NEXT STEP</text><text class="value" x="28" y="158">визначає application</text>
@@ -27,7 +27,7 @@
   </g>
 
   <g transform="translate(430 140)">
-    <rect width="350" height="610" rx="28" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
+    <rect width="350" height="610" fill="#dbeafe" stroke="#2563eb" stroke-width="4"/>
     <text class="cardTitle" x="175" y="55" text-anchor="middle">2. Bounded LLM feature</text>
     <line x1="30" y1="82" x2="320" y2="82" stroke="#60a5fa" stroke-width="2"/>
     <text class="label" x="28" y="125">NEXT STEP</text><text class="value" x="28" y="158">визначає application</text>
@@ -38,7 +38,7 @@
   </g>
 
   <g transform="translate(820 140)">
-    <rect width="350" height="610" rx="28" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
+    <rect width="350" height="610" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>
     <text class="cardTitle" x="175" y="55" text-anchor="middle">3. Fixed workflow</text>
     <line x1="30" y1="82" x2="320" y2="82" stroke="#4ade80" stroke-width="2"/>
     <text class="label" x="28" y="125">NEXT STEP</text><text class="value" x="28" y="158">задає код або граф</text>
@@ -49,7 +49,7 @@
   </g>
 
   <g transform="translate(1210 140)">
-    <rect width="350" height="610" rx="28" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>
+    <rect width="350" height="610" fill="#ede9fe" stroke="#7c3aed" stroke-width="4"/>
     <text class="cardTitle" x="175" y="55" text-anchor="middle">4. Bounded agent</text>
     <line x1="30" y1="82" x2="320" y2="82" stroke="#a78bfa" stroke-width="2"/>
     <text class="label" x="28" y="125">NEXT STEP</text><text class="value" x="28" y="158">model пропонує</text>

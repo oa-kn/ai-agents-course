@@ -3,7 +3,7 @@
   <desc id="desc">Success criteria, fixed cases, baseline, одна зміна, eval і локальний висновок утворюють повторюваний цикл.</desc>
   <defs>
     <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3 Z" fill="#475569"/></marker>
-    <style>.b{rx:24;stroke-width:4}.t{font:650 24px system-ui,sans-serif;fill:#0f172a;text-anchor:middle}.s{font:19px system-ui,sans-serif;fill:#334155;text-anchor:middle}.a{stroke:#475569;stroke-width:5;fill:none;marker-end:url(#arr)}</style>
+    <style>.b{stroke-width:4}.t{font:650 24px system-ui,sans-serif;fill:#0f172a;text-anchor:middle}.s{font:19px system-ui,sans-serif;fill:#334155;text-anchor:middle}.a{stroke:#475569;stroke-width:5;fill:none;marker-end:url(#arr)}</style>
   </defs>
   <rect width="1200" height="720" fill="#f8fafc"/>
   <text x="600" y="58" class="t" font-size="34">Prompt/context зміну перевіряють як experiment</text>

@@ -124,6 +124,8 @@ Instructions можуть впливати на model behavior, але mandatory
 
 **Oracle** — незалежна підстава очікуваного результату: approved specification, domain rule, trusted example або незалежний implementation. Якщо code і test створені з одного помилкового припущення, green test може лише повторювати цю помилку.
 
+У лекційному прикладі є **два короткі цикли**. Baseline має два пройдені й два провалені тести. Перший приріст додає тільки appeal policy: C13 стає green, C14 лишається red (3/4). Другий додає academic-integrity policy без регресії (4/4). Після кожного приросту потрібно прочитати diff і назвати критерій, який він реалізує. Підготовлені checkpoints дають відтворювані стани; live coding agent може створити інший код, який проходить той самий oracle.
+
 **Test-the-test** перевіряє, чи test бачить релевантний defect. У demo навмисно прибирається academic-integrity guard. Очікування: падає саме AC2 test, а інші залишаються green. Це доводить чутливість suite до selected defect, але не повну correctness системи.
 
 ## Один change chain повністю
@@ -136,7 +138,8 @@ Instructions можуть впливати на model behavior, але mandatory
 | plan | application guard + focused tests; без provider/UI change |
 | boundary | policy у application code, не лише prompt |
 | evidence | C13, regression run, diff review |
-| test-the-test | видалити guard і побачити focused failure |
+| наступний приріст | додати AC2/C14 поверх перевіреного AC1 і повторити regression tests |
+| test-the-test | видалити academic-integrity guard і побачити AC2 focused failure |
 
 ## Як відтворити матеріал
 
@@ -166,17 +169,18 @@ python -X utf8 -m unittest discover -s tests -v
 
 ```powershell
 python -X utf8 -m unittest discover -s checkpoints/01_baseline -v
+python -X utf8 -m unittest discover -s checkpoints/05_appeal_only -v
 python -X utf8 -m unittest discover -s checkpoints/02_prompt_only -v
 python -X utf8 -m unittest discover -s checkpoints/03_application_policy -v
 python -X utf8 -m unittest discover -s checkpoints/04_mutated_policy -v
 python -X utf8 -m unittest discover -s tests -v
 ```
 
-Очікувана послідовність: два policy failures → ті самі failures → `OK` → один focused integrity failure → main suite знову `OK`.
+Очікувана послідовність: два policy failures → один integrity failure → два prompt-only failures → `OK` → один focused integrity failure → main suite знову `OK`.
 
 Якщо бачите import error, перевірте working directory. Якщо `git diff --no-index` повертає code 1, це означає, що відмінності знайдено. Prepared snapshots не змінюють main application, тому destructive rollback не потрібний.
 
-Для студентського маршруту достатньо notebook, `demo-app/README.md` і описаних вище checkpoints. Paid OpenAI access не потрібний.
+Для студентського маршруту достатньо notebook, `demo-app/README.md` і описаних вище checkpoints. Доступ до OpenAI або OpenRouter API не потрібний; обидва live маршрути є викладацьким доповненням.
 
 ## Короткий глосарій
 

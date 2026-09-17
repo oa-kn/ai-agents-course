@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Межа між пропозицією моделі та рішенням застосунку</title>
+  <desc id="desc">Модель пропонує категорію, validator перевіряє контракт, application policy визначає остаточний маршрут, людина підтверджує ризикові рішення.</desc>
+  <defs><marker id="a" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0 0L14 7L0 14Z" fill="#2F6FED"/></marker></defs>
+  <rect width="1600" height="900" fill="#F7F9FC"/>
+  <text x="90" y="100" font-family="Arial,sans-serif" font-size="52" font-weight="700" fill="#172033">Proposal ≠ authority</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g transform="translate(80 285)"><rect width="300" height="220" fill="#F2ECFF" stroke="#7655B5" stroke-width="5"/><text x="150" y="78" font-size="31" font-weight="700">Модель</text><text x="150" y="135" font-size="27">пропонує category</text><text x="150" y="180" font-size="24" fill="#52627A">probabilistic</text></g>
+    <path d="M400 395H505" stroke="#2F6FED" stroke-width="8" marker-end="url(#a)"/>
+    <g transform="translate(525 285)"><rect width="300" height="220" fill="#E9F4FF" stroke="#2F6FED" stroke-width="5"/><text x="150" y="78" font-size="31" font-weight="700">Validator</text><text x="150" y="135" font-size="27">перевіряє contract</text><text x="150" y="180" font-size="24" fill="#52627A">schema + semantics</text></g>
+    <path d="M845 395H950" stroke="#2F6FED" stroke-width="8" marker-end="url(#a)"/>
+    <g transform="translate(970 285)"><rect width="300" height="220" fill="#EAF6EF" stroke="#278353" stroke-width="5"/><text x="150" y="78" font-size="31" font-weight="700">Application policy</text><text x="150" y="135" font-size="27">визначає route</text><text x="150" y="180" font-size="24" fill="#52627A">deterministic guard</text></g>
+    <path d="M1290 395H1360" stroke="#2F6FED" stroke-width="8" marker-end="url(#a)"/>
+    <g transform="translate(1380 305)"><rect x="2" y="2" width="176" height="176" fill="#FFF2DB" stroke="#B46A16" stroke-width="5"/><text x="90" y="82" font-size="28" font-weight="700">Людина</text><text x="90" y="122" font-size="23">approval</text></g>
+    <text x="800" y="690" font-size="34" font-weight="700" fill="#172033">Модель пропонує; право остаточного рішення належить застосунку й людині</text>
+  </g>
+</svg>

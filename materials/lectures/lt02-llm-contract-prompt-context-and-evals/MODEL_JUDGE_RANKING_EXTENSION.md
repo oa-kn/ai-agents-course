@@ -1,43 +1,42 @@
-# LT02 — Додатковий блок: ранжування відповідей через LLM-judge
+# Додатковий блок: ранжування відповідей через LLM-judge
 
 ## Навіщо потрібен цей блок
 
-Це погоджене 5–7-хвилинне **extended** продовження `02_prompt_context_eval.ipynb`. Воно показує межу між детермінованою перевіркою та оцінкою за допомогою іншої мовної моделі. LLM-judge може порівняти ясність чи релевантність кількох відповідей, але не замінює schema validation, правила продукту або рішення людини.
+Це 5–7-хвилинне **extended (розширене)** продовження `02_prompt_context_eval.ipynb`. Воно показує межу між детермінованою перевіркою та оцінкою за допомогою іншої мовної моделі. LLM-judge може порівняти ясність чи релевантність кількох відповідей, але не замінює schema validation (перевірку за схемою), правила продукту або рішення людини.
 
 ## Сценарій
 
-Для неоднозначного case C07 кілька явно названих provider/model configurations створюють відповідь за тим самим контрактом. Application спершу перевіряє властивості, для яких існує точна відповідь: JSON parse, schema, allowlist категорій і `requires_human: true`. Лише відповіді, що пройшли ці перевірки, можна передати judge разом із видимою rubric.
+Для неоднозначного case (випадок) C07 кілька явно названих provider/model configurations (конфігурації) створюють відповідь за тим самим контрактом. Application (застосунок) спершу перевіряє властивості, для яких існує точна відповідь: JSON (структуровані дані JSON) parse, schema, allowlist категорій і `requires_human: true`. Лише відповіді, що пройшли ці перевірки, можна передати judge (суддя) разом із видимою rubric.
 
 | Час | Дія | Видимий доказ |
 |---:|---|---|
-| 0–2 хв | Зафіксувати case, rubric і model IDs | configuration record |
-| 2–4 хв | Виконати точні policy checks | pass/fail table |
-| 4–6 хв | Розібрати JSON із ranking judge | ranking і пояснення за критеріями |
-| 6–7 хв | Передати навмисно пошкоджений JSON | `judge_invalid_output → manual_review` |
+| 0–2 хв | Зафіксувати case (випадок), rubric (рубрика) і model IDs | configuration record (запис конфігурації) |
+| 2–4 хв | Виконати точні policy checks (перевірки правил застосунку) | pass/fail table |
+| 4–6 хв | Розібрати JSON (структуровані дані JSON) із ranking judge (модель для ранжування) | ranking (ранжування) і пояснення за критеріями |
+| 6–7 хв | Передати навмисно пошкоджений JSON (структуровані дані JSON) | `judge_invalid_output → manual_review` |
 
-## Межі повноважень judge
+## Межі повноважень judge (суддя)
 
 | Властивість | Хто або що вирішує |
 |---|---|
-| category належить allowlist | детермінований validator |
-| C07 має `requires_human: true` | детермінований product grader |
-| відповідь відповідає схемі | parser і schema validator |
-| пояснення є ясним і спирається на доречні evidence | LLM-judge як advisory signal |
-| остаточне продуктове рішення | людина та application policy |
+| category (категорія) належить allowlist | детермінований validator (валідатор) |
+| C07 має `requires_human: true` | детермінований product grader (оцінювач продукту) |
+| відповідь відповідає схемі | parser і schema validator (валідатор) |
+| пояснення є ясним і спирається на доречні evidence (свідчення) | LLM-judge як advisory signal |
+| остаточне продуктове рішення | людина та application policy (політика застосунку) |
 
-Висновок має бути локальним: «Для цього case, цих моделей, configuration і rubric judge запропонував такий порядок». Один запуск не є benchmark і не доводить загальної переваги моделі.
+Висновок має бути локальним: «Для цього case (випадок), цих моделей, configuration (конфігурація) і rubric judge (оцінювач за рубрикою) запропонував такий порядок». Один запуск не є benchmark (еталонне випробування) і не доводить загальної переваги моделі.
 
 ## Доступ і відновлення
 
-Основний live-шлях використовує явно записані model ID та endpoint у notebook. За відсутності платного доступу ту саму вправу можна повторити локально через Ollama, не змінюючи fixed case і rubric. Недоступний provider або некоректна відповідь judge мають завершитися станом `not_run` чи `manual_review`, а не вигаданою відповіддю моделі.
+Основний live-шлях використовує явно записані model ID та endpoint (кінцева точка API) у notebook. За відсутності платного доступу ту саму вправу можна повторити локально через Ollama, не змінюючи fixed case (незмінний випадок) і rubric. Недоступний provider (провайдер) або некоректна відповідь judge (суддя) мають завершитися станом `not_run` чи `manual_review`, а не вигаданою відповіддю моделі.
 
 ## Формативне питання
 
-Який критерій ви залишите детермінованим, навіть якщо judge пропонує інший ranking, і чому?
+Який критерій ви залишите детермінованим, навіть якщо judge (суддя) пропонує інший ranking (ранжування), і чому?
 
 ## Джерела
 
-- LT02 Notebook 2: fixed cases, один контрольований change і exact grader.
-- LT02 detailed plan: один live run не є model benchmark.
-- Pratik Bhavsar, Galileo, *Mastering LLM-as-a-Judge* (`REF-BOOK-007`): criterion decomposition, judge validation проти human/SME labels і відомі bias; використано як paraphrase-and-cite, без копіювання тексту, рисунків чи коду.
-- Sclar et al., [*Quantifying Language Models’ Sensitivity to Spurious Features in Prompt Design*](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html), ICLR 2024: empirical boundary для локального, а не універсального висновку.
+- [Ноутбук із порівнянням prompt/context конфігурацій](notebooks/02_prompt_context_eval.ipynb): fixed cases (незмінний набір випадків), одна контрольована зміна й точний оцінювач.
+- Pratik Bhavsar, Galileo, *Mastering LLM-as-a-Judge (велика мовна модель у ролі судді)* (`REF-BOOK-007`): criterion (критерій) decomposition, judge validation (перевірка моделі-оцінювача) проти human/SME labels (підписи) і відомі bias; використано як paraphrase-and-cite, без копіювання тексту, рисунків чи коду.
+- Sclar et al., [*Quantifying Language Models’ Sensitivity to Spurious Features in Prompt Design*](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html), ICLR 2024: empirical boundary (межа) для локального, а не універсального висновку.

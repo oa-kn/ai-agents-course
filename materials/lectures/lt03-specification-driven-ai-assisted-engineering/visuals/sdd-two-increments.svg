@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Два короткі SDD-прирости</title>
+  <desc id="desc">Послідовність baseline 2 з 4, апеляція 3 з 4, доброчесність 4 з 4, після кожного кроку тести й огляд різниці.</desc>
+  <defs><marker id="arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0 0L14 7L0 14Z" fill="#2F6FED"/></marker></defs>
+  <rect width="1600" height="900" fill="#F7F9FC"/>
+  <text x="100" y="110" font-family="Arial,sans-serif" font-size="54" font-weight="700" fill="#172033">Одна специфікація — два перевірені прирости</text>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(100 250)"><rect width="370" height="300" fill="#E8EDF5" stroke="#52627A" stroke-width="5"/><text x="40" y="70" font-size="32" font-weight="700" fill="#172033">BASELINE</text><text x="40" y="140" font-size="66" font-weight="700" fill="#B5473C">2 / 4</text><text x="40" y="205" font-size="29" fill="#39465A">AC1 ✕  AC2 ✕</text><text x="40" y="255" font-size="25" fill="#52627A">Спочатку oracle</text></g>
+    <path d="M490 400H595" stroke="#2F6FED" stroke-width="8" marker-end="url(#arrow)"/>
+    <g transform="translate(615 250)"><rect width="370" height="300" fill="#E9F4FF" stroke="#2F6FED" stroke-width="5"/><text x="40" y="70" font-size="32" font-weight="700" fill="#172033">ПРИРІСТ 1 · AC1</text><text x="40" y="140" font-size="66" font-weight="700" fill="#2F6FED">3 / 4</text><text x="40" y="205" font-size="29" fill="#39465A">Апеляція ✓  AC2 ✕</text><text x="40" y="255" font-size="25" fill="#52627A">Тест → diff → verdict</text></g>
+    <path d="M1005 400H1110" stroke="#2F6FED" stroke-width="8" marker-end="url(#arrow)"/>
+    <g transform="translate(1130 250)"><rect width="370" height="300" fill="#EAF6EF" stroke="#278353" stroke-width="5"/><text x="40" y="70" font-size="32" font-weight="700" fill="#172033">ПРИРІСТ 2 · AC2</text><text x="40" y="140" font-size="66" font-weight="700" fill="#278353">4 / 4</text><text x="40" y="205" font-size="29" fill="#39465A">AC1 ✓  Доброчесність ✓</text><text x="40" y="255" font-size="25" fill="#52627A">Повторний regression run</text></g>
+    <rect x="315" y="660" width="970" height="100" fill="#172033"/><text x="800" y="724" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF">Кожен крок має окремий критерій, тест і review diff</text>
+  </g>
+</svg>

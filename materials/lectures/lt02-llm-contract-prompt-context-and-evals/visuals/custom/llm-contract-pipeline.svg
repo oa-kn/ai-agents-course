@@ -3,7 +3,7 @@
   <desc id="desc">Від bounded task через model request, два рівні validation до accept, retry, fallback або human review.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker>
-    <style>.box{rx:18;stroke-width:3}.t{font:600 24px system-ui,sans-serif;fill:#0f172a;text-anchor:middle}.s{font:18px system-ui,sans-serif;fill:#334155;text-anchor:middle}.a{stroke:#334155;stroke-width:4;fill:none;marker-end:url(#arrow)}</style>
+    <style>.box{stroke-width:3}.t{font:600 24px system-ui,sans-serif;fill:#0f172a;text-anchor:middle}.s{font:18px system-ui,sans-serif;fill:#334155;text-anchor:middle}.a{stroke:#334155;stroke-width:4;fill:none;marker-end:url(#arrow)}</style>
   </defs>
   <rect width="1440" height="520" fill="#f8fafc"/>
   <text x="720" y="52" class="t" font-size="32">LLM як програмна залежність</text>
