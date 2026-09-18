@@ -10,7 +10,7 @@
 
 Потрібні Python, Git, базове розуміння HTTP/JSON і завершений P01. Працюйте у [notebook](notebooks/P02_contract_validation_and_eval.ipynb) через `Restart Kernel → Run All`.
 
-Основний live маршрут — direct OpenAI. Для звичайного Chat Completions виклику дозволений OpenRouter через OpenAI-compatible client; його structured-output support залежить від моделі, а Responses/streaming parity не припускається. Якщо paid route недоступний, використайте Ollama або завершіть deterministic contract/validation/failure частини й чесно позначте live eval як `not run`. Не підміняйте модельну відповідь заготовленим JSON.
+Основний live маршрут — direct OpenAI через Responses API. Якщо paid route недоступний, notebook підтримує Ollama через OpenAI-compatible Chat Completions: model повертає JSON, після чого application перевіряє його тим самим Pydantic contract. Цей fallback не доводить parity з Responses API, а валідний JSON не замінює semantic і policy checks. Якщо Ollama також недоступна, завершіть deterministic contract/validation/failure частини й чесно позначте live eval як `not run`. Не підміняйте модельну відповідь заготовленим JSON. OpenRouter можна використовувати лише як окремо перевірений маршрут, бо його structured-output support залежить від моделі.
 
 ## Що реалізувати
 
@@ -43,7 +43,7 @@ AI можна використовувати для генерації коду,
 - Помилка Pydantic: звірте labels, required fields, типи та правило `requires_human`; повторіть повний запуск.
 - `401`: перевірте локальне налаштування ключа й billing, не додаючи ключ у notebook або commit.
 - `429`/timeout: застосуйте один bounded retry або зафіксуйте `not run`; не видавайте старий чи вигаданий result за новий.
-- Provider unavailable: використайте документований Ollama fallback або завершіть deterministic route з явною межею evidence.
+- Provider unavailable: для Ollama спочатку виконайте `ollama serve`, а якщо notebook повідомляє про відсутню model — `ollama pull llama3.2:3b`; інакше завершіть deterministic route з явною межею evidence.
 
 ## Самоперевірка
 
