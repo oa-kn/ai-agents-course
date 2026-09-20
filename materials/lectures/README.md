@@ -4,7 +4,7 @@
 
 | № | Тема |
 |---:|---|
-| 1 | [Від проблеми до AI-рішення](lt01-introduction-and-ai-solution-choice/README.md) |
+| 1 | [Від проблеми до AI-рішення](../topics/lt01-introduction-and-ai-solution-choice/student/README.md) |
 | 2 | [LLM як програмна залежність](lt02-llm-contract-prompt-context-and-evals/README.md) |
 | 3 | [Розробка на основі специфікацій та AI-assisted engineering](lt03-specification-driven-ai-assisted-engineering/README.md) |
 
