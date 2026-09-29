@@ -1,6 +1,5 @@
-# Private authoring workspace is versioned; other TMP content remains local.
-/TMP/*
-!/TMP/course-design-workspace/
+# Transient authoring output remains local; no TMP workspace is versioned.
+/TMP/
 
 # Secrets and local configuration
 .env
@@ -33,7 +32,7 @@ Desktop.ini
 
 # Generated files
 .playwright-cli/
-build/
+/tools/build/
 dist/
 exports/
 **/exports/
@@ -51,3 +50,11 @@ ollama-data/
 .cache/
 cache/
 downloads/
+
+# Local source archive: raw PDFs, DOCX, TXT and other restricted source files
+/references/local-sources/
+
+# Downloaded public books/materials staged for review before intake
+# (already covered by the generic `downloads/` rule above; kept explicit for clarity)
+/references/downloads/
+/Claude outputs
