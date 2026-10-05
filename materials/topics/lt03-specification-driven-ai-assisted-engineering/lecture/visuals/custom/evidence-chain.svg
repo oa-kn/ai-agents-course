@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title-evidence-chain desc-evidence-chain">
+<title id="title-evidence-chain">Ланцюг доказів від запиту до вердикту</title>
+<desc id="desc-evidence-chain">Верхній ряд зліва направо: запит → специфікація → план → задачі → patch; специфікацію, план і задачі агент пропонує, а людина приймає; patch пропонує агент. Далі вниз і нижній ряд справа наліво: тести (52 без мережі) → перегляд diff → мутація (точковий збій) → eval (модель і дата) → вердикт людини. Від вердикту зворотна стрілка веде до специфікації: відкритий ризик або умова перегляду повертає роботу до уточнення специфікації.</desc>
+<style>svg{--c-bg:#ffffff;--c-surface:#ffffff;--c-ink:#1f2933;--c-ink-muted:#3e4c59;--c-neutral-100:#f5f7fa;--c-neutral-500:#7b8794;--c-neutral-700:#3e4c59;--c-accent-100:#e6eef6;--c-accent-500:#5980a6;--c-accent-700:#3b5d7f;--c-accent-900:#22384f;--c-on-final:#ffffff;--c-accent2-100:#e3f2ef;--c-accent2-700:#2f6f64;--c-yellow-100:#f7e59f;--c-yellow-700:#9c7c0b;--c-green-100:#b6eabf;--c-green-700:#137738;--c-orange-100:#ffcfa5;--c-orange-700:#ae5528;--c-red-100:#ffc1ba;--c-red-700:#a43b38;}@media (prefers-color-scheme: dark){svg{--c-bg:#161d26;--c-surface:#1f2933;--c-ink:#f5f7fa;--c-ink-muted:#cbd2d9;--c-neutral-100:#27313d;--c-neutral-500:#9aa5b1;--c-neutral-700:#cbd2d9;--c-accent-100:#22384f;--c-accent-500:#7fa3c7;--c-accent-700:#8fb0cf;--c-accent-900:#aec4da;--c-on-final:#11202e;--c-accent2-100:#173a35;--c-accent2-700:#6cc3b3;--c-yellow-100:#3d3514;--c-yellow-700:#e0c75a;--c-green-100:#183a26;--c-green-700:#6fcf97;--c-orange-100:#40280f;--c-orange-700:#f0a35e;--c-red-100:#43191b;--c-red-700:#f08a8a;}}text{font-family:Arial, 'Liberation Sans', sans-serif;}.bg{fill:var(--c-bg);}.t{fill:var(--c-ink);}.t-muted{fill:var(--c-ink-muted);}.t-final{fill:var(--c-on-final);}.node{stroke-width:3px;}.edge{fill:none;stroke:var(--c-neutral-700);stroke-width:2px;}.ah{fill:var(--c-neutral-700);}.s-step{fill:var(--c-surface);stroke:var(--c-neutral-700);}.s-input{fill:var(--c-accent-100);stroke:var(--c-accent-700);}.s-alt{fill:var(--c-accent2-100);stroke:var(--c-accent2-700);}.s-decision{fill:var(--c-yellow-100);stroke:var(--c-yellow-700);}.s-pass{fill:var(--c-green-100);stroke:var(--c-green-700);}.s-review{fill:var(--c-orange-100);stroke:var(--c-orange-700);}.s-fail{fill:var(--c-red-100);stroke:var(--c-red-700);stroke-dasharray:14 9;}.s-open{fill:var(--c-neutral-100);stroke:var(--c-neutral-500);stroke-dasharray:14 9;}.s-final{fill:var(--c-accent-900);stroke:var(--c-accent-900);}.s-header{fill:var(--c-neutral-100);stroke:var(--c-neutral-700);}</style>
+<defs><marker id="ah-evidence-chain" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="strokeWidth" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1600" height="700"/>
+<text class="t" x="40.0" y="56.0" font-size="36" font-weight="bold" text-anchor="start">Ланцюг доказів: агент пропонує, людина перевіряє</text>
+<rect class="node s-input" x="20" y="110" width="280" height="140"/>
+<text class="t" x="160.0" y="171.9" font-size="28" font-weight="bold" text-anchor="middle">Запит</text>
+<text class="t-muted" x="160.0" y="207.7" font-size="28" text-anchor="middle">замовник</text>
+<rect class="node s-alt" x="340" y="110" width="280" height="140"/>
+<text class="t" x="480.0" y="154.0" font-size="28" font-weight="bold" text-anchor="middle">Специфікація</text>
+<text class="t-muted" x="480.0" y="189.8" font-size="28" text-anchor="middle">агент пропонує,</text>
+<text class="t-muted" x="480.0" y="225.6" font-size="28" text-anchor="middle">людина приймає</text>
+<rect class="node s-alt" x="660" y="110" width="280" height="140"/>
+<text class="t" x="800.0" y="154.0" font-size="28" font-weight="bold" text-anchor="middle">План</text>
+<text class="t-muted" x="800.0" y="189.8" font-size="28" text-anchor="middle">агент пропонує,</text>
+<text class="t-muted" x="800.0" y="225.6" font-size="28" text-anchor="middle">людина приймає</text>
+<rect class="node s-alt" x="980" y="110" width="280" height="140"/>
+<text class="t" x="1120.0" y="154.0" font-size="28" font-weight="bold" text-anchor="middle">Задачі</text>
+<text class="t-muted" x="1120.0" y="189.8" font-size="28" text-anchor="middle">агент пропонує,</text>
+<text class="t-muted" x="1120.0" y="225.6" font-size="28" text-anchor="middle">людина приймає</text>
+<rect class="node s-alt" x="1300" y="110" width="280" height="140"/>
+<text class="t" x="1440.0" y="171.9" font-size="28" font-weight="bold" text-anchor="middle">Patch</text>
+<text class="t-muted" x="1440.0" y="207.7" font-size="28" text-anchor="middle">пропонує агент</text>
+<path class="edge" d="M300,180.0 L339,180.0" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M620,180.0 L659,180.0" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M940,180.0 L979,180.0" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M1260,180.0 L1299,180.0" marker-end="url(#ah-evidence-chain)"/>
+<rect class="node s-step" x="1300" y="430" width="280" height="140"/>
+<text class="t" x="1440.0" y="491.9" font-size="28" font-weight="bold" text-anchor="middle">Тести</text>
+<text class="t-muted" x="1440.0" y="527.7" font-size="28" text-anchor="middle">52 без мережі</text>
+<rect class="node s-step" x="980" y="430" width="280" height="140"/>
+<text class="t" x="1120.0" y="491.9" font-size="28" font-weight="bold" text-anchor="middle">Перегляд diff</text>
+<text class="t-muted" x="1120.0" y="527.7" font-size="28" text-anchor="middle">розробник</text>
+<rect class="node s-step" x="660" y="430" width="280" height="140"/>
+<text class="t" x="800.0" y="491.9" font-size="28" font-weight="bold" text-anchor="middle">Мутація</text>
+<text class="t-muted" x="800.0" y="527.7" font-size="28" text-anchor="middle">точковий збій</text>
+<rect class="node s-step" x="340" y="430" width="280" height="140"/>
+<text class="t" x="480.0" y="491.9" font-size="28" font-weight="bold" text-anchor="middle">Eval</text>
+<text class="t-muted" x="480.0" y="527.7" font-size="28" text-anchor="middle">модель · дата</text>
+<rect class="node s-pass" x="20" y="430" width="280" height="140"/>
+<text class="t" x="160.0" y="491.9" font-size="28" font-weight="bold" text-anchor="middle">Вердикт</text>
+<text class="t-muted" x="160.0" y="527.7" font-size="28" text-anchor="middle">людина</text>
+<path class="edge" d="M1440.0,250 L1440.0,429" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M1300,500.0 L1261,500.0" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M980,500.0 L941,500.0" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M660,500.0 L621,500.0" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M340,500.0 L301,500.0" marker-end="url(#ah-evidence-chain)"/>
+<path class="edge" d="M160.0,430 L160.0,340 L400,340 L400,251" marker-end="url(#ah-evidence-chain)"/>
+<text class="t-muted" x="416.0" y="330.0" font-size="26" text-anchor="start">відкритий ризик → перегляд специфікації</text>
+<text class="t-muted" x="40.0" y="660.0" font-size="26" text-anchor="start">Бірюзові блоки — пропозиції агента, які приймає людина; решту ланок забезпечує розробник</text>
+</svg>

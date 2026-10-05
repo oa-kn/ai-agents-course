@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title-perception-vs-measurement desc-perception-vs-measurement">
+<title id="title-perception-vs-measurement">Очікування, відчуття і вимір у дослідженні METR 2025</title>
+<desc id="desc-perception-vs-measurement">Стовпчикова діаграма: до дослідження розробники очікували прискорення на 24%, після роботи вважали, що прискорилися на 20%, а вимірювання показало, що з AI задачі виконувалися на 19% довше. METR 2025, 16 досвідчених розробників, 246 задач; в оновленні 2026 року METR позначив результат як застарілий.</desc>
+<style>svg{--c-bg:#ffffff;--c-surface:#ffffff;--c-ink:#1f2933;--c-ink-muted:#3e4c59;--c-neutral-100:#f5f7fa;--c-neutral-500:#7b8794;--c-neutral-700:#3e4c59;--c-accent-100:#e6eef6;--c-accent-500:#5980a6;--c-accent-700:#3b5d7f;--c-accent-900:#22384f;--c-on-final:#ffffff;--c-accent2-100:#e3f2ef;--c-accent2-700:#2f6f64;--c-yellow-100:#f7e59f;--c-yellow-700:#9c7c0b;--c-green-100:#b6eabf;--c-green-700:#137738;--c-orange-100:#ffcfa5;--c-orange-700:#ae5528;--c-red-100:#ffc1ba;--c-red-700:#a43b38;}@media (prefers-color-scheme: dark){svg{--c-bg:#161d26;--c-surface:#1f2933;--c-ink:#f5f7fa;--c-ink-muted:#cbd2d9;--c-neutral-100:#27313d;--c-neutral-500:#9aa5b1;--c-neutral-700:#cbd2d9;--c-accent-100:#22384f;--c-accent-500:#7fa3c7;--c-accent-700:#8fb0cf;--c-accent-900:#aec4da;--c-on-final:#11202e;--c-accent2-100:#173a35;--c-accent2-700:#6cc3b3;--c-yellow-100:#3d3514;--c-yellow-700:#e0c75a;--c-green-100:#183a26;--c-green-700:#6fcf97;--c-orange-100:#40280f;--c-orange-700:#f0a35e;--c-red-100:#43191b;--c-red-700:#f08a8a;}}text{font-family:Arial, 'Liberation Sans', sans-serif;}.bg{fill:var(--c-bg);}.t{fill:var(--c-ink);}.t-muted{fill:var(--c-ink-muted);}.t-final{fill:var(--c-on-final);}.node{stroke-width:3px;}.edge{fill:none;stroke:var(--c-neutral-700);stroke-width:2px;}.ah{fill:var(--c-neutral-700);}.s-step{fill:var(--c-surface);stroke:var(--c-neutral-700);}.s-input{fill:var(--c-accent-100);stroke:var(--c-accent-700);}.s-alt{fill:var(--c-accent2-100);stroke:var(--c-accent2-700);}.s-decision{fill:var(--c-yellow-100);stroke:var(--c-yellow-700);}.s-pass{fill:var(--c-green-100);stroke:var(--c-green-700);}.s-review{fill:var(--c-orange-100);stroke:var(--c-orange-700);}.s-fail{fill:var(--c-red-100);stroke:var(--c-red-700);stroke-dasharray:14 9;}.s-open{fill:var(--c-neutral-100);stroke:var(--c-neutral-500);stroke-dasharray:14 9;}.s-final{fill:var(--c-accent-900);stroke:var(--c-accent-900);}.s-header{fill:var(--c-neutral-100);stroke:var(--c-neutral-700);}</style>
+<defs><marker id="ah-perception-vs-measurement" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="strokeWidth" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1600" height="760"/>
+<text class="t" x="40.0" y="56.0" font-size="36" font-weight="bold" text-anchor="start">METR 2025: відчуття прискорення проти виміру</text>
+<rect class="node s-decision" x="200" y="208" width="300" height="192"/>
+<text class="t" x="350.0" y="190.0" font-size="36" font-weight="bold" text-anchor="middle">+24%</text>
+<text class="t" x="350.0" y="650.0" font-size="30" font-weight="bold" text-anchor="middle">очікували</text>
+<rect class="node s-decision" x="590" y="240" width="300" height="160"/>
+<text class="t" x="740.0" y="222.0" font-size="36" font-weight="bold" text-anchor="middle">+20%</text>
+<text class="t" x="740.0" y="650.0" font-size="30" font-weight="bold" text-anchor="middle">відчули</text>
+<rect class="node s-fail" x="980" y="400" width="300" height="152"/>
+<text class="t" x="1130.0" y="596.0" font-size="36" font-weight="bold" text-anchor="middle">−19%</text>
+<text class="t" x="1130.0" y="650.0" font-size="30" font-weight="bold" text-anchor="middle">виміряно</text>
+<path class="edge" d="M180,400 L1300,400"/>
+<text class="t-muted" x="170.0" y="410.0" font-size="28" text-anchor="end">0</text>
+<text class="t-muted" x="1320.0" y="225.0" font-size="26" text-anchor="start">прискорення</text>
+<text class="t-muted" x="1320.0" y="575.0" font-size="26" text-anchor="start">сповільнення</text>
+<text class="t-muted" x="800.0" y="715.0" font-size="26" text-anchor="middle">METR 2025: 16 розробників, 246 задач. Результат застарів за оновленням METR 2026.</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title-parse-endpoint-flow desc-parse-endpoint-flow">
+<title id="title-parse-endpoint-flow">Шлях запиту POST /tasks/parse</title>
+<desc id="desc-parse-endpoint-flow">Основний шлях зліва направо: текст → перевірка довжини → модель із датою від застосунку → перевірка структури → правила полів → задача з path llm. Некоректна довжина — 422, модель не викликається. Збій виклику моделі, invalid_structure і invalid_semantics ведуть до питання, чи дозволено retry: так — лише для timeout або rate_limited і лише один раз, повертаємося до моделі; ні або retry вичерпано — rules_fallback: 201, parsed false, reason — назва стану, needs_review true, лише однозначне з тексту.</desc>
+<style>svg{--c-bg:#ffffff;--c-surface:#ffffff;--c-ink:#1f2933;--c-ink-muted:#3e4c59;--c-neutral-100:#f5f7fa;--c-neutral-500:#7b8794;--c-neutral-700:#3e4c59;--c-accent-100:#e6eef6;--c-accent-500:#5980a6;--c-accent-700:#3b5d7f;--c-accent-900:#22384f;--c-on-final:#ffffff;--c-accent2-100:#e3f2ef;--c-accent2-700:#2f6f64;--c-yellow-100:#f7e59f;--c-yellow-700:#9c7c0b;--c-green-100:#b6eabf;--c-green-700:#137738;--c-orange-100:#ffcfa5;--c-orange-700:#ae5528;--c-red-100:#ffc1ba;--c-red-700:#a43b38;}@media (prefers-color-scheme: dark){svg{--c-bg:#161d26;--c-surface:#1f2933;--c-ink:#f5f7fa;--c-ink-muted:#cbd2d9;--c-neutral-100:#27313d;--c-neutral-500:#9aa5b1;--c-neutral-700:#cbd2d9;--c-accent-100:#22384f;--c-accent-500:#7fa3c7;--c-accent-700:#8fb0cf;--c-accent-900:#aec4da;--c-on-final:#11202e;--c-accent2-100:#173a35;--c-accent2-700:#6cc3b3;--c-yellow-100:#3d3514;--c-yellow-700:#e0c75a;--c-green-100:#183a26;--c-green-700:#6fcf97;--c-orange-100:#40280f;--c-orange-700:#f0a35e;--c-red-100:#43191b;--c-red-700:#f08a8a;}}text{font-family:Arial, 'Liberation Sans', sans-serif;}.bg{fill:var(--c-bg);}.t{fill:var(--c-ink);}.t-muted{fill:var(--c-ink-muted);}.t-final{fill:var(--c-on-final);}.node{stroke-width:3px;}.edge{fill:none;stroke:var(--c-neutral-700);stroke-width:2px;}.ah{fill:var(--c-neutral-700);}.s-step{fill:var(--c-surface);stroke:var(--c-neutral-700);}.s-input{fill:var(--c-accent-100);stroke:var(--c-accent-700);}.s-alt{fill:var(--c-accent2-100);stroke:var(--c-accent2-700);}.s-decision{fill:var(--c-yellow-100);stroke:var(--c-yellow-700);}.s-pass{fill:var(--c-green-100);stroke:var(--c-green-700);}.s-review{fill:var(--c-orange-100);stroke:var(--c-orange-700);}.s-fail{fill:var(--c-red-100);stroke:var(--c-red-700);stroke-dasharray:14 9;}.s-open{fill:var(--c-neutral-100);stroke:var(--c-neutral-500);stroke-dasharray:14 9;}.s-final{fill:var(--c-accent-900);stroke:var(--c-accent-900);}.s-header{fill:var(--c-neutral-100);stroke:var(--c-neutral-700);}</style>
+<defs><marker id="ah-parse-endpoint-flow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="strokeWidth" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1600" height="900"/>
+<text class="t" x="40.0" y="56.0" font-size="36" font-weight="bold" text-anchor="start">POST /tasks/parse: модель — один блок у ланцюгу</text>
+<rect class="node s-input" x="20" y="130" width="240" height="150"/>
+<text class="t" x="140.0" y="198.2" font-size="28" font-weight="bold" text-anchor="middle">Текст</text>
+<text class="t-muted" x="140.0" y="232.0" font-size="26" text-anchor="middle">від користувача</text>
+<rect class="node s-decision" x="284" y="130" width="240" height="150"/>
+<text class="t" x="404.0" y="181.5" font-size="28" font-weight="bold" text-anchor="middle">Довжина</text>
+<text class="t-muted" x="404.0" y="215.4" font-size="26" text-anchor="middle">1–500</text>
+<text class="t-muted" x="404.0" y="248.7" font-size="26" text-anchor="middle">символів?</text>
+<rect class="node s-alt" x="548" y="130" width="240" height="150"/>
+<text class="t" x="668.0" y="181.5" font-size="28" font-weight="bold" text-anchor="middle">Модель</text>
+<text class="t-muted" x="668.0" y="215.4" font-size="26" text-anchor="middle">+ дата</text>
+<text class="t-muted" x="668.0" y="248.7" font-size="26" text-anchor="middle">від застосунку</text>
+<rect class="node s-decision" x="812" y="130" width="240" height="150"/>
+<text class="t" x="932.0" y="181.5" font-size="28" font-weight="bold" text-anchor="middle">Структура</text>
+<text class="t-muted" x="932.0" y="215.4" font-size="26" text-anchor="middle">JSON</text>
+<text class="t-muted" x="932.0" y="248.7" font-size="26" text-anchor="middle">за схемою?</text>
+<rect class="node s-decision" x="1076" y="130" width="240" height="150"/>
+<text class="t" x="1196.0" y="180.2" font-size="28" font-weight="bold" text-anchor="middle">Правила</text>
+<text class="t" x="1196.0" y="216.1" font-size="28" font-weight="bold" text-anchor="middle">полів</text>
+<text class="t-muted" x="1196.0" y="249.9" font-size="26" text-anchor="middle">застосунку</text>
+<rect class="node s-pass" x="1340" y="130" width="240" height="150"/>
+<text class="t" x="1460.0" y="181.5" font-size="28" font-weight="bold" text-anchor="middle">Задача</text>
+<text class="t-muted" x="1460.0" y="215.4" font-size="26" text-anchor="middle">201</text>
+<text class="t-muted" x="1460.0" y="248.7" font-size="26" text-anchor="middle">path: llm</text>
+<path class="edge" d="M260,205.0 L283,205.0" marker-end="url(#ah-parse-endpoint-flow)"/>
+<path class="edge" d="M524,205.0 L547,205.0" marker-end="url(#ah-parse-endpoint-flow)"/>
+<path class="edge" d="M788,205.0 L811,205.0" marker-end="url(#ah-parse-endpoint-flow)"/>
+<path class="edge" d="M1052,205.0 L1075,205.0" marker-end="url(#ah-parse-endpoint-flow)"/>
+<path class="edge" d="M1316,205.0 L1339,205.0" marker-end="url(#ah-parse-endpoint-flow)"/>
+<rect class="node s-fail" x="284" y="420" width="240" height="150"/>
+<text class="t" x="404.0" y="471.5" font-size="28" font-weight="bold" text-anchor="middle">422</text>
+<text class="t-muted" x="404.0" y="505.4" font-size="26" text-anchor="middle">модель не</text>
+<text class="t-muted" x="404.0" y="538.7" font-size="26" text-anchor="middle">викликається</text>
+<path class="edge" d="M404.0,280 L404.0,419" marker-end="url(#ah-parse-endpoint-flow)"/>
+<text class="t-muted" x="416.0" y="360.0" font-size="26" text-anchor="start">ні</text>
+<rect class="node s-decision" x="610" y="420" width="720" height="150"/>
+<text class="t" x="970.0" y="471.5" font-size="28" font-weight="bold" text-anchor="middle">Retry дозволено?</text>
+<text class="t" x="970.0" y="505.4" font-size="26" text-anchor="middle">лише timeout або rate_limited,</text>
+<text class="t" x="970.0" y="538.7" font-size="26" text-anchor="middle">лише після першої спроби</text>
+<path class="edge" d="M758,280 L758,419" marker-end="url(#ah-parse-endpoint-flow)"/>
+<text class="t-muted" x="770.0" y="352.0" font-size="26" text-anchor="start">збій виклику</text>
+<path class="edge" d="M932.0,280 L932.0,419" marker-end="url(#ah-parse-endpoint-flow)"/>
+<text class="t-muted" x="944.0" y="392.0" font-size="26" text-anchor="start">invalid_structure</text>
+<path class="edge" d="M1196.0,280 L1196.0,419" marker-end="url(#ah-parse-endpoint-flow)"/>
+<text class="t-muted" x="1208.0" y="352.0" font-size="26" text-anchor="start">invalid_semantics</text>
+<path class="edge" d="M640,420 L640,281" marker-end="url(#ah-parse-endpoint-flow)"/>
+<text class="t-muted" x="628.0" y="350.0" font-size="26" text-anchor="end">так: retry</text>
+<rect class="node s-review" x="560" y="680" width="820" height="150"/>
+<text class="t" x="970.0" y="729.0" font-size="28" font-weight="bold" text-anchor="middle">rules_fallback: 201, parsed: false</text>
+<text class="t" x="970.0" y="764.8" font-size="28" text-anchor="middle">reason — назва стану, needs_review: true</text>
+<text class="t-muted" x="970.0" y="800.6" font-size="28" text-anchor="middle">лише однозначне з тексту</text>
+<path class="edge" d="M970.0,570 L970.0,679" marker-end="url(#ah-parse-endpoint-flow)"/>
+<text class="t-muted" x="982.0" y="632.0" font-size="26" text-anchor="start">ні або retry вичерпано</text>
+<text class="t-muted" x="40.0" y="870.0" font-size="26" text-anchor="start">Дату, правила полів, retry і fallback визначає код застосунку; модель лише пропонує поля</text>
+</svg>

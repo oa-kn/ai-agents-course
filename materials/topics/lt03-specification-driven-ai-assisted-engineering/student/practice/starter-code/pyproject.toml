@@ -1,0 +1,24 @@
+[project]
+name = "bug-report-clarifier"
+version = "0.1.0"
+description = "Уточнювач звітів про помилки: практична робота з розробки на основі специфікацій"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.9",
+    "openai>=1.50",
+    "python-dotenv>=1.0",
+    "tzdata>=2024.1",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

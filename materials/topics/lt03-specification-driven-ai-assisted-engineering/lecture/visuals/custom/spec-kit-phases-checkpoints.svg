@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" role="img" aria-labelledby="title-spec-kit-phases-checkpoints desc-spec-kit-phases-checkpoints">
+<title id="title-spec-kit-phases-checkpoints">Фази GitHub Spec Kit і контрольні точки демо</title>
+<desc id="desc-spec-kit-phases-checkpoints">Таблиця з восьми рядків. Фази: правила проєкту (constitution) — constitution.md, підготовлено заздалегідь, 00_start; специфікація — spec.md, поведінка без реалізації, 01_specified; уточнення — spec.md з Clarifications, відповіді збігаються з рішеннями замовника, 02_clarified; план — plan.md і допоміжні документи, правила полів у коді, 03_planned; задачі — tasks.md, тести раніше за код, 04_tasks; реалізація — код і тести, людина підтверджує кожну зміну, 05_implemented; перевірка людиною — тести, diff, мутація, eval, розробник запускає сам без .env, 06_mutated і 07_evaluated; звірка (converge) — звіт розбіжностей, підказка, а не доказ. Стрілки показують порядок фаз.</desc>
+<style>svg{--c-bg:#ffffff;--c-surface:#ffffff;--c-ink:#1f2933;--c-ink-muted:#3e4c59;--c-neutral-100:#f5f7fa;--c-neutral-500:#7b8794;--c-neutral-700:#3e4c59;--c-accent-100:#e6eef6;--c-accent-500:#5980a6;--c-accent-700:#3b5d7f;--c-accent-900:#22384f;--c-on-final:#ffffff;--c-accent2-100:#e3f2ef;--c-accent2-700:#2f6f64;--c-yellow-100:#f7e59f;--c-yellow-700:#9c7c0b;--c-green-100:#b6eabf;--c-green-700:#137738;--c-orange-100:#ffcfa5;--c-orange-700:#ae5528;--c-red-100:#ffc1ba;--c-red-700:#a43b38;}@media (prefers-color-scheme: dark){svg{--c-bg:#161d26;--c-surface:#1f2933;--c-ink:#f5f7fa;--c-ink-muted:#cbd2d9;--c-neutral-100:#27313d;--c-neutral-500:#9aa5b1;--c-neutral-700:#cbd2d9;--c-accent-100:#22384f;--c-accent-500:#7fa3c7;--c-accent-700:#8fb0cf;--c-accent-900:#aec4da;--c-on-final:#11202e;--c-accent2-100:#173a35;--c-accent2-700:#6cc3b3;--c-yellow-100:#3d3514;--c-yellow-700:#e0c75a;--c-green-100:#183a26;--c-green-700:#6fcf97;--c-orange-100:#40280f;--c-orange-700:#f0a35e;--c-red-100:#43191b;--c-red-700:#f08a8a;}}text{font-family:Arial, 'Liberation Sans', sans-serif;}.bg{fill:var(--c-bg);}.t{fill:var(--c-ink);}.t-muted{fill:var(--c-ink-muted);}.t-final{fill:var(--c-on-final);}.node{stroke-width:3px;}.edge{fill:none;stroke:var(--c-neutral-700);stroke-width:2px;}.ah{fill:var(--c-neutral-700);}.s-step{fill:var(--c-surface);stroke:var(--c-neutral-700);}.s-input{fill:var(--c-accent-100);stroke:var(--c-accent-700);}.s-alt{fill:var(--c-accent2-100);stroke:var(--c-accent2-700);}.s-decision{fill:var(--c-yellow-100);stroke:var(--c-yellow-700);}.s-pass{fill:var(--c-green-100);stroke:var(--c-green-700);}.s-review{fill:var(--c-orange-100);stroke:var(--c-orange-700);}.s-fail{fill:var(--c-red-100);stroke:var(--c-red-700);stroke-dasharray:14 9;}.s-open{fill:var(--c-neutral-100);stroke:var(--c-neutral-500);stroke-dasharray:14 9;}.s-final{fill:var(--c-accent-900);stroke:var(--c-accent-900);}.s-header{fill:var(--c-neutral-100);stroke:var(--c-neutral-700);}</style>
+<defs><marker id="ah-spec-kit-phases-checkpoints" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7.5" markerHeight="7.5" markerUnits="strokeWidth" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" width="1600" height="1060"/>
+<text class="t" x="40.0" y="56.0" font-size="36" font-weight="bold" text-anchor="start">Фази Spec Kit: артефакт, перевірка людиною, контрольна точка</text>
+<rect class="node s-header" x="20" y="100" width="340" height="72"/>
+<text class="t" x="190.0" y="145.8" font-size="28" font-weight="bold" text-anchor="middle">Фаза</text>
+<rect class="node s-header" x="370" y="100" width="380" height="72"/>
+<text class="t" x="560.0" y="145.8" font-size="28" font-weight="bold" text-anchor="middle">Артефакт</text>
+<rect class="node s-header" x="760" y="100" width="440" height="72"/>
+<text class="t" x="980.0" y="145.8" font-size="28" font-weight="bold" text-anchor="middle">Що перевіряє людина</text>
+<rect class="node s-header" x="1210" y="100" width="370" height="72"/>
+<text class="t" x="1395.0" y="145.8" font-size="28" font-weight="bold" text-anchor="middle">Контрольна точка</text>
+<rect class="node s-final" x="20" y="206" width="340" height="72"/>
+<text class="t-final" x="190.0" y="251.8" font-size="28" font-weight="bold" text-anchor="middle">Правила проєкту</text>
+<rect class="node s-step" x="370" y="206" width="380" height="72"/>
+<text class="t" x="560.0" y="251.1" font-size="26" text-anchor="middle">constitution.md</text>
+<rect class="node s-decision" x="760" y="206" width="440" height="72"/>
+<text class="t" x="980.0" y="251.1" font-size="26" text-anchor="middle">підготовлено заздалегідь</text>
+<rect class="node s-pass" x="1210" y="206" width="370" height="72"/>
+<text class="t" x="1395.0" y="251.1" font-size="26" text-anchor="middle">00_start</text>
+<rect class="node s-alt" x="20" y="304" width="340" height="72"/>
+<text class="t" x="190.0" y="349.8" font-size="28" font-weight="bold" text-anchor="middle">Специфікація</text>
+<rect class="node s-step" x="370" y="304" width="380" height="72"/>
+<text class="t" x="560.0" y="349.1" font-size="26" text-anchor="middle">spec.md</text>
+<rect class="node s-decision" x="760" y="304" width="440" height="72"/>
+<text class="t" x="980.0" y="349.1" font-size="26" text-anchor="middle">поведінка без реалізації</text>
+<rect class="node s-pass" x="1210" y="304" width="370" height="72"/>
+<text class="t" x="1395.0" y="349.1" font-size="26" text-anchor="middle">01_specified</text>
+<path class="edge" d="M190.0,278 L190.0,303" marker-end="url(#ah-spec-kit-phases-checkpoints)"/>
+<rect class="node s-alt" x="20" y="402" width="340" height="72"/>
+<text class="t" x="190.0" y="447.8" font-size="28" font-weight="bold" text-anchor="middle">Уточнення</text>
+<rect class="node s-step" x="370" y="402" width="380" height="72"/>
+<text class="t" x="560.0" y="447.1" font-size="26" text-anchor="middle">spec.md + Clarifications</text>
+<rect class="node s-decision" x="760" y="402" width="440" height="72"/>
+<text class="t" x="980.0" y="447.1" font-size="26" text-anchor="middle">відповіді = рішення замовника</text>
+<rect class="node s-pass" x="1210" y="402" width="370" height="72"/>
+<text class="t" x="1395.0" y="447.1" font-size="26" text-anchor="middle">02_clarified</text>
+<path class="edge" d="M190.0,376 L190.0,401" marker-end="url(#ah-spec-kit-phases-checkpoints)"/>
+<rect class="node s-alt" x="20" y="500" width="340" height="72"/>
+<text class="t" x="190.0" y="545.8" font-size="28" font-weight="bold" text-anchor="middle">План</text>
+<rect class="node s-step" x="370" y="500" width="380" height="72"/>
+<text class="t" x="560.0" y="545.1" font-size="26" text-anchor="middle">plan.md + допоміжні</text>
+<rect class="node s-decision" x="760" y="500" width="440" height="72"/>
+<text class="t" x="980.0" y="545.1" font-size="26" text-anchor="middle">правила полів — у коді</text>
+<rect class="node s-pass" x="1210" y="500" width="370" height="72"/>
+<text class="t" x="1395.0" y="545.1" font-size="26" text-anchor="middle">03_planned</text>
+<path class="edge" d="M190.0,474 L190.0,499" marker-end="url(#ah-spec-kit-phases-checkpoints)"/>
+<rect class="node s-alt" x="20" y="598" width="340" height="72"/>
+<text class="t" x="190.0" y="643.8" font-size="28" font-weight="bold" text-anchor="middle">Задачі</text>
+<rect class="node s-step" x="370" y="598" width="380" height="72"/>
+<text class="t" x="560.0" y="643.1" font-size="26" text-anchor="middle">tasks.md</text>
+<rect class="node s-decision" x="760" y="598" width="440" height="72"/>
+<text class="t" x="980.0" y="643.1" font-size="26" text-anchor="middle">тести раніше за код</text>
+<rect class="node s-pass" x="1210" y="598" width="370" height="72"/>
+<text class="t" x="1395.0" y="643.1" font-size="26" text-anchor="middle">04_tasks</text>
+<path class="edge" d="M190.0,572 L190.0,597" marker-end="url(#ah-spec-kit-phases-checkpoints)"/>
+<rect class="node s-alt" x="20" y="696" width="340" height="72"/>
+<text class="t" x="190.0" y="741.8" font-size="28" font-weight="bold" text-anchor="middle">Реалізація</text>
+<rect class="node s-step" x="370" y="696" width="380" height="72"/>
+<text class="t" x="560.0" y="741.1" font-size="26" text-anchor="middle">код і тести</text>
+<rect class="node s-decision" x="760" y="696" width="440" height="72"/>
+<text class="t" x="980.0" y="741.1" font-size="26" text-anchor="middle">підтверджує кожну зміну</text>
+<rect class="node s-pass" x="1210" y="696" width="370" height="72"/>
+<text class="t" x="1395.0" y="741.1" font-size="26" text-anchor="middle">05_implemented</text>
+<path class="edge" d="M190.0,670 L190.0,695" marker-end="url(#ah-spec-kit-phases-checkpoints)"/>
+<rect class="node s-review" x="20" y="794" width="340" height="72"/>
+<text class="t" x="190.0" y="839.8" font-size="28" font-weight="bold" text-anchor="middle">Перевірка людиною</text>
+<rect class="node s-step" x="370" y="794" width="380" height="72"/>
+<text class="t" x="560.0" y="839.1" font-size="26" text-anchor="middle">тести, diff, мутація, eval</text>
+<rect class="node s-decision" x="760" y="794" width="440" height="72"/>
+<text class="t" x="980.0" y="839.1" font-size="26" text-anchor="middle">розробник сам, без .env</text>
+<rect class="node s-pass" x="1210" y="794" width="370" height="72"/>
+<text class="t" x="1395.0" y="839.1" font-size="26" text-anchor="middle">06_mutated · 07_evaluated</text>
+<path class="edge" d="M190.0,768 L190.0,793" marker-end="url(#ah-spec-kit-phases-checkpoints)"/>
+<rect class="node s-open" x="20" y="892" width="340" height="72"/>
+<text class="t" x="190.0" y="937.8" font-size="28" font-weight="bold" text-anchor="middle">Звірка (converge)</text>
+<rect class="node s-step" x="370" y="892" width="380" height="72"/>
+<text class="t" x="560.0" y="937.1" font-size="26" text-anchor="middle">звіт розбіжностей</text>
+<rect class="node s-decision" x="760" y="892" width="440" height="72"/>
+<text class="t" x="980.0" y="937.1" font-size="26" text-anchor="middle">підказка, а не доказ</text>
+<rect class="node s-open" x="1210" y="892" width="370" height="72"/>
+<text class="t" x="1395.0" y="937.1" font-size="26" text-anchor="middle">—</text>
+<path class="edge" d="M190.0,866 L190.0,891" marker-end="url(#ah-spec-kit-phases-checkpoints)"/>
+<text class="t-muted" x="40.0" y="1020.0" font-size="26" text-anchor="start">Між фазами людина читає артефакт і приймає або виправляє його; контрольна точка — страховка, а не доказ</text>
+</svg>
