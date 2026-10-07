@@ -1,9 +1,15 @@
 """HTTP-ендпоінти трекера задач."""
 
+from pathlib import Path
+
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Response
 
 from .models import Task, TaskCreate
 from .storage import TaskStore, get_store
+
+# Завантажуємо налаштування цього проєкту, зберігаючи пріоритет середовища.
+load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=False)
 
 app = FastAPI(title="Трекер задач")
 

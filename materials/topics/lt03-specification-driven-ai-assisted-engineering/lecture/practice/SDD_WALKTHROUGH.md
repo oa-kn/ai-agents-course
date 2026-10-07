@@ -171,7 +171,13 @@ uv run pytest
 uv run uvicorn app.main:app --reload
 ```
 
-Відкрийте `http://127.0.0.1:11122/docs`, створіть задачу через `POST /tasks`, перегляньте `GET /tasks`. Зупиніть сервіс `Ctrl+C`.
+Якщо потрібен інший порт, наприклад `8001`, замість попередньої команди виконайте:
+
+```powershell
+uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+```
+
+Відкрийте `http://127.0.0.1:8000/docs` для першої команди або `http://127.0.0.1:8001/docs` для другої, створіть задачу через `POST /tasks`, перегляньте `GET /tasks`. Зупиніть сервіс `Ctrl+C`.
 
 ### 2.2. Правила проєкту (constitution)
 
