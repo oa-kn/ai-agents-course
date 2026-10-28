@@ -5,9 +5,10 @@ import threading
 from typing import List, Dict, Any
 
 class JSONStorage:
+    _lock = threading.Lock()
+
     def __init__(self, file_path: str):
         self.file_path = file_path
-        self._lock = threading.Lock()
         self._ensure_file()
 
     def _ensure_file(self):

@@ -30,9 +30,14 @@ def create_from_text(payload: AIRequest):
     
     valid_data, error_reason = AIService.validate_and_build(raw_proposal)
     if error_reason or not valid_data:
+        err_status = (
+            "clarification_needed"
+            if error_reason and "Clarification needed" in error_reason
+            else "validation_failed"
+        )
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail={"reason": error_reason}
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail={"status": err_status, "reason": error_reason}
         )
 
     storage = get_storage()

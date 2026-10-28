@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Мафія",
+    "players_min": 11,
+    "players_max": 11,
+    "duration_minutes": 60,
+    "id": "155faa0e-ebcd-4867-a5fb-a31f662fa5b4"
+  },
+  {
+    "title": "Манчкін",
+    "players_min": 7,
+    "players_max": 7,
+    "duration_minutes": 60,
+    "id": "5084104c-3b05-420b-9715-4359c0f9b9e4"
+  },
+  {
+    "title": "Мафія",
+    "players_min": 11,
+    "players_max": 11,
+    "duration_minutes": 60,
+    "id": "a895bf99-8c03-436a-905f-b1fa2f72e15d"
+  }
+]

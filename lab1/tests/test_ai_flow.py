@@ -13,15 +13,26 @@ def setup_test_storage(tmp_path):
     yield
 
 def test_ai_create_valid():
-    # AC-4
+    # AC-4: Валідний текст (Катан та Мафія з динамічним розбором гравців і годин)
     res = client.post("/records/from-text", json={"text": "Додайте Катан на 3-4 гравців 75 хв"})
     assert res.status_code == 201
     body = res.json()
     assert "id" in body
+    assert body["title"] == "Катан"
     assert body["players_min"] == 3
+    assert body["players_max"] == 4
+    assert body["duration_minutes"] == 75
+
+    res_mafia = client.post("/records/from-text", json={"text": "Гра Мафія для 10 людей + 1 ведучий на 1 годину"})
+    assert res_mafia.status_code == 201
+    mafia_body = res_mafia.json()
+    assert mafia_body["title"] == "Мафія"
+    assert mafia_body["players_min"] == 11
+    assert mafia_body["players_max"] == 11
+    assert mafia_body["duration_minutes"] == 60
 
     res_list = client.get("/records")
-    assert len(res_list.json()) == 1
+    assert len(res_list.json()) == 2
 
 def test_ai_create_incomplete():
     # AC-5
