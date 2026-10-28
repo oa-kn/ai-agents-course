@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+<title id="title">Поділ фіксованої довжини проти поділу за заголовками</title>
+<desc id="desc">Ліворуч поділ на шматки по 400 символів розрізає відповідь про строк апеляції між двома фрагментами; праворуч поділ за заголовками зберігає розділ цілим і додає до фрагмента назву документа й заголовок.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="700" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Межа фрагмента вирішує, що пошук здатен знайти</text>
+<text x="40" y="120" font-family="Arial,Liberation Sans,sans-serif" font-size="28" font-weight="bold" text-anchor="start" fill="#172033">Фіксована довжина (400 символів)</text>
+<text x="840" y="120" font-family="Arial,Liberation Sans,sans-serif" font-size="28" font-weight="bold" text-anchor="start" fill="#172033">За заголовками + назва документа</text>
+<rect x="40" y="150" width="720" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="400.0" y="196.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Фрагмент 7</text>
+<text x="400.0" y="231.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">…апеляцію подають протягом</text>
+<rect x="40" y="280" width="720" height="110" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="400.0" y="326.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Фрагмент 8</text>
+<text x="400.0" y="361.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">трьох робочих днів після…</text>
+<rect x="40" y="410" width="720" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="400.0" y="456.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Фрагмент 9</text>
+<text x="400.0" y="491.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">…наступний розділ…</text>
+<rect x="840" y="150" width="720" height="240" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1200.0" y="226.4" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Регламент оцінювання v2 › Апеляція</text>
+<text x="1200.0" y="261.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">Апеляцію подають протягом</text>
+<text x="1200.0" y="296.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">трьох робочих днів після</text>
+<text x="1200.0" y="331.8" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">оприлюднення оцінки.</text>
+<rect x="840" y="410" width="720" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1200.0" y="456.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Регламент оцінювання v2 › Перескладання</text>
+<text x="1200.0" y="491.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">наступний розділ — окремий фрагмент</text>
+<text x="40" y="600" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Жоден фрагмент ліворуч не містить повної відповіді.</text>
+<text x="840" y="600" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Один фрагмент — одна думка з адресою.</text>
+</svg>

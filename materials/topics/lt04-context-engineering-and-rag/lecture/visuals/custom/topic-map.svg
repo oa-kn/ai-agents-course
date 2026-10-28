@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560" role="img" aria-labelledby="title desc">
+<title id="title">П&#x27;ять понять теми як шлях одного запиту</title>
+<desc id="desc">Запит користувача проходить через пам&#x27;ять (переписування запиту), пошук фрагментів, що спирається на векторні представлення, складання контексту виклику і RAG з перевіркою цитат; результат — відповідь із посиланнями або відмова.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="560" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Один запит до «Кампусу» проходить через усі п&#x27;ять понять</text>
+<rect x="40" y="130" width="200" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="140.0" y="176.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Запит</text>
+<text x="140.0" y="211.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">користувача</text>
+<rect x="290" y="130" width="270" height="110" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<text x="425.0" y="176.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Пам&#x27;ять</text>
+<text x="425.0" y="211.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">переписує запит</text>
+<rect x="610" y="130" width="250" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="735.0" y="176.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Пошук</text>
+<text x="735.0" y="211.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">фрагментів</text>
+<rect x="920" y="130" width="250" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1045.0" y="176.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Контекст</text>
+<text x="1045.0" y="211.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">одного виклику</text>
+<rect x="1230" y="130" width="330" height="110" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="1395.0" y="176.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">RAG</text>
+<text x="1395.0" y="211.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">модель + перевірка</text>
+<polyline points="240,185.0 290,185.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="560,185.0 610,185.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="860,185.0 920,185.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1170,185.0 1230,185.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="610" y="330" width="250" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="735.0" y="376.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Векторні</text>
+<text x="735.0" y="411.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">представлення</text>
+<polyline points="735.0,330 735.0,240" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1100" y="330" width="220" height="110" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1210.0" y="376.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відповідь</text>
+<text x="1210.0" y="411.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">з цитатою</text>
+<rect x="1340" y="330" width="220" height="110" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1450.0" y="376.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відмова</text>
+<text x="1450.0" y="411.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">немає даних</text>
+<polyline points="1330,240 1330,290 1210,290 1210,330" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1450,240 1450,330" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="510" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Розділи лекції: 1 контекст → 2 вектори → 3 пошук → 4 RAG → 5 пам&#x27;ять</text>
+</svg>

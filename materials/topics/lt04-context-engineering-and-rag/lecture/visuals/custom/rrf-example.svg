@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+<title id="title">Злиття рангів на трьох документах</title>
+<desc id="desc">Два списки: ключовий пошук ставить E-1042 першим, FAQ другим, регламент третім; векторний пошук ставить FAQ першим, регламент другим, E-1042 третім. Оцінка за RRF з k=60 — сума 1/(60+ранг). FAQ отримує 0,03252, E-1042 — 0,03227, регламент — 0,03200.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="700" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">RRF: score(d) = Σ 1 / (k + rank),  k = 60</text>
+<rect x="40" y="110" width="480" height="80" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="280.0" y="159.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Документ</text>
+<rect x="520" y="110" width="300" height="80" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="670.0" y="159.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">BM25: ранг</text>
+<rect x="820" y="110" width="300" height="80" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="970.0" y="159.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Вектори: ранг</text>
+<rect x="1120" y="110" width="440" height="80" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="1340.0" y="159.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Сума RRF</text>
+<rect x="40" y="190" width="480" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="280.0" y="244.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">FAQ «Не можу увійти»</text>
+<rect x="520" y="190" width="300" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="670.0" y="244.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">2</text>
+<rect x="820" y="190" width="300" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="970.0" y="244.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">1</text>
+<rect x="1120" y="190" width="440" height="90" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1340.0" y="244.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">1/62 + 1/61 = 0,03252</text>
+<rect x="40" y="280" width="480" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="280.0" y="334.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Довідка E-1042</text>
+<rect x="520" y="280" width="300" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="670.0" y="334.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">1</text>
+<rect x="820" y="280" width="300" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="970.0" y="334.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">3</text>
+<rect x="1120" y="280" width="440" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1340.0" y="334.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">1/61 + 1/63 = 0,03227</text>
+<rect x="40" y="370" width="480" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="280.0" y="424.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Регламент v2</text>
+<rect x="520" y="370" width="300" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="670.0" y="424.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">3</text>
+<rect x="820" y="370" width="300" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="970.0" y="424.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">2</text>
+<rect x="1120" y="370" width="440" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1340.0" y="424.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">1/63 + 1/62 = 0,03200</text>
+<text x="40" y="520" font-family="Arial,Liberation Sans,sans-serif" font-size="28" font-weight="bold" text-anchor="start" fill="#172033">Підсумковий порядок: FAQ → E-1042 → регламент.</text>
+<text x="40" y="570" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">RRF використовує лише ранги, тому оцінки BM25 і косинуси не треба зводити до однієї шкали.</text>
+<text x="40" y="620" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Велике k згладжує різницю між першими місцями; k = 60 — типове значення (Cormack et al., 2009).</text>
+</svg>

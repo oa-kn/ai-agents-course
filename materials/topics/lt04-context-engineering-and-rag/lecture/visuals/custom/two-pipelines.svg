@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
+<title id="title">Два конвеєри: індексування і запит</title>
+<desc id="desc">Офлайн: документи з метаданими ділимо на фрагменти, отримуємо векторні представлення і записуємо в індекс BM25 і сховище векторів. Онлайн: запит користувача з роллю й датою проходить фільтри, ключовий і векторний пошук, злиття рангів, повторне ранжування і дає top-3 фрагменти.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="640" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Індекс будуємо заздалегідь, запит обробляємо щоразу</text>
+<text x="40" y="120" font-family="Arial,Liberation Sans,sans-serif" font-size="28" font-weight="bold" text-anchor="start" fill="#172033">Офлайн: індексування</text>
+<rect x="40" y="145" width="260" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="170.0" y="191.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Документи</text>
+<text x="170.0" y="226.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">+ метадані</text>
+<rect x="360" y="145" width="240" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="480.0" y="191.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Поділ на</text>
+<text x="480.0" y="226.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">фрагменти</text>
+<rect x="660" y="145" width="240" height="110" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="780.0" y="191.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Вектори</text>
+<text x="780.0" y="226.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">e5-small</text>
+<rect x="960" y="145" width="280" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="1100.0" y="191.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Qdrant</text>
+<text x="1100.0" y="226.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">вектори + payload</text>
+<rect x="1290" y="145" width="270" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="1425.0" y="191.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Індекс BM25</text>
+<text x="1425.0" y="226.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">терми</text>
+<polyline points="300,200.0 360,200.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="600,200.0 660,200.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="480,145 480,115 1425,115 1425,145" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="900,200.0 960,200.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="370" font-family="Arial,Liberation Sans,sans-serif" font-size="28" font-weight="bold" text-anchor="start" fill="#172033">Онлайн: запит</text>
+<rect x="40" y="395" width="220" height="120" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="150.0" y="446.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Запит</text>
+<text x="150.0" y="481.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">роль, дата</text>
+<rect x="300" y="395" width="260" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="430.0" y="446.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Фільтри</text>
+<text x="430.0" y="481.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">доступ, чинність</text>
+<rect x="600" y="395" width="250" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="725.0" y="446.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">BM25 + вектори</text>
+<text x="725.0" y="481.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">два списки</text>
+<rect x="890" y="395" width="200" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="990.0" y="446.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">RRF</text>
+<text x="990.0" y="481.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">злиття</text>
+<rect x="1140" y="395" width="200" height="120" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="1240.0" y="446.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Повторне</text>
+<text x="1240.0" y="481.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">ранжування</text>
+<rect x="1390" y="395" width="170" height="120" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1475.0" y="464.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Top-3</text>
+<polyline points="260,455.0 300,455.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="560,455.0 600,455.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="850,455.0 890,455.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1090,455.0 1140,455.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1340,455.0 1390,455.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1100,255 1100,330" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="1425,255 1425,330 725,330" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="8 6"/>
+<polyline points="725,330 725,395" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#ah)"/>
+<text x="745" y="365" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">читає обидва індекси</text>
+</svg>
