@@ -133,7 +133,7 @@ class Ctx:
             return True
         from .llm import has_key
         if not has_key():
-            print("(ключа моделі генерації немає: див. SETUP.md, крок 5; офлайн-частини працюють і без нього)")
+            print("(ключа моделі генерації немає: див. LECTURE_PRACTICE_GUIDE.md, крок 5; офлайн-частини працюють і без нього)")
             return False
         return True
 
@@ -178,6 +178,16 @@ def p1_cost(ctx: Ctx) -> None:
     show(rows, digits=5)
 
 
+def has_three_working_days(answer: str) -> bool:
+    """Лексична ознака потрібного строку, а не перевірка всієї відповіді за змістом."""
+    text = " ".join(answer.lower().replace("*", "").replace("_", "").split())
+    pattern = r"(?<!\w)(?:3|три|трьох)\s+робоч(?:і|их)\s+дн(?:і|ів)(?!\w)"
+    for match in re.finditer(pattern, text):
+        if not re.search(r"\bне\s*$", text[:match.start()]):
+            return True
+    return False
+
+
 def p1_needle(ctx: Ctx) -> None:
     """«Голка в копиці»: той самий факт на початку, в середині й у кінці довгого контексту (15 викликів)."""
     from .context import build_messages, count_tokens, haystack
@@ -188,8 +198,8 @@ def p1_needle(ctx: Ctx) -> None:
     rows = []
     for position in ["start", "middle", "end"]:
         messages = build_messages(QUESTION, haystack(position))
-        hits = sum(("три" in a or "3" in a) for a in (ctx.chat_fn(messages).lower() for _ in range(repeats)))
-        rows.append({"позиція": position, "token": count_tokens(messages), "правильних": f"{hits} / {repeats}"})
+        hits = sum(has_three_working_days(ctx.chat_fn(messages)) for _ in range(repeats))
+        rows.append({"позиція": position, "token": count_tokens(messages), "збігів строку": f"{hits} / {repeats}"})
     show(rows)
 
 
@@ -456,7 +466,7 @@ def p2_lifecycle(ctx: Ctx) -> None:
     demo.close()
 
     heading("Проблема 4. Індекс, побудований іншою моделлю")
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         built = CampusIndex(chunks[:3], e, path=Path(tmp) / "qdrant")
         built.close()
         other = HashEmbedder() if not ctx.hash else type("Other", (), {"name": "інша-модель"})()
@@ -632,7 +642,7 @@ def p4_sessions(ctx: Ctx) -> None:
     shared.append("A: Мене звати Оля, питаю про апеляцію")
     shared.append("B: Привіт")
     print("Спільна історія — що бачить сесія B:", shared)
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         memory = SQLiteMemory(Path(tmp) / "memory.sqlite")
         memory.add("A", "user", "Мене звати Оля, питаю про апеляцію")
         memory.add("B", "user", "Привіт")
@@ -664,7 +674,7 @@ def p4_summary(ctx: Ctx) -> None:
 
     if not ctx.can_call_model():
         return
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         mem = SQLiteMemory(Path(tmp) / "memory.sqlite")
         mem.add("S", "user", "Я хочу оскаржити оцінку з математики, мене звати Оля.")
         for i in range(7):
@@ -683,7 +693,7 @@ def p4_rewrite(ctx: Ctx) -> None:
 
     live = ctx.can_call_model()
     rows = []
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         mem = SQLiteMemory(Path(tmp) / "memory.sqlite")
         for d in load_dialogues():
             sid = d["id"]
@@ -707,7 +717,7 @@ def p4_chat(ctx: Ctx) -> None:
 
     if not ctx.can_call_model():
         return
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         mem = SQLiteMemory(Path(tmp) / "memory.sqlite")
         assistant = CampusRAG(ctx.index, ctx.reranker, chat=ctx.chat_fn, memory=mem)
         for q in [QUESTION, "А якщо я запізнився на три дні?"]:

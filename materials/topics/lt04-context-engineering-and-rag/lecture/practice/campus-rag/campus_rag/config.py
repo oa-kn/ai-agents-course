@@ -15,7 +15,7 @@ RESULTS_DIR = DATA_DIR / "results"
 
 COLLECTION = "campus"
 EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
-# Легша модель повторного ранжування для ноутбуків з 8 ГБ (≈ 470 МБ, SETUP.md, розділ 9).
+# Легша модель повторного ранжування для ноутбуків з 8 ГБ (≈ 470 МБ, LECTURE_PRACTICE_GUIDE.md, «Додатково»).
 LIGHT_RERANKER_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"          # ≈ 2,3 ГБ; легший варіант: RERANKER_MODEL = LIGHT_RERANKER_MODEL
 

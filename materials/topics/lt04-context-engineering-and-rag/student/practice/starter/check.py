@@ -219,7 +219,8 @@ def main() -> int:
     parser.add_argument("--k", type=int, default=3, help="скільки фрагментів отримує модель")
     parser.add_argument("--answers", action="store_true", help="перевірити відповіді моделі")
     parser.add_argument("--baseline", action="store_true", help="запустити стартовий бот з усією довідкою")
-    parser.add_argument("--provider", default="openrouter", choices=["openrouter", "openai"])
+    parser.add_argument("--provider", default=None, choices=["openrouter", "openai"],
+                        help="типово — LLM_PROVIDER з .env, а без нього openrouter")
     parser.add_argument("--threshold", type=float, default=None, help="поріг відмови до виклику моделі")
     parser.add_argument("--pause", type=float, default=3.0, help="пауза між викликами моделі, секунд")
     parser.add_argument("--all", action="store_true",

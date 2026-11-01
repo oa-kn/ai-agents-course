@@ -30,7 +30,7 @@ class E5Embedder:
                  revision: str | None = None):
         from sentence_transformers import SentenceTransformer   # важкий імпорт — лише тут
 
-        # Кеш Hugging Face (HF_HOME): та сама копія моделі для зошитів, сервісу й SETUP.md, крок 4.
+        # Кеш Hugging Face (HF_HOME): та сама копія моделі для зошитів, сервісу й LECTURE_PRACTICE_GUIDE.md, крок 6.
         self.model = SentenceTransformer(model_name, revision=revision)
         self.use_prefixes = use_prefixes                       # False — щоб показати тихий збій
         self.name = model_name + (f"@{revision}" if revision else "") + (

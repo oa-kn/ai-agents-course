@@ -1,4 +1,4 @@
-"""Розділ 6: сервіс FastAPI з одним ендпоінтом /ask. Запуск: `uvicorn campus_rag.api:app`.
+"""Розділ 6: сервіс FastAPI з одним ендпоінтом /ask. Запуск: `python -m uvicorn campus_rag.api:app --port 8401`.
 
 Автентифікація тут навчальна: роль береться із заголовка X-Demo-Role (student або staff).
 У справжньому застосунку роль визначає система входу, а не запит, який може підробити будь-хто.
@@ -11,6 +11,7 @@ from contextlib import asynccontextmanager
 from datetime import date
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from .config import load_env
@@ -33,7 +34,31 @@ async def lifespan(_app: FastAPI):
         _state["index"].close()
 
 
-app = FastAPI(title="Довідка «Кампус»", lifespan=lifespan)
+class UTF8JSONResponse(JSONResponse):
+    """JSON з явним charset: без нього Windows PowerShell 5.1 (Invoke-RestMethod) читає відповідь як Latin-1 і псує кирилицю."""
+    media_type = "application/json; charset=utf-8"
+
+
+app = FastAPI(title="Довідка «Кампус»", lifespan=lifespan, default_response_class=UTF8JSONResponse,
+              description="Сервіс /ask і кроки лекційної практики П1–П4 як окремі запити (requests/*.http).")
+
+
+def _include_practice() -> None:
+    from .chat_api import mount_ui, router as chat_router   # технічний чат: /ui, /chat, /chat/sync, /chat/config
+    from .demo_api import router                  # кроки лекційної практики: /info, /demo/*, /search, /answer …
+    app.include_router(router)
+    app.include_router(chat_router)
+    mount_ui(app)
+
+
+from .llm import MissingAPIKeyError
+
+
+@app.exception_handler(MissingAPIKeyError)
+async def missing_api_key(_request, exc: MissingAPIKeyError):
+    return UTF8JSONResponse({"status": "error", "detail": str(exc)}, status_code=503)
+
+_include_practice()
 
 
 class AskRequest(BaseModel):
@@ -104,7 +129,7 @@ def build_history(memory, session_id):
     return _build(memory, session_id)[:-1]               # без щойно доданого питання
 
 
-@app.post("/ask")
+@app.post("/ask", tags=["П4. Пам'ять і сервіс"], summary="Повний запит до довідки: пам'ять, пошук, відповідь із перевіреними цитатами")
 def ask(req: AskRequest, user: User = Depends(current_user)) -> GroundedAnswer:
     memory = _state["memory"]
     memory.add(req.session_id, "user", req.question)

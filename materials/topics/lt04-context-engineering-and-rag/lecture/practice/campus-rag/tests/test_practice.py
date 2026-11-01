@@ -65,3 +65,28 @@ def test_lifecycle_shows_ghosts_and_stale_bm25(capsys):
 def test_fake_quote_is_rejected(capsys):
     practice.run(["p3.fake-quote"], practice.Ctx(hash=True))
     assert "Прийнято: False" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("answer, expected", [
+    ("Апеляцію подають протягом **трьох робочих днів** після оприлюднення оцінки.", True),
+    ("Строк — три робочі дні.", True),
+    ("Строк — 3 робочі дні.", True),
+    ("Протягом 3 робочих днів.", True),
+    ("Строк — 13 робочих днів.", False),
+    ("Строк — 30 робочих днів.", False),
+    ("Три календарні дні.", False),
+    ("Три дисципліни викладають у корпусі 3.", False),
+    ("Строк — не три робочі дні, а п’ять.", False),
+    ("У наданих документах строку немає.", False),
+])
+def test_needle_deadline_accepts_inflection_and_rejects_other_numbers(answer, expected):
+    assert practice.has_three_working_days(answer) is expected
+
+
+def test_needle_counts_recorded_wording_for_every_position(capsys):
+    reply = "Апеляцію подають протягом **трьох робочих днів** після оприлюднення оцінки."
+    ctx = practice.Ctx(hash=True, live=True, chat=lambda messages: reply)
+    practice.run(["p1.needle"], ctx)
+    out = capsys.readouterr().out
+    assert out.count("5 / 5") == 3
+    assert "збігів строку" in out

@@ -1,7 +1,10 @@
-"""Виклик моделі генерації: OpenRouter або OpenAI напряму через один клієнт `openai`.
+"""Виклик моделі генерації: OpenRouter або OpenAI через один клієнт `openai` і Responses API.
 
-Ключ кожного провайдера береться з власного файлу .env: OPENROUTER_API_KEY або OPENAI_API_KEY.
-Адреса API і назва моделі записані тут, у коді, щоб було видно, куди саме йде запит.
+Провайдера й модель обирають у файлі .env (README.md, крок 4), код змінювати не треба:
+  LLM_PROVIDER=openrouter            # або openai; прапорець check.py --provider сильніший за .env
+  OPENROUTER_MODEL=...               # необов'язково; типова модель — нижче
+  OPENAI_MODEL=gpt-6.1-terra         # необов'язково
+Ключ кожного провайдера — у тому самому .env: OPENROUTER_API_KEY або OPENAI_API_KEY.
 """
 
 from __future__ import annotations
@@ -14,34 +17,38 @@ from .config import load_env
 
 Chat = Callable[[list[dict]], str]
 
+# провайдер: (адреса API, змінна з моделлю, типова модель, змінна з ключем)
+PROVIDERS = {
+    "openrouter": ("https://openrouter.ai/api/v1", "OPENROUTER_MODEL",
+                   "dots-studio/dots-3-note-preview:free", "OPENROUTER_API_KEY"),   # безкоштовна; перевірте, що доступна
+    "openai": ("https://api.openai.com/v1", "OPENAI_MODEL", "gpt-6.1-terra", "OPENAI_API_KEY"),  # платна
+}
 
-def make_chat(provider: str = "openrouter") -> Chat:
+
+def make_chat(provider: str | None = None) -> Chat:
     """Функція chat(messages) -> текст відповіді для обраного провайдера."""
     from openai import OpenAI
 
     load_env()
-    if provider == "openrouter":
-        key = os.getenv("OPENROUTER_API_KEY")
-        if not key:
-            raise RuntimeError("Немає OPENROUTER_API_KEY у файлі .env (див. README.md, крок 4)")
-        client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=key)
-        model = "dots-studio/dots-3-note-preview:free"      # безкоштовна; перед запуском перевірте, що вона доступна
-    elif provider == "openai":
-        key = os.getenv("OPENAI_API_KEY")
-        if not key:
-            raise RuntimeError("Немає OPENAI_API_KEY у файлі .env (див. README.md, крок 4)")
-        client = OpenAI(base_url="https://api.openai.com/v1", api_key=key)
-        model = "gpt-5.4-mini"                     # платна
-    else:
-        raise ValueError(f"Невідомий провайдер: {provider}")
+    provider = (provider or os.getenv("LLM_PROVIDER") or "openrouter").strip().lower()
+    if provider not in PROVIDERS:
+        raise ValueError(f"Невідомий провайдер: {provider} (допустимі openrouter або openai)")
+    base_url, model_var, default_model, key_name = PROVIDERS[provider]
+    key = os.getenv(key_name)
+    if not key:
+        raise RuntimeError(f"Немає {key_name} у файлі .env (див. README.md, крок 4)")
+    client = OpenAI(base_url=base_url, api_key=key)
+    model = (os.getenv(model_var) or default_model).strip()
+    # У GPT-6.1 без міркувань (effort none) відповідь швидша й дешевша; OpenRouter цей параметр не отримує.
+    extra = {"reasoning": {"effort": "none"}} if provider == "openai" else {}
 
     def chat(messages: list[dict]) -> str:
         from openai import APIConnectionError, RateLimitError
 
         for attempt in range(3):          # безкоштовні моделі часто відповідають 429: два повтори з паузою
             try:
-                response = client.chat.completions.create(model=model, messages=messages)
-                return response.choices[0].message.content or ""
+                response = client.responses.create(model=model, input=messages, store=False, **extra)
+                return response.output_text or ""
             except (RateLimitError, APIConnectionError):
                 if attempt == 2:
                     raise

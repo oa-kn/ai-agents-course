@@ -47,7 +47,7 @@
 <text x="1105.0" y="494.0" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">запис і підсумок</text>
 <text x="1105.0" y="529.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">розділ 5</text>
 <polyline points="940,485 965,485" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="1270" y="400" width="280" height="170" fill="#172033" stroke="#172033" stroke-width="3"/>
+<rect x="1270" y="400" width="280" height="170" fill="#E3F1F0" stroke="#172033" stroke-width="3"/>
 <text x="1410.0" y="458.9" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Відповідь</text>
 <text x="1410.0" y="494.0" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">з цитатами</text>
 <text x="1410.0" y="529.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">або відмова</text>

@@ -1,9 +1,9 @@
-"""Діагностика середовища: `python -m campus_rag.check` (SETUP.md, крок 7).
+"""Діагностика середовища: `python -m campus_rag.check` (LECTURE_PRACTICE_GUIDE.md, крок 8).
 
 Перевіряє по черзі: Python і бібліотеки → дані курсу → моделі в кеші → індекс → ключ моделі
 генерації. Нічого не завантажує й не викликає платних API. Ключ ніколи не друкується.
   --live    додатково один мінімальний запит до моделі генерації (витрачає один виклик ліміту)
-Код виходу 0 — усе готово; 1 — є помилки, які треба виправити до запуску зошитів.
+Код виходу 0 — усе готово; 1 — є помилки, які треба виправити до запуску практики.
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ PACKAGES = [  # (імпорт, назва пакета pip, для чого)
     ("fastapi", "fastapi", "сервіс /ask"),
     ("uvicorn", "uvicorn", "запуск сервісу"),
     ("pytest", "pytest", "тести"),
-    ("jupyterlab", "jupyterlab", "зошити"),
+    ("jupyterlab", "jupyterlab", "додаткове інтерактивне середовище"),
     ("matplotlib", "matplotlib", "графіки"),
 ]
 
@@ -63,10 +63,10 @@ def check_python(r: Report) -> None:
         r.line(OK, found)
     elif (v.major, v.minor) == COURSE_PYTHON[:2]:
         r.line(WARN, f"{found} — версія курсу 3.14.7",
-               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (SETUP.md, кроки 2–3)")
+               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (LECTURE_PRACTICE_GUIDE.md, кроки 3–4)")
     else:
         r.line(FAIL, f"{found} — версія курсу 3.14.7",
-               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (SETUP.md, кроки 1–3)")
+               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (LECTURE_PRACTICE_GUIDE.md, кроки 2–4)")
     if sys.prefix == sys.base_prefix:
         r.line(WARN, "запущено не з віртуального середовища .venv",
                "Запускайте .venv\\Scripts\\python -m campus_rag.check (Windows) або .venv/bin/python -m campus_rag.check")
@@ -81,7 +81,7 @@ def check_python(r: Report) -> None:
             r.line(OK, f"{dist} {ver} — {purpose}")
         except Exception as err:                       # ImportError або збій під час імпорту
             r.line(FAIL, f"{dist} — {purpose}: {type(err).__name__}",
-                   "uv pip install -r requirements.txt -c constraints.txt (SETUP.md, крок 3)")
+                   "uv pip install -r requirements.txt -c constraints.txt (LECTURE_PRACTICE_GUIDE.md, крок 4)")
 
 
 def check_data(r: Report) -> None:
@@ -116,8 +116,8 @@ def check_models(r: Report) -> None:
     if found:
         r.line(OK, f"{EMBEDDING_MODEL} — {found}")
     else:
-        r.line(FAIL, f"{EMBEDDING_MODEL} не завантажена", "python -m campus_rag.download (SETUP.md, крок 4)")
-    r.line(OK, f"HF_TOKEN {'задано (значення не показується)' if os.getenv('HF_TOKEN') else 'не задано — необов’язково, лише вищі ліміти Hugging Face (SETUP.md, крок 4)'}")
+        r.line(FAIL, f"{EMBEDDING_MODEL} не завантажена", "python -m campus_rag.download (LECTURE_PRACTICE_GUIDE.md, крок 6)")
+    r.line(OK, f"HF_TOKEN {'задано (значення не показується)' if os.getenv('HF_TOKEN') else 'не задано — необов’язково, лише вищі ліміти Hugging Face (LECTURE_PRACTICE_GUIDE.md, крок 6)'}")
     rerank = _cached(RERANKER_MODEL) or _cached(LIGHT_RERANKER_MODEL)
     if rerank:
         r.line(OK, f"модель повторного ранжування — {rerank}")
@@ -125,7 +125,7 @@ def check_models(r: Report) -> None:
         r.line(OK, "повторне ранжування вимкнено (CAMPUS_NO_RERANK=1): полегшений режим, без v4")
     else:
         r.line(WARN, "модель повторного ранжування не завантажена",
-               "python -m campus_rag.download (SETUP.md, крок 4) або CAMPUS_NO_RERANK=1 у .env (розділ 9)")
+               "python -m campus_rag.download (LECTURE_PRACTICE_GUIDE.md, крок 6) або CAMPUS_NO_RERANK=1 у .env (розділ 0.6)")
 
 
 def check_index(r: Report) -> None:
@@ -150,7 +150,7 @@ def check_index(r: Report) -> None:
                "" if status == OK else "Кількість не збігається з метаданими: python -m campus_rag.index")
     except Exception as err:
         r.line(WARN, f"колекцію не вдалося відкрити: {type(err).__name__}",
-               "Папку data/qdrant може тримати інший процес (зошит або сервіс): закрийте його й повторіть")
+               "Папку data/qdrant може тримати інший процес (інша команда або сервіс): закрийте його й повторіть")
 
 
 def check_llm(r: Report, live: bool) -> None:
@@ -158,21 +158,27 @@ def check_llm(r: Report, live: bool) -> None:
     from . import llm
     env_file = find_env_file()
     r.line(OK if env_file else WARN, f".env: {env_file or 'не знайдено'}",
-           "" if env_file else "Скопіюйте .env.example у .env і вставте ключ (SETUP.md, крок 5)")
-    base_url, model, key_name = llm.route()
+           "" if env_file else "Скопіюйте .env.example у .env і вставте ключ (LECTURE_PRACTICE_GUIDE.md, крок 5)")
+    try:
+        route = llm.route()
+    except ValueError as err:
+        r.line(FAIL, str(err), "У .env: LLM_PROVIDER=openrouter або LLM_PROVIDER=openai")
+        return
+    r.line(OK, f"маршрут: {route.describe()}")
     if llm.has_key():
-        r.line(OK, f"{key_name} задано (значення не показується); модель {model}, {base_url}")
+        r.line(OK, f"{route.key_name} задано (значення не показується)")
     else:
-        r.line(WARN, f"{key_name} не задано",
-               "Без ключа працюють пошук, метрики пошуку й тести; зошити 01, 04, 05 і /ask потребують ключа")
+        r.line(WARN, f"{route.key_name} не задано",
+               "Без ключа працюють пошук, метрики пошуку й тести; кроки П1, П3, П4 з моделлю генерації та /ask потребують ключа")
         return
     if live:
         try:
             result = llm.chat([{"role": "user", "content": "Відповідай одним словом: так"}], retries=0)
-            r.line(OK, f"живий запит: відповідь отримано за {result.seconds:.1f} с ({llm.model_name()})")
+            r.line(OK, f"живий запит: відповідь отримано за {result.seconds:.1f} с ({result.model or route.model}; "
+                       f"token: {result.prompt_tokens} вхід / {result.completion_tokens} вихід)")
         except Exception as err:
             r.line(FAIL, f"живий запит не вдався: {type(err).__name__}: {str(err)[:160]}",
-                   "Перевірте ключ і чи доступна безкоштовна модель (SETUP.md, крок 5; «Типові помилки»)")
+                   "Перевірте ключ і чи доступна безкоштовна модель (LECTURE_PRACTICE_GUIDE.md, крок 5; «Типові помилки»)")
 
 
 def main() -> int:
@@ -192,7 +198,7 @@ def main() -> int:
     check_llm(r, args.live)
     print(f"\nПідсумок: помилок {r.failures}, попереджень {r.warnings}.")
     if not r.failures:
-        print("Можна запускати офлайн-тести (pytest) і відкривати зошити.")
+        print("Можна запускати офлайн-тести (pytest), сервіс і запити лекційної практики.")
     return 1 if r.failures else 0
 
 

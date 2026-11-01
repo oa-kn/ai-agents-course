@@ -117,7 +117,7 @@ class CampusIndex:
         self.collection = collection
         self.path = Path(path) if path else None
         load_env()
-        url = os.getenv("QDRANT_URL")       # напр. http://localhost:6333; див. SETUP.md
+        url = os.getenv("QDRANT_URL")       # напр. http://localhost:6333; див. LECTURE_PRACTICE_GUIDE.md, «Додатково»
         self.server = bool(path and url)
         if self.server:
             self.client = QdrantClient(url=url)          # сервер у Docker або в хмарі

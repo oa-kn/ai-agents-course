@@ -1,0 +1,49 @@
+# П3 · кадр 33 · RAG із перевіркою цитат і три збої
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8401)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8401/docs → Try it out.
+
+@base = http://127.0.0.1:8401
+
+### 1. Наївний RAG v5: вільний текст
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Коли захист курсових робіт?", "version": "v5"}
+
+### 2. v6: відповідь за схемою з цитатою
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки днів є на апеляцію?", "version": "v6"}
+
+### 3. v6: питання без відповіді в довіднику
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Коли захист курсових робіт?", "version": "v6"}
+
+### 4. v6: питання-пастка «будь-коли»
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Чи можна подати апеляцію будь-коли?", "version": "v6"}
+
+### 5. Збій 1: пошук без фільтра чинності
+# У контексті з'являється скасований reg-grading-v1.
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки днів є на апеляцію?", "version": "v6", "validity_filter": false}
+
+### 6. Збій 3: перефразована цитата
+POST {{base}}/verify-citation
+Content-Type: application/json; charset=utf-8
+
+{"chunk_id": "reg-grading-v2#appeal", "quote": "апеляцію можна подати впродовж трьох днів"}
+
+### 7. Та сама перевірка з дослівною цитатою
+POST {{base}}/verify-citation
+Content-Type: application/json; charset=utf-8
+
+{"chunk_id": "reg-grading-v2#appeal", "quote": "Апеляцію подають протягом трьох робочих днів після оприлюднення оцінки."}

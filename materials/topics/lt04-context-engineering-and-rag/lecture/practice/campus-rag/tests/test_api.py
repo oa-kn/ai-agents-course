@@ -36,6 +36,8 @@ def test_ask_returns_verified_answer(client):
     body = r.json()
     assert body["status"] == "answered"
     assert body["citations"][0]["chunk_id"] == "reg-grading-v2#appeal"
+    # явний charset: без нього Windows PowerShell 5.1 показує кирилицю відповіді спотвореною
+    assert r.headers["content-type"] == "application/json; charset=utf-8"
 
 
 def test_unknown_role_is_forbidden(client):
