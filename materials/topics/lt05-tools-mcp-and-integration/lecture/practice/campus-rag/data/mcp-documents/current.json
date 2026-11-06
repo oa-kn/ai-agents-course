@@ -1,0 +1,10 @@
+{
+  "document_id": "grading-policy",
+  "version": "2026",
+  "values": {
+    "appeal_days": 3,
+    "passing_score": 60,
+    "response_days": 7,
+    "submission_channel": "електронний кабінет"
+  }
+}

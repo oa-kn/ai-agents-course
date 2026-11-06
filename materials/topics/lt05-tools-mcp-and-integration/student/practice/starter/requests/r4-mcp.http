@@ -1,0 +1,37 @@
+# Практична «Лапка» · результат 4: сервер MCP над тими самими функціями і host, що перевіряє пропозиції
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Лапка (порт 8502)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8502/docs → Try it out або з колекції Postman.
+# Хто питає — заголовок X-Demo-Owner: O-301 (Олена, типово) або O-302 (Андрій). Модель його не бачить.
+# Код 501 «Не реалізовано: …» означає, що відповідну функцію ще не зроблено.
+# Кожен запит запускає сервер MCP підпроцесом через stdio (python -m lapka_tools.mcp_server) з LAPKA_OWNER_ID
+# власника сесії; у сервера власний календар (без збоїв із /demo/fault). Запити 1–4 — без моделі; 5 — з моделлю.
+
+@base = http://127.0.0.1:8502
+
+### 1. Host запускає сервер і читає перелік: три tools лише для читання; запису на прийом серед них немає
+GET {{base}}/mcp/server
+
+### 2. Пошук через MCP — той самий результат, що й прямий виклик (r1-tools.http, запит 2)
+POST {{base}}/mcp/tools/search_services/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "чипування", "max_results": 1}}
+
+### 3. get_appointment є на сервері, але host не показує його моделі — і не виконує: «недоступний», is_error=true
+POST {{base}}/mcp/tools/get_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"appointment_id": "AP-1041"}}
+
+### 4. Обірваний рядок JSON від моделі — host відхиляє його до сервера: «Аргументи не є JSON»
+POST {{base}}/mcp/tools/search_services/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": "{\"query\": \"чип\""}
+
+### 5. Справжня модель через host і сервер MCP: ціна чипування (2 виклики моделі)
+POST {{base}}/mcp/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки коштує чипування?"}

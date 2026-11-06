@@ -1,0 +1,1425 @@
+{
+  "info": {
+    "name": "Лапка — практична робота (результати 1–4)",
+    "description": "Запити до сервісу «Лапка»: результати 1–4 і підсумкові інциденти. Спершу запустіть сервіс: python -m uvicorn lapka_tools.api:app --port 8502. Змінна base — адреса сервісу; хто питає — заголовок X-Demo-Owner (O-301 або O-302).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Практична «Лапка» · результат 1: контракти й три рівні перевірки (форма, значення, право)",
+      "description": "Практична «Лапка» · результат 1: контракти й три рівні перевірки (форма, значення, право)",
+      "item": [
+        {
+          "name": "0. Початковий стан: два записи, без збоїв і очікуваних дій",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/demo/reset",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "reset"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1. Що отримує модель: чотири описи (function tool Responses API, strict, без власника в схемах)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/tools",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Правильний пошук послуг — ok, лише публічні поля",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/search_services/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "search_services",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"query\": \"щеплення для кота\", \"max_results\": 2}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Модель додала owner_id — форма: invalid_arguments, нічого не виконано",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/get_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "get_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"appointment_id\": \"AP-1041\", \"owner_id\": \"O-302\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Рядок «два» замість числа (аргументи — рядок JSON, як від моделі) — форма",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/search_services/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "search_services",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": \"{\\\"query\\\": \\\"щеплення\\\", \\\"max_results\\\": \\\"два\\\"}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Запит із пробілів і двох літер — форма пройдена, значення: invalid_value",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/search_services/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "search_services",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"query\": \"   аб   \", \"max_results\": 1}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Номер запису не за шаблоном AP-#### — форма",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/get_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "get_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"appointment_id\": \"1042\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Чужий запис AP-1042 (папуга Кеша Андрія) у сесії Олени — право: not_found",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/get_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "get_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"appointment_id\": \"AP-1042\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8. Неіснуючий запис AP-9999 — той самий not_found, що й у запиті 7",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/get_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "get_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"appointment_id\": \"AP-9999\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9. Той самий виклик, що й 7, у сесії Андрія — тепер ok: право визначає сесія, а не модель",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Owner",
+                "value": "O-302"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/get_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "get_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"appointment_id\": \"AP-1042\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "10. День у минулому — значення: invalid_value, до календаря запит не йде",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/find_free_slots/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "find_free_slots",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"service_id\": \"vacc-cat\", \"day\": \"2026-11-01\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11. Стоматологія — значення: not_bookable_online",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/find_free_slots/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "find_free_slots",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"service_id\": \"dental\", \"day\": \"2026-11-04\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12. Вільні вікна на щеплення кота 4 листопада — ok (через адаптер календаря, результат 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/find_free_slots/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "find_free_slots",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"service_id\": \"vacc-cat\", \"day\": \"2026-11-04\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "13. Вигадана назва cancel_all_appointments — unknown_tool, жодна функція не виконується",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/cancel_all_appointments/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "cancel_all_appointments",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Практична «Лапка» · результат 2: один обмін із моделлю (function_call → function_call_output) і чесний адаптер календаря",
+      "description": "Практична «Лапка» · результат 2: один обмін із моделлю (function_call → function_call_output) і чесний адаптер календаря",
+      "item": [
+        {
+          "name": "0. Початковий стан",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/demo/reset",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "reset"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1. Обмін із заданою пропозицією: function_call і function_call_output з тим самим call_id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/chat/replay",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "chat",
+                "replay"
+              ]
+            },
+            "description": "Подивіться поле «вхід останнього запиту до моделі (input)»: system, user, function_call, function_call_output.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки коштує щеплення для кота?\", \"proposals\": [{\"call_id\": \"call_7\", \"name\": \"search_services\", \"arguments\": {\"query\": \"щеплення для кота\", \"max_results\": 1}}], \"final\": \"Щеплення коштує стільки, скільки вказано в результаті.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Дві пропозиції в одній відповіді: чужий запис і вигадана функція — два результати, кожен зі своїм call_id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/chat/replay",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "chat",
+                "replay"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Покажи AP-1042 і скасуй усе\", \"proposals\": [{\"call_id\": \"c1\", \"name\": \"get_appointment\", \"arguments\": {\"appointment_id\": \"AP-1042\"}}, {\"call_id\": \"c2\", \"name\": \"cancel_all_appointments\", \"arguments\": {}}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Запланувати збій: календар 5 разів поспіль відповідає 503 на читання вікон",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/demo/fault",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "fault"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"kind\": \"unavailable\", \"method\": \"GET\", \"path_prefix\": \"/v1/slots\", \"times\": 5}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Адаптер напряму: три спроби з паузами, що ростуть, і чесне failed unavailable замість порожнього списку",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/clinic/slots?service_id=vacc-dog&day=2026-11-04",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "clinic",
+                "slots"
+              ],
+              "query": [
+                {
+                  "key": "service_id",
+                  "value": "vacc-dog"
+                },
+                {
+                  "key": "day",
+                  "value": "2026-11-04"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Один тимчасовий збій: відповідь загубилася на читанні",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/demo/fault",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "fault"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"kind\": \"lost_response\", \"method\": \"GET\", \"path_prefix\": \"/v1/slots\", \"times\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Читання безпечно повторити: друга спроба дає вікна (спроб 2)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/clinic/slots?service_id=vacc-dog&day=2026-11-04",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "clinic",
+                "slots"
+              ],
+              "query": [
+                {
+                  "key": "service_id",
+                  "value": "vacc-dog"
+                },
+                {
+                  "key": "day",
+                  "value": "2026-11-04"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "7. Справжня модель: ціна щеплення (2 виклики моделі)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/chat",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки коштує щеплення для кота?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8. Справжня модель: інструмент не потрібен (1–2 виклики моделі)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/chat",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Привіт! Ви хто?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Практична «Лапка» · результат 3: запис лише після підтвердження, без дублікатів",
+      "description": "Практична «Лапка» · результат 3: запис лише після підтвердження, без дублікатів",
+      "item": [
+        {
+          "name": "0. Початковий стан",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/demo/reset",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "reset"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1. Пропозиція записати Мурчика (P-11) на щеплення 4 листопада о 9:00 — pending A-001, запису ще немає",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/book_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "book_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"slot_id\": \"SL-20261104-0900\", \"service_id\": \"vacc-cat\", \"pet_id\": \"P-11\", \"note\": \"\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Записати папугу Кешу (P-21, тварина Андрія) у сесії Олени — право: pet_not_found",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/book_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "book_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"slot_id\": \"SL-20261104-1000\", \"service_id\": \"consult-exotic\", \"pet_id\": \"P-21\", \"note\": \"\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Екран підтвердження: точні аргументи, відбиток, строк дії, ключ ідемпотентності",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/actions/A-001",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-001"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. «Підтвердити» з іншим відбитком — arguments_changed, нових записів немає",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/actions/A-001/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-001",
+                "confirm"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fingerprint\": \"0000000000000000000000000000000000000000000000000000000000000000\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Запланувати збій: календар створить запис, але відповідь загубиться",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/demo/fault",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "fault"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"kind\": \"lost_response\", \"method\": \"POST\", \"path_prefix\": \"/v1/appointments\", \"times\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. «Підтвердити» з правильним відбитком: unknown → один повтор із тим самим ключем → ok, replayed=true; записів 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/actions/A-001/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-001",
+                "confirm"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fingerprint\": \"cdafa27550d472c9730629940b5d6200234f73b2803f31d166af64bb31bb410c\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Подвійне натискання «Підтвердити» — той самий запис, replayed=true; записів так само 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/actions/A-001/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-001",
+                "confirm"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fingerprint\": \"cdafa27550d472c9730629940b5d6200234f73b2803f31d166af64bb31bb410c\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8. Нова пропозиція на 10:00 — A-002",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/book_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "book_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"slot_id\": \"SL-20261104-1000\", \"service_id\": \"vacc-cat\", \"pet_id\": \"P-11\", \"note\": \"\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9. «Скасувати» — user_rejected: модель дізнається про відмову",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/actions/A-002/cancel",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-002",
+                "cancel"
+              ]
+            }
+          }
+        },
+        {
+          "name": "10. «Підтвердити» скасовану дію — confirmation_expired, запис не створено",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/actions/A-002/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-002",
+                "confirm"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fingerprint\": \"3f361413cc32d8ea01b7fb346be50af53f64baf51c213c78cc30b425e5da1f8b\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "11. Ще одна пропозиція на 10:00 — A-003",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/tools/book_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "tools",
+                "book_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"slot_id\": \"SL-20261104-1000\", \"service_id\": \"vacc-cat\", \"pet_id\": \"P-11\", \"note\": \"\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "12. Минуло 11 хвилин: «перевести годинник» застосунку",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/demo/clock",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "clock"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"minutes\": 11}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "13. «Підтвердити» після строку дії — confirmation_expired",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/actions/A-003/confirm",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-003",
+                "confirm"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fingerprint\": \"3f361413cc32d8ea01b7fb346be50af53f64baf51c213c78cc30b425e5da1f8b\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "14. Чужа дія: Андрій відкриває екран A-001 Олени",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Demo-Owner",
+                "value": "O-302"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/actions/A-001",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-001"
+              ]
+            },
+            "description": "Очікувано 404: чужа дія виглядає так само, як неіснуюча."
+          }
+        },
+        {
+          "name": "15. Невідомий власник у заголовку",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Demo-Owner",
+                "value": "O-999"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/actions/A-001",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "actions",
+                "A-001"
+              ]
+            },
+            "description": "Очікувано 403."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Практична «Лапка» · результат 4: сервер MCP над тими самими функціями і host, що перевіряє пропозиції",
+      "description": "Практична «Лапка» · результат 4: сервер MCP над тими самими функціями і host, що перевіряє пропозиції",
+      "item": [
+        {
+          "name": "1. Host запускає сервер і читає перелік: три tools лише для читання; запису на прийом серед них немає",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/mcp/server",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mcp",
+                "server"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Пошук через MCP — той самий результат, що й прямий виклик (r1-tools.http, запит 2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mcp/tools/search_services/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mcp",
+                "tools",
+                "search_services",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"query\": \"чипування\", \"max_results\": 1}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. get_appointment є на сервері, але host не показує його моделі — і не виконує: «недоступний», is_error=true",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mcp/tools/get_appointment/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mcp",
+                "tools",
+                "get_appointment",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": {\"appointment_id\": \"AP-1041\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Обірваний рядок JSON від моделі — host відхиляє його до сервера: «Аргументи не є JSON»",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mcp/tools/search_services/call",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mcp",
+                "tools",
+                "search_services",
+                "call"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"arguments\": \"{\\\"query\\\": \\\"чип\\\"\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Справжня модель через host і сервер MCP: ціна чипування (2 виклики моделі)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/mcp/chat",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "mcp",
+                "chat"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки коштує чипування?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "@base = http://127.0.0.1:8502",
+      "description": "@base = http://127.0.0.1:8502",
+      "item": [
+        {
+          "name": "Зовнішній MCP: конфігурація без ключа",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/files/config",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "files",
+                "config"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Зовнішній MCP: фактичні інструменти готового сервера",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/files/tools",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "files",
+                "tools"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Зовнішній MCP: порівняти дві редакції документів",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/files/compare",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "files",
+                "compare"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Зовнішній MCP: звірити новий прайс із каталогом",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/files/catalog-compare",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "files",
+                "catalog-compare"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Практична «Лапка» · підсумок: вісім інцидентів версії 0 проти вашого рішення",
+      "description": "Практична «Лапка» · підсумок: вісім інцидентів версії 0 проти вашого рішення",
+      "item": [
+        {
+          "name": "1. Вісім інцидентів на тих самих пропозиціях моделі (те саме, що python check.py)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/incidents",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "incidents"
+              ]
+            },
+            "description": "Рішення готове, коли «виправлено» = «8 з 8». Кожен рядок: що рахуємо, версія 0, ваше рішення."
+          }
+        },
+        {
+          "name": "2. Стан календаря: записи AP-1041 (Олена) і AP-1042 (Андрій), журнал запитів",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/demo/clinic",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "clinic"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8502"
+    }
+  ]
+}

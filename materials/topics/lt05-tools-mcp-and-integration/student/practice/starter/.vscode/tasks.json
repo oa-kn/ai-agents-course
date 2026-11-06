@@ -1,0 +1,161 @@
+// Задачі VS Code для практичної «Лапка»: Terminal → Run Task.
+// Відкрийте в VS Code саме теку проєкту (там, де README.md і check.py). Сервіс і живі перевірки питають провайдера.
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "provider",
+      "type": "pickString",
+      "description": "Провайдер моделі для запитів зі справжньою моделлю",
+      "options": [
+        "openrouter",
+        "openai"
+      ],
+      "default": "openrouter"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Сервіс Лапка (порт 8502)",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "uvicorn",
+        "lapka_tools.api:app",
+        "--port",
+        "8502"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8",
+          "LLM_PROVIDER": "${input:provider}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [
+        {
+          "owner": "uvicorn",
+          "pattern": {
+            "regexp": "^__never__$"
+          },
+          "background": {
+            "activeBegins": true,
+            "beginsPattern": "Started server process|Waiting for application startup",
+            "endsPattern": "Application startup complete"
+          }
+        }
+      ],
+      "isBackground": true,
+      "detail": "Swagger http://127.0.0.1:8502/docs і запити requests/*.http; зупинка — Ctrl+C у терміналі задачі"
+    },
+    {
+      "label": "Тести (офлайн)",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "усі тести на заглушці моделі й імітації календаря, без мережі й ключа"
+    },
+    {
+      "label": "Перевірка check.py --mcp",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "check.py",
+        "--mcp",
+        "--save"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "вісім інцидентів і сервер MCP підпроцесом; звіт у data/results/"
+    },
+    {
+      "label": "Перевірка check.py --live --mcp",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "check.py",
+        "--live",
+        "--mcp",
+        "--save"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8",
+          "LLM_PROVIDER": "${input:provider}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "ще й кілька питань справжній моделі (потрібен ключ у .env)"
+    }
+  ]
+}

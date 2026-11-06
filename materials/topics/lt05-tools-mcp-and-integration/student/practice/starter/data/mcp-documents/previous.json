@@ -1,0 +1,16 @@
+{
+  "document_id": "service-prices",
+  "version": "2025",
+  "values": {
+    "consult": 450,
+    "xray": 650,
+    "blood-test": 420,
+    "sterilization-cat": 3200,
+    "microchip": 600,
+    "vacc-dog": 800,
+    "dental": 2400,
+    "emergency": 900,
+    "consult-exotic": 550,
+    "vacc-cat": 700
+  }
+}

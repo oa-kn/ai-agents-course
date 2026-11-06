@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 1286 565" role="img" aria-labelledby="campus-map-title">
+<title id="campus-map-title">Компоненти Кампусу та шляхи даних</title>
+<defs><marker id="campus-map-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#5B6168"/></marker></defs>
+<g font-family="Inter, Arial, sans-serif" fill="#1F2428">
+<g><rect x="1" y="2" width="1278" height="104" rx="8" fill="#F1F2F3"/><text x="13" y="21" font-size="16" font-weight="700">ВХІД І ПАМ’ЯТЬ</text>
+<rect x="12" y="27" width="226" height="59" rx="7" fill="#F1F2F3" stroke="#CDD2D7" stroke-width="1.7"/><text x="125" y="52" text-anchor="middle" font-size="20" font-weight="700">Вебчат</text><text x="125" y="74" text-anchor="middle" font-size="17">запит · тег · згода</text>
+<path d="M238 56 H265" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="253" y="103" text-anchor="middle" font-size="15" fill="#5B6168">запит</text>
+<rect x="269" y="27" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="382" y="52" text-anchor="middle" font-size="20" font-weight="700">FastAPI</text><text x="382" y="74" text-anchor="middle" font-size="17">HTTP · слід SSE</text>
+<path d="M495 56 H522" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="510" y="103" text-anchor="middle" font-size="15" fill="#5B6168">сесія</text>
+<rect x="526" y="27" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="639" y="52" text-anchor="middle" font-size="20" font-weight="700">Host «Кампус»</text><text x="639" y="74" text-anchor="middle" font-size="17">контекст · промпти</text>
+<path d="M752 56 H779" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="767" y="103" text-anchor="middle" font-size="15" fill="#5B6168">ключ</text>
+<rect x="783" y="27" width="226" height="59" rx="7" fill="#E6E8EA" stroke="#5B6168" stroke-width="1.7"/><text x="896" y="52" text-anchor="middle" font-size="20" font-weight="700">Host + SQLite</text><text x="896" y="74" text-anchor="middle" font-size="17">історія сесії</text>
+<path d="M1009 56 H1036" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="1024" y="103" text-anchor="middle" font-size="15" fill="#5B6168">історія</text>
+<rect x="1040" y="27" width="226" height="59" rx="7" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="1.7"/><text x="1153" y="52" text-anchor="middle" font-size="20" font-weight="700">Модель</text><text x="1153" y="74" text-anchor="middle" font-size="17">переписане питання</text>
+</g>
+<g><rect x="1" y="110" width="1278" height="104" rx="8" fill="#F1F2F3"/><text x="13" y="129" font-size="16" font-weight="700">ЛОКАЛЬНИЙ ПОШУК</text>
+<rect x="12" y="135" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="125" y="160" text-anchor="middle" font-size="20" font-weight="700">Host</text><text x="125" y="182" text-anchor="middle" font-size="17">уточнене питання</text>
+<path d="M238 164 H265" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="253" y="211" text-anchor="middle" font-size="15" fill="#5B6168">запит</text>
+<rect x="269" y="135" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="382" y="160" text-anchor="middle" font-size="20" font-weight="700">Клієнт MCP</text><text x="382" y="182" text-anchor="middle" font-size="17">перелік · виклик</text>
+<path d="M495 164 H522" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="510" y="211" text-anchor="middle" font-size="15" fill="#5B6168">MCP</text>
+<rect x="526" y="135" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="639" y="160" text-anchor="middle" font-size="20" font-weight="700">Сервер MCP</text><text x="639" y="182" text-anchor="middle" font-size="17">контракт пошуку</text>
+<path d="M752 164 H779" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="767" y="211" text-anchor="middle" font-size="15" fill="#5B6168">аргументи</text>
+<rect x="783" y="135" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="896" y="160" text-anchor="middle" font-size="20" font-weight="700">Пошук RAG</text><text x="896" y="182" text-anchor="middle" font-size="17">BM25 · E5 · RRF</text>
+<path d="M1009 164 H1036" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="1024" y="211" text-anchor="middle" font-size="15" fill="#5B6168">пошук</text>
+<rect x="1040" y="135" width="226" height="59" rx="7" fill="#E6E8EA" stroke="#5B6168" stroke-width="1.7"/><text x="1153" y="160" text-anchor="middle" font-size="20" font-weight="700">Qdrant і корпус</text><text x="1153" y="182" text-anchor="middle" font-size="17">дозволені фрагменти</text>
+</g>
+<g><rect x="1" y="218" width="1278" height="104" rx="8" fill="#F1F2F3"/><text x="13" y="237" font-size="16" font-weight="700">ВЕБПОШУК ЗА ТЕГОМ</text>
+<rect x="12" y="243" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="125" y="268" text-anchor="middle" font-size="20" font-weight="700">Host</text><text x="125" y="290" text-anchor="middle" font-size="17">явний вибір</text>
+<path d="M238 272 H265" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="253" y="319" text-anchor="middle" font-size="15" fill="#5B6168">запит</text>
+<rect x="269" y="243" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="382" y="268" text-anchor="middle" font-size="20" font-weight="700">Клієнт MCP</text><text x="382" y="290" text-anchor="middle" font-size="17">вебвиклик</text>
+<path d="M495 272 H522" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="510" y="319" text-anchor="middle" font-size="15" fill="#5B6168">MCP</text>
+<rect x="526" y="243" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="639" y="268" text-anchor="middle" font-size="20" font-weight="700">Вебсервер MCP</text><text x="639" y="290" text-anchor="middle" font-size="17">дозволені адреси</text>
+<path d="M752 272 H779" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="767" y="319" text-anchor="middle" font-size="15" fill="#5B6168">HTTPS</text>
+<rect x="783" y="243" width="226" height="59" rx="7" fill="#F1F2F3" stroke="#CDD2D7" stroke-width="1.7"/><text x="896" y="268" text-anchor="middle" font-size="20" font-weight="700">Сторінки НаУОА</text><text x="896" y="290" text-anchor="middle" font-size="17">відкритий HTML</text>
+<path d="M1009 272 H1036" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="1024" y="319" text-anchor="middle" font-size="15" fill="#5B6168">текст</text>
+<rect x="1040" y="243" width="226" height="59" rx="7" fill="#F1F2F3" stroke="#CDD2D7" stroke-width="1.7"/><text x="1153" y="268" text-anchor="middle" font-size="20" font-weight="700">Фрагменти й URL</text><text x="1153" y="290" text-anchor="middle" font-size="17">локальний добір</text>
+</g>
+<g><rect x="1" y="326" width="1278" height="104" rx="8" fill="#F1F2F3"/><text x="13" y="345" font-size="16" font-weight="700">ВІДПОВІДЬ І ДЖЕРЕЛА</text>
+<rect x="12" y="351" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="125" y="376" text-anchor="middle" font-size="20" font-weight="700">Host</text><text x="125" y="398" text-anchor="middle" font-size="17">питання · фрагменти</text>
+<path d="M238 380 H265" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="253" y="427" text-anchor="middle" font-size="15" fill="#5B6168">промпт</text>
+<rect x="269" y="351" width="226" height="59" rx="7" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="1.7"/><text x="382" y="376" text-anchor="middle" font-size="20" font-weight="700">Модель</text><text x="382" y="398" text-anchor="middle" font-size="17">текст · цитати</text>
+<path d="M495 380 H522" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="510" y="427" text-anchor="middle" font-size="15" fill="#5B6168">JSON</text>
+<rect x="526" y="351" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="639" y="376" text-anchor="middle" font-size="20" font-weight="700">Перевірка цитат</text><text x="639" y="398" text-anchor="middle" font-size="17">збіг із фрагментом</text>
+<path d="M752 380 H779" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="767" y="427" text-anchor="middle" font-size="15" fill="#5B6168">джерело</text>
+<rect x="783" y="351" width="226" height="59" rx="7" fill="#E6E8EA" stroke="#5B6168" stroke-width="1.7"/><text x="896" y="376" text-anchor="middle" font-size="20" font-weight="700">Каталог файлів</text><text x="896" y="398" text-anchor="middle" font-size="17">дозволена пам’ятка</text>
+<path d="M1009 380 H1036" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="1024" y="427" text-anchor="middle" font-size="15" fill="#5B6168">видача</text>
+<rect x="1040" y="351" width="226" height="59" rx="7" fill="#F1F2F3" stroke="#CDD2D7" stroke-width="1.7"/><text x="1153" y="376" text-anchor="middle" font-size="20" font-weight="700">Вебчат</text><text x="1153" y="398" text-anchor="middle" font-size="17">відповідь · посилання</text>
+</g>
+<g><rect x="1" y="434" width="1278" height="104" rx="8" fill="#F1F2F3"/><text x="13" y="453" font-size="16" font-weight="700">ПІДТВЕРДЖЕННЯ ДІЇ</text>
+<rect x="12" y="459" width="226" height="59" rx="7" fill="#F1F2F3" stroke="#CDD2D7" stroke-width="1.7"/><text x="125" y="484" text-anchor="middle" font-size="20" font-weight="700">Вебчат</text><text x="125" y="506" text-anchor="middle" font-size="17">команда · згода</text>
+<path d="M238 488 H265" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="253" y="535" text-anchor="middle" font-size="15" fill="#5B6168">намір</text>
+<rect x="269" y="459" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="382" y="484" text-anchor="middle" font-size="20" font-weight="700">Очікувана дія</text><text x="382" y="506" text-anchor="middle" font-size="17">текст · строк · відбиток</text>
+<path d="M495 488 H522" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="510" y="535" text-anchor="middle" font-size="15" fill="#5B6168">згода</text>
+<rect x="526" y="459" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="639" y="484" text-anchor="middle" font-size="20" font-weight="700">Перевірка згоди</text><text x="639" y="506" text-anchor="middle" font-size="17">сесія · відбиток</text>
+<path d="M752 488 H779" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="767" y="535" text-anchor="middle" font-size="15" fill="#5B6168">запис</text>
+<rect x="783" y="459" width="226" height="59" rx="7" fill="#E3F1F0" stroke="#0E6B6E" stroke-width="1.7"/><text x="896" y="484" text-anchor="middle" font-size="20" font-weight="700">Адаптер</text><text x="896" y="506" text-anchor="middle" font-size="17">ключ повтору</text>
+<path d="M1009 488 H1036" stroke="#5B6168" stroke-width="1.6" marker-end="url(#campus-map-arrow)"/><text x="1024" y="535" text-anchor="middle" font-size="15" fill="#5B6168">ключ</text>
+<rect x="1040" y="459" width="226" height="59" rx="7" fill="#E6E8EA" stroke="#5B6168" stroke-width="1.7"/><text x="1153" y="484" text-anchor="middle" font-size="20" font-weight="700">Сховище звернень</text><text x="1153" y="506" text-anchor="middle" font-size="17">один запис і номер</text>
+</g>
+<text x="13" y="557" font-size="15" fill="#5B6168">Інші входи: HTTP API → ті самі правила та звернення. Filesystem MCP → локальні зразки. Host повертає відповіді й слід у вебчат.</text>
+</g>
+</svg>

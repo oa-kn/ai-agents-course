@@ -1,0 +1,21 @@
+{
+  "base_url": "http://127.0.0.1:8510",
+  "docs_dir": "data/docs",
+  "eval_set": "data/eval/questions.jsonl",
+  "today": "2026-11-02",
+  "role_audiences": {"member": ["member"], "staff": ["member", "staff"]},
+  "session_headers": {"user": "X-Demo-User", "role": "X-Demo-Role"},
+  "privileged_role": "staff",
+  "restricted_role": "member",
+  "lab1": {
+    "list": "/bikes",
+    "create": "/bikes",
+    "valid_record": {"name": "Міський 7", "type": "city", "frame_cm": 52},
+    "invalid_record": {"name": "", "type": "city", "frame_cm": 52}
+  },
+  "ask": "/ask",
+  "assistant": "/assistant",
+  "confirm": "/actions/{action_id}/confirm",
+  "propose_message": "Додай до прокату новий міський велосипед «Міський 12» з рамою 54 см",
+  "timeout_s": 120
+}

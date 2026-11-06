@@ -1,0 +1,70 @@
+# Тема 5 · П2 · MCP над тим самим пошуком — виконується після слайду № 39 «Лекційна практика 2: MCP над тим самим пошуком»
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8501)»; дочекайтеся «Application startup complete».
+# Кожен запит /mcp/* запускає сервер MCP дочірнім процесом (stdio) і завершує його: кілька секунд на запит.
+# Рядки «[сервер MCP] …» у терміналі сервісу — журнал сервера (stderr), а не канал протоколу.
+# Запити 0–9 — без моделі; 10 викликає модель двічі.
+
+@base = http://127.0.0.1:8501
+
+### 0. Host запускає сервер і читає, що той надає: tools, шаблони resources, prompts
+# Опис і inputSchema інструмента search_rules згенеровано з сигнатури функції сервера.
+GET {{base}}/mcp/server
+
+### 1. Той самий пошук двома входами: прямий виклик функції і MCP — результати збігаються
+POST {{base}}/mcp/compare
+Content-Type: application/json; charset=utf-8
+
+{"query": "Скільки днів є на апеляцію?", "role": "student"}
+
+### 2. Питання про апеляційну комісію: сервер запущено з роллю student
+POST {{base}}/mcp/compare
+Content-Type: application/json; charset=utf-8
+
+{"query": "Хто входить до апеляційної комісії?", "role": "student"}
+
+### 3. Те саме питання: сервер запущено з роллю staff — з'являється інструкція для викладачів
+# Роль — налаштування запуску сервера (CAMPUS_ROLE), яке задає host; моделі це поле недоступне.
+POST {{base}}/mcp/compare
+Content-Type: application/json; charset=utf-8
+
+{"query": "Хто входить до апеляційної комісії?", "role": "staff"}
+
+### 4. Занадто короткий запит — помилка виконання інструмента (is_error: true), модель бачить причину
+POST {{base}}/mcp/tools/search_rules/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "ab", "top_k": 3}}
+
+### 5. Модель додала role в аргументи — сервер роль не підвищує
+POST {{base}}/mcp/tools/search_rules/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "Хто входить до апеляційної комісії?", "top_k": 3, "role": "staff"}}
+
+### 6. Невідомий інструмент — помилка протоколу або is_error
+POST {{base}}/mcp/tools/delete_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"request_id": "R-004207"}}
+
+### 7. Resource: повний текст чинного документа, доступного ролі сервера
+GET {{base}}/mcp/resources/reg-grading-v2?role=student
+
+### 8. Resource закритого документа для ролі student — «не знайдено»
+GET {{base}}/mcp/resources/staff-grading-guide?role=student
+
+### 9. Prompt: шаблон питання, який обирає користувач в інтерфейсі host
+POST {{base}}/mcp/prompts/ask_about_rule
+Content-Type: application/json; charset=utf-8
+
+{"topic": "перескладання"}
+
+### 10. Host із моделлю (2 виклики): перелік із сервера → модель → виклик виконує сервер → відповідь
+POST {{base}}/mcp/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки днів є на апеляцію?", "role": "student"}
+
+### 11. Запланований збій: сервер не вдалося запустити — host не показує моделі його інструментів
+# Очікувано 503
+GET {{base}}/mcp/server?missing_server=true

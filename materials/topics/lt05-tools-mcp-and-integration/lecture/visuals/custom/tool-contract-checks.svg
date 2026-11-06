@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
+<title id="title">Три перевірки аргументів інструмента перед виконанням</title>
+<desc id="desc">Пропозиція моделі проходить перевірку форми за схемою, перевірку значень за правилами сервісу і перевірку права користувача. Лише після трьох перевірок застосунок виконує функцію. Кожна перевірка може відхилити виклик: неправильний тип або зайве поле, недопустима дата чи тема, чуже звернення.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="640" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Правильний JSON ще не є дозволом на виклик</text>
+<rect x="40" y="120" width="260" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="170.0" y="172" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Пропозиція</text>
+<text x="170.0" y="210" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">моделі</text>
+<polyline points="300,180 350,180" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="350" y="120" width="260" height="120" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="480.0" y="172" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">1. Форма</text>
+<text x="480.0" y="210" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">схема JSON</text>
+<polyline points="610,180 660,180" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="660" y="120" width="260" height="120" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="790.0" y="172" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">2. Значення</text>
+<text x="790.0" y="210" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">правила сервісу</text>
+<polyline points="920,180 970,180" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="970" y="120" width="260" height="120" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="1100.0" y="172" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">3. Право</text>
+<text x="1100.0" y="210" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">хто запитує</text>
+<polyline points="1230,180 1280,180" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1280" y="120" width="260" height="120" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="1410.0" y="172" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Виконання</text>
+<text x="1410.0" y="210" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">функції</text>
+<polyline points="480,240 480,340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="494" y="300" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">ні</text>
+<rect x="350" y="340" width="260" height="110" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="480" y="388" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відхилити</text>
+<text x="480" y="426" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">тип, зайве поле</text>
+<polyline points="790,240 790,340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="804" y="300" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">ні</text>
+<rect x="660" y="340" width="260" height="110" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="790" y="388" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відхилити</text>
+<text x="790" y="426" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">дата, тема</text>
+<polyline points="1100,240 1100,340" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1114" y="300" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">ні</text>
+<rect x="970" y="340" width="260" height="110" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1100" y="388" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відхилити</text>
+<text x="1100" y="426" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">чуже звернення</text>
+<text x="40" y="530" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Схема перевіряє форму аргументів, але не їхню правильність і не право на дію.</text>
+<text x="40" y="575" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Хто запитує, застосунок бере з автентифікованої сесії, а не з аргументів моделі.</text>
+</svg>

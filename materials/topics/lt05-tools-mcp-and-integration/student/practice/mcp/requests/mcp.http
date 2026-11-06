@@ -1,0 +1,46 @@
+@base = http://127.0.0.1:8503
+
+### Перелік інструментів: HTTP 200
+GET {{base}}/tools
+
+### Пошук двох ігор: HTTP 200, is_error false
+POST {{base}}/call
+Content-Type: application/json
+
+{"name":"search_items","arguments":{"query":"пошта"}}
+
+### Картка гри: HTTP 200, is_error false
+POST {{base}}/call
+Content-Type: application/json
+
+{"name":"get_item","arguments":{"item_id":"G-01"}}
+
+### Немає збігів: HTTP 200, is_error false
+POST {{base}}/call
+Content-Type: application/json
+
+{"name":"search_items","arguments":{"query":"океан"}}
+
+### Некоректне значення після прибирання пробілів: HTTP 200, is_error true
+POST {{base}}/call
+Content-Type: application/json
+
+{"name":"search_items","arguments":{"query":"  "}}
+
+### Неправильний тип аргументу: HTTP 200, is_error true
+POST {{base}}/call
+Content-Type: application/json
+
+{"name":"search_items","arguments":{"query":123}}
+
+### Невідомий запис: HTTP 200, is_error true
+POST {{base}}/call
+Content-Type: application/json
+
+{"name":"get_item","arguments":{"item_id":"G-99"}}
+
+### Заборонений інструмент: HTTP 403
+POST {{base}}/call
+Content-Type: application/json
+
+{"name":"delete_item","arguments":{"item_id":"G-01"}}

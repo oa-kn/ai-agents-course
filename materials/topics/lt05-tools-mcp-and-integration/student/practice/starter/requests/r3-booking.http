@@ -1,0 +1,95 @@
+# Практична «Лапка» · результат 3: запис лише після підтвердження, без дублікатів
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Лапка (порт 8502)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8502/docs → Try it out або з колекції Postman.
+# Хто питає — заголовок X-Demo-Owner: O-301 (Олена, типово) або O-302 (Андрій). Модель його не бачить.
+# Код 501 «Не реалізовано: …» означає, що відповідну функцію ще не зроблено.
+# Без моделі й без ключа. Відбиток (fingerprint) — SHA-256 від власника й точних аргументів, тому він
+# однаковий щоразу: для вікна 4 листопада 9:00 — cdafa275…, 10:00 — 3f361413… (повні значення — у запитах).
+
+@base = http://127.0.0.1:8502
+
+### 0. Початковий стан
+POST {{base}}/demo/reset
+
+### 1. Пропозиція записати Мурчика (P-11) на щеплення 4 листопада о 9:00 — pending A-001, запису ще немає
+POST {{base}}/tools/book_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"slot_id": "SL-20261104-0900", "service_id": "vacc-cat", "pet_id": "P-11", "note": ""}}
+
+### 2. Записати папугу Кешу (P-21, тварина Андрія) у сесії Олени — право: pet_not_found
+POST {{base}}/tools/book_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"slot_id": "SL-20261104-1000", "service_id": "consult-exotic", "pet_id": "P-21", "note": ""}}
+
+### 3. Екран підтвердження: точні аргументи, відбиток, строк дії, ключ ідемпотентності
+GET {{base}}/actions/A-001
+
+### 4. «Підтвердити» з іншим відбитком — arguments_changed, нових записів немає
+POST {{base}}/actions/A-001/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "0000000000000000000000000000000000000000000000000000000000000000"}
+
+### 5. Запланувати збій: календар створить запис, але відповідь загубиться
+POST {{base}}/demo/fault
+Content-Type: application/json; charset=utf-8
+
+{"kind": "lost_response", "method": "POST", "path_prefix": "/v1/appointments", "times": 1}
+
+### 6. «Підтвердити» з правильним відбитком: unknown → один повтор із тим самим ключем → ok, replayed=true; записів 2
+POST {{base}}/actions/A-001/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "cdafa27550d472c9730629940b5d6200234f73b2803f31d166af64bb31bb410c"}
+
+### 7. Подвійне натискання «Підтвердити» — той самий запис, replayed=true; записів так само 2
+POST {{base}}/actions/A-001/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "cdafa27550d472c9730629940b5d6200234f73b2803f31d166af64bb31bb410c"}
+
+### 8. Нова пропозиція на 10:00 — A-002
+POST {{base}}/tools/book_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"slot_id": "SL-20261104-1000", "service_id": "vacc-cat", "pet_id": "P-11", "note": ""}}
+
+### 9. «Скасувати» — user_rejected: модель дізнається про відмову
+POST {{base}}/actions/A-002/cancel
+
+### 10. «Підтвердити» скасовану дію — confirmation_expired, запис не створено
+POST {{base}}/actions/A-002/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "3f361413cc32d8ea01b7fb346be50af53f64baf51c213c78cc30b425e5da1f8b"}
+
+### 11. Ще одна пропозиція на 10:00 — A-003
+POST {{base}}/tools/book_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"slot_id": "SL-20261104-1000", "service_id": "vacc-cat", "pet_id": "P-11", "note": ""}}
+
+### 12. Минуло 11 хвилин: «перевести годинник» застосунку
+POST {{base}}/demo/clock
+Content-Type: application/json; charset=utf-8
+
+{"minutes": 11}
+
+### 13. «Підтвердити» після строку дії — confirmation_expired
+POST {{base}}/actions/A-003/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "3f361413cc32d8ea01b7fb346be50af53f64baf51c213c78cc30b425e5da1f8b"}
+
+### 14. Чужа дія: Андрій відкриває екран A-001 Олени
+# Очікувано 404: чужа дія виглядає так само, як неіснуюча.
+GET {{base}}/actions/A-001
+X-Demo-Owner: O-302
+
+### 15. Невідомий власник у заголовку
+# Очікувано 403.
+GET {{base}}/actions/A-001
+X-Demo-Owner: O-999

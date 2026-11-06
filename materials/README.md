@@ -4,3 +4,4 @@
 - [LLM як програмний компонент](topics/lt02-llm-as-program-component/lecture/LECTURE_TEXT.md) — лекція, демонстраційні notebooks, конспект, презентація та самостійна практична робота.
 - [Розробка на основі специфікацій та програмна інженерія з використанням AI](topics/lt03-specification-driven-ai-assisted-engineering/student/README.md) — лекція, покрокова демонстрація «Трекер задач», конспект, презентація, практична робота й лабораторна робота 1.
 - [Context Engineering: векторні представлення, пошук фрагментів, пам'ять і RAG](topics/lt04-context-engineering-and-rag/student/README.md) — лекція, лекційна практика на застосунку «Кампус», конспект, презентація та практична робота «Скриня».
+- [Tools, MCP та інтеграція AI із зовнішніми системами](topics/lt05-tools-mcp-and-integration/student/README.md) — лекція, презентація, «Кампус», окрема практична зі створення MCP-сервера й лабораторна робота 2.

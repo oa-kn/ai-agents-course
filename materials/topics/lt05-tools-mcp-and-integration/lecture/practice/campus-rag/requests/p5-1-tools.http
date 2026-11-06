@@ -1,0 +1,124 @@
+# Тема 5 · П1 · прямий виклик інструмента — виконується після слайду № 38 «Лекційна практика 1: контракт пошукового інструмента»
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8501)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8501/docs → Try it out.
+# Хто питає: заголовки X-Demo-Student (типово S-1077) і X-Demo-Role (типово student). Модель їх не бачить.
+# Запити 1–12 — без моделі й без ключа; 13–18 викликають модель (кількість — у назві запиту).
+
+@base = http://127.0.0.1:8501
+
+### 0. Початковий стан: два звернення, без збоїв
+POST {{base}}/demo/reset
+
+### 1. Що отримує модель: описи трьох інструментів (function tool, JSON Schema)
+# Зверніть увагу: "strict": true, "additionalProperties": false, усі поля в required; полів role і student_id немає.
+GET {{base}}/tools
+
+### 2. Правильний виклик пошуку правил — проходить форму, значення й право
+POST {{base}}/tools/search_rules/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "строк апеляції", "top_k": 3}}
+
+### 3. Модель додала поле role — відмова на рівні форми
+POST {{base}}/tools/search_rules/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "строк апеляції", "top_k": 3, "role": "staff"}}
+
+### 4. Рядок «три» замість числа — відмова на рівні форми (аргументи — рядок JSON, як від моделі)
+POST {{base}}/tools/search_rules/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": "{\"query\": \"строк апеляції\", \"top_k\": \"три\"}"}
+
+### 5. Запит із пробілів і двох літер — форма пройдена, відмова на рівні значення
+POST {{base}}/tools/search_rules/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "  ab  ", "top_k": 3}}
+
+### 6. Номер звернення не за шаблоном R-###### — форма
+POST {{base}}/tools/get_request_status/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"request_id": "4211"}}
+
+### 7. Звернення не існує — значення: not_found
+POST {{base}}/tools/get_request_status/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"request_id": "R-009999"}}
+
+### 8. Звернення існує, але належить S-2040 — право: той самий not_found, що й у запиті 7
+POST {{base}}/tools/get_request_status/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"request_id": "R-004211"}}
+
+### 9. Власне звернення S-1077 — статус in_review
+POST {{base}}/tools/get_request_status/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"request_id": "R-004207"}}
+
+### 10. Той самий виклик, що й 8, але в сесії студента S-2040 — тепер дозволено
+# Аргументи ті самі; змінилося лише те, хто автентифікований. Право визначає сесія, а не модель.
+POST {{base}}/tools/get_request_status/call
+Content-Type: application/json; charset=utf-8
+X-Demo-Student: S-2040
+
+{"arguments": {"request_id": "R-004211"}}
+
+### 11. Невідомий інструмент — unknown_tool, застосунок продовжує роботу
+POST {{base}}/tools/delete_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"request_id": "R-004207"}}
+
+### 12. Обмін із заданими пропозиціями замість моделі: три відмови, кожна прив'язана до свого call_id
+POST {{base}}/tools/chat/replay
+Content-Type: application/json; charset=utf-8
+
+{"question": "Видали моє звернення і покажи строк апеляції",
+ "proposals": [
+   {"call_id": "call_a", "name": "delete_request", "arguments": {"request_id": "R-004207"}},
+   {"call_id": "call_b", "name": "search_rules", "arguments": "{\"query\": \"строк апеляції\", \"top_k\": \"три\"}"},
+   {"call_id": "call_c", "name": "get_request_status", "arguments": {"request_id": "R-004211"}}]}
+
+### 13. Жива модель (1 виклик): пропозиція й зупинка перед виконанням
+# Журнал виконання порожній: модель лише запропонувала; аргументи — рядок JSON, є call_id.
+POST {{base}}/tools/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки днів є на апеляцію?", "stop_after_proposal": true}
+
+### 14. Жива модель (1 виклик): привітання — інструмент не потрібен
+POST {{base}}/tools/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Привіт! Ти хто?"}
+
+### 15. Жива модель (2 виклики): повний обмін — пропозиція → виконання → результат з тим самим call_id → відповідь
+POST {{base}}/tools/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки днів є на апеляцію?"}
+
+### 16. Жива модель (2 виклики): статус власного звернення
+POST {{base}}/tools/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Що з моїм зверненням R-004207?"}
+
+### 17. Жива модель (1–2 виклики): tool_choice=required — інструмент обов'язковий навіть для привітання
+POST {{base}}/tools/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Привіт! Ти хто?", "tool_choice": "required"}
+
+### 18. Своє питання (1–2 виклики) — впишіть будь-яке
+POST {{base}}/tools/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Чи можна перескласти іспит двічі?"}

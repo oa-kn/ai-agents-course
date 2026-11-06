@@ -1,0 +1,10 @@
+{
+  "document_id": "grading-policy",
+  "version": "2025",
+  "values": {
+    "appeal_days": 5,
+    "passing_score": 60,
+    "response_days": 10,
+    "submission_channel": "паперова заява"
+  }
+}

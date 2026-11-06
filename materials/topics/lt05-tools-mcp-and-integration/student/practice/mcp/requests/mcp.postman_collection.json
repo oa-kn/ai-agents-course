@@ -1,0 +1,176 @@
+{
+  "info": {
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "name": "Мій MCP: два інструменти читання"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8503"
+    }
+  ],
+  "item": [
+    {
+      "name": "Перелік інструментів: HTTP 200",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/tools",
+        "header": []
+      }
+    },
+    {
+      "name": "Пошук двох ігор: HTTP 200, is_error false",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/call",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"search_items\",\"arguments\":{\"query\":\"пошта\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Картка гри: HTTP 200, is_error false",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/call",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"get_item\",\"arguments\":{\"item_id\":\"G-01\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Немає збігів: HTTP 200, is_error false",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/call",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"search_items\",\"arguments\":{\"query\":\"океан\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Некоректне значення після прибирання пробілів: HTTP 200, is_error true",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/call",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"search_items\",\"arguments\":{\"query\":\"  \"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Неправильний тип аргументу: HTTP 200, is_error true",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/call",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"search_items\",\"arguments\":{\"query\":123}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Невідомий запис: HTTP 200, is_error true",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/call",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"get_item\",\"arguments\":{\"item_id\":\"G-99\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Заборонений інструмент: HTTP 403",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/call",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"delete_item\",\"arguments\":{\"item_id\":\"G-01\"}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

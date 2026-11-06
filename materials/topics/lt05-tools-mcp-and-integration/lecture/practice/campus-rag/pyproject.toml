@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "campus-rag"
+version = "0.1.0"
+description = "Лекційний код «Кампус»: теми «Context Engineering: embeddings, search, memory та RAG» і «Tools, MCP та інтеграція AI із зовнішніми системами»"
+requires-python = ">=3.14,<3.15"   # єдина версія курсу — 3.14.7 (.python-version)
+
+[tool.setuptools]
+packages = ["campus_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

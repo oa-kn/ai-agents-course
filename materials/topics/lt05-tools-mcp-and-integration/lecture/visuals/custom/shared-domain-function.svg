@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="680" viewBox="0 0 1600 680" role="img" aria-labelledby="title desc">
+<title id="title">Три входи до однієї функції пошуку</title>
+<desc id="desc">Прямий інструмент у реєстрі застосунку, сервер MCP і HTTP-обробник /ask є адаптерами. Усі три викликають одну функцію пошуку правил із фільтрами доступу й чинності, яка звертається до індексу довідника.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="680" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Адаптери різні, предметна функція одна</text>
+<rect x="40" y="110" width="480" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="280.0" y="156" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Прямий інструмент</text>
+<text x="280.0" y="194" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">реєстр застосунку</text>
+<rect x="40" y="260" width="480" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="280.0" y="306" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Сервер MCP</text>
+<text x="280.0" y="344" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">tools/call</text>
+<rect x="40" y="410" width="480" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="280.0" y="456" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">HTTP-обробник</text>
+<text x="280.0" y="494" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">/ask</text>
+<rect x="640" y="230" width="440" height="170" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="860" y="280" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Пошук правил</text>
+<text x="860" y="322" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">фільтри доступу</text>
+<text x="860" y="360" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">і чинності</text>
+<rect x="1200" y="260" width="360" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1380.0" y="306" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Індекс</text>
+<text x="1380.0" y="344" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">довідника</text>
+<polyline points="520,165 640,270" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="520,315 640,315" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="520,465 640,360" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1080,315 1200,315" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="590" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Адаптери перетворюють формати й помилки; правила пошуку й доступу живуть в одному місці.</text>
+<text x="40" y="635" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Зміна правила чинності — одна зміна коду й перевірка через усі три входи.</text>
+</svg>
