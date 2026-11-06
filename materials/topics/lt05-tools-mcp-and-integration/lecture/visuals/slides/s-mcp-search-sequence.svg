@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 464" role="img" aria-labelledby="mcp-sequence-title">
+  <title id="mcp-sequence-title">Шлях пошукового запиту через клієнт і сервер MCP</title>
+  <defs>
+    <marker id="mcp-sequence-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L12 6L0 12Z" fill="#5B6168"/>
+    </marker>
+  </defs>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle" fill="#1F2428">
+    <line x1="111" x2="111" y1="63" y2="449" stroke="#CDD2D7" stroke-dasharray="5 5"/>
+    <rect x="6" y="8" width="210" height="55" rx="6" fill="#F1F2F3" stroke="#CDD2D7"/>
+    <text x="111" y="43" font-size="22" font-weight="700">Вебчат</text>
+    <line x1="410" x2="410" y1="63" y2="449" stroke="#CDD2D7" stroke-dasharray="5 5"/>
+    <rect x="305" y="8" width="210" height="55" rx="6" fill="#E3F1F0" stroke="#0E6B6E"/>
+    <text x="410" y="31" font-size="22" font-weight="700">Host «Кампус»</text>
+    <text x="410" y="51" font-size="16" fill="#5B6168">містить клієнт MCP</text>
+    <line x1="776" x2="776" y1="63" y2="449" stroke="#CDD2D7" stroke-dasharray="5 5"/>
+    <rect x="671" y="8" width="210" height="55" rx="6" fill="#E3F1F0" stroke="#0E6B6E"/>
+    <text x="776" y="43" font-size="22" font-weight="700">Сервер MCP</text>
+    <line x1="1138" x2="1138" y1="63" y2="449" stroke="#CDD2D7" stroke-dasharray="5 5"/>
+    <rect x="1033" y="8" width="210" height="55" rx="6" fill="#EAEAF5" stroke="#7D7DC2"/>
+    <text x="1138" y="43" font-size="22" font-weight="700">Модель</text>
+    <path d="M111 94H410" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="260.5" y="85" font-size="20" font-weight="550">Питання · HTTP</text>
+    <path d="M410 141H776" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="593" y="132" font-size="20" font-weight="550">tools/list · id: 1</text>
+    <path d="M776 181H410" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="593" y="172" font-size="20" font-weight="550">Назва й схема · id: 1</text>
+    <path d="M410 228H776" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="593" y="219" font-size="20" font-weight="550">tools/call · id: 2</text>
+    <path d="M776 268H410" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="593" y="259" font-size="20" font-weight="550">Фрагменти правил · id: 2</text>
+    <path d="M410 315H1138" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="774" y="306" font-size="20" font-weight="550">Питання й фрагменти</text>
+    <path d="M1138 355H410" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="774" y="346" font-size="20" font-weight="550">Текст і цитати</text>
+    <path d="M410 431H111" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#mcp-sequence-arrow)"/>
+    <text x="260.5" y="422" font-size="20" font-weight="550">Відповідь і джерела</text>
+    <rect x="424" y="371" width="270" height="36" rx="6" fill="#E3F1F0" stroke="#0E6B6E"/>
+    <text x="559" y="395" font-size="19">Звіряє цитати з фрагментами</text>
+  </g>
+</svg>
