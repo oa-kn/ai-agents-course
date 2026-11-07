@@ -1,0 +1,14 @@
+{
+  "passengers": {
+    "P-501": {"name": "Ірина"},
+    "P-502": {"name": "Максим"}
+  },
+  "tickets": [
+    {"ticket_id": "T-7001", "passenger_id": "P-501", "train": "743", "from": "Київ", "to": "Львів",
+     "date": "2026-11-14", "departs": "07:10", "price_uah": 640, "status": "active", "exchanged": false},
+    {"ticket_id": "T-7003", "passenger_id": "P-501", "train": "15", "from": "Львів", "to": "Київ",
+     "date": "2026-11-16", "departs": "19:30", "price_uah": 590, "status": "active", "exchanged": false},
+    {"ticket_id": "T-7002", "passenger_id": "P-502", "train": "91", "from": "Київ", "to": "Одеса",
+     "date": "2026-11-12", "departs": "23:05", "price_uah": 710, "status": "active", "exchanged": false}
+  ]
+}

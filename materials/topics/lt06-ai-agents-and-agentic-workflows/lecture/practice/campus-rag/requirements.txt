@@ -1,0 +1,16 @@
+# Лекційний код «Кампус», теми 5–6. Встановлення: LECTURE_PRACTICE_GUIDE.md, розділ 0.1.
+numpy>=1.26
+sentence-transformers>=4.1
+rank-bm25>=0.2.2
+qdrant-client>=1.10
+openai>=1.40
+pydantic>=2.7
+python-dotenv>=1.0
+tiktoken>=0.7
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+pytest>=8.0
+mcp>=2.3,<3              # MCP Python SDK 2.x: MCPServer, Client (тема 5)
+httpx2>=2.16,<3          # транспорт Streamable HTTP у MCP SDK
+-e .

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1060" viewBox="0 0 1800 1060" role="img" aria-labelledby="title desc">
+<title id="title">Обмежений цикл агента і п&#x27;ять кінцевих станів</title>
+<desc id="desc">Старт, далі перевірка бюджетів: якщо вичерпано — budget_exhausted. Виклик моделі: якщо модель недоступна — failed. Текст чи виклики: текст — answered. Виклики перевіряються й виконуються: pending — awaiting_confirmation; повтор понад поріг — stuck; три невдачі поспіль — failed; інакше повернення до перевірки бюджетів.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1800" height="1060" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Зупинку гарантує застосунок: п&#x27;ять виходів із циклу</text>
+<rect x="40" y="110" width="360" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="220.0" y="164" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Мета студента</text>
+<rect x="520" y="110" width="460" height="100" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="750.0" y="150" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Бюджети в нормі?</text>
+<text x="750.0" y="188" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">кроки, виклики, token, час</text>
+<rect x="520" y="280" width="460" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="750.0" y="334" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Виклик моделі</text>
+<rect x="520" y="440" width="460" height="90" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="750.0" y="494" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Текст чи виклики?</text>
+<rect x="520" y="600" width="460" height="90" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="750.0" y="654" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Перевірити й виконати</text>
+<rect x="520" y="760" width="460" height="90" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="750.0" y="814" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Результат pending?</text>
+<rect x="520" y="920" width="460" height="100" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="750.0" y="960" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Повтор понад поріг?</text>
+<text x="750.0" y="998" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">3 невдачі поспіль?</text>
+<rect x="1240" y="110" width="520" height="100" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="1500.0" y="169" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#78350f">budget_exhausted</text>
+<rect x="1240" y="280" width="520" height="90" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="1500.0" y="334" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#7f1d1d">failed — модель недоступна</text>
+<rect x="1240" y="440" width="520" height="90" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1500.0" y="494" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#14532d">answered</text>
+<rect x="1240" y="760" width="520" height="90" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="1500.0" y="814" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">awaiting_confirmation</text>
+<rect x="1240" y="920" width="520" height="100" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="1500.0" y="979" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#7f1d1d">stuck · failed</text>
+<polyline points="400,155.0 520,145" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="750.0,210 750.0,280" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="765" y="255" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">так</text>
+<polyline points="750.0,370 750.0,440" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="750.0,530 750.0,600" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="765" y="575" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">виклики</text>
+<polyline points="750.0,690 750.0,760" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="750.0,850 750.0,920" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="765" y="895" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">ні</text>
+<polyline points="980,160.0 1240,160.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1110" y="150" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">ні</text>
+<polyline points="980,325.0 1240,325.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1110" y="315" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">виняток</text>
+<polyline points="980,485.0 1240,485.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1110" y="475" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">текст</text>
+<polyline points="980,805.0 1240,805.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1110" y="795" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">так</text>
+<polyline points="980,970.0 1240,970.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1110" y="960" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">так</text>
+<polyline points="520,970.0 460,970 460,185 520,185" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="440" y="560" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="end" fill="#334155">ні: наступне коло</text>
+</svg>

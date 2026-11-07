@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reika-agent"
+version = "0.1.0"
+description = "Практична робота: обмежений агент обміну залізничного квитка — перевізник «Рейка»"
+requires-python = ">=3.14,<3.15"   # єдина версія курсу — 3.14.7 (.python-version)
+
+[tool.setuptools]
+packages = ["reika_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

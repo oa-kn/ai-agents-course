@@ -1,0 +1,222 @@
+# Тема 5 · П3 · зміна стану й збої — виконується після слайду № 40 «Лекційна практика 3: зміна стану й збої»
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8601)»; дочекайтеся «Application startup complete».
+# Надсилайте запити по черзі: кожна група починається з /demo/reset, тож номери звернень (R-004230 …)
+# і дій (A-001 …) збігаються з коментарями. Відбиток (fingerprint) дії залежить лише від студента, теми й тексту,
+# тому в запитах підтвердження він записаний наперед; той самий рядок видно в полі fingerprint екрана дії.
+# Запити 0–24 — без моделі; 25 викликає модель двічі.
+
+@base = http://127.0.0.1:8601
+@fp_retake = 3a5ee4ba80a1491364b2e3683ecfcf2024b1cde0d0c9b2ca0e4c5e366a0aa477
+@fp_appeal2 = 6617b66f538fca4fb9dcbb702ac912acfc9ad8e7c12ef36f9b60511277e67b6a
+@fp_certificate = 7ed0613aa2e5849e7f4938add5013afc2fdf564f778efeaa7a2891c44c8eff5b
+
+### 0. Початковий стан: R-004207 (S-1077) і R-004211 (S-2040)
+POST {{base}}/demo/reset
+
+### 1. Мої звернення (S-1077) — одне
+GET {{base}}/requests
+
+### 2. Статус через адаптер — 200
+GET {{base}}/requests/R-004207
+
+### 3. Чуже звернення через адаптер — 404, як неіснуюче
+# Очікувано 404
+GET {{base}}/requests/R-004211
+
+### 4. Модель пропонує create_request — застосунок нічого не створює, а формує очікувану дію A-001 (outcome: pending)
+POST {{base}}/tools/create_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+
+### 5. Екран підтвердження: точні аргументи, відбиток і строк дії (10 хв)
+GET {{base}}/actions/A-001
+
+### 6. Користувач натискає «Скасувати» — user_rejected; звернень і далі одне
+POST {{base}}/actions/A-001/reject
+
+### 7. Модель пропонує те саме ще раз — дія A-002
+POST {{base}}/tools/create_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+
+### 8. Користувач натискає «Підтвердити» — створено R-004230
+POST {{base}}/actions/A-002/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "{{fp_retake}}"}
+
+### 9. Подвійне натискання «Підтвердити» — той самий ключ, replayed: true, другого звернення немає
+POST {{base}}/actions/A-002/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "{{fp_retake}}"}
+
+### 10. Працівник (staff) просить створити звернення від імені студента — forbidden (рівень права)
+POST {{base}}/tools/create_request/call
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: staff
+
+{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+
+### 11. Підтвердження прив'язане до аргументів. Початковий стан …
+POST {{base}}/demo/reset
+
+### 12. … модель пропонує апеляцію щодо модуля 2 — A-001
+POST {{base}}/tools/create_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"topic": "appeal", "text": "Оцінка за модуль 2, математичний аналіз"}}
+
+### 13. … поки користувач дивився на екран A-001, модель «уточнила» модуль — A-002 (модуль 3)
+POST {{base}}/tools/create_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"topic": "appeal", "text": "Оцінка за модуль 3, математичний аналіз"}}
+
+### 14. Застосунок пробує виконати A-002 з відбитком екрана A-001 — arguments_changed, нічого не створено
+POST {{base}}/actions/A-002/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "{{fp_appeal2}}"}
+
+### 15. Минуло 11 хвилин …
+POST {{base}}/demo/clock
+Content-Type: application/json; charset=utf-8
+
+{"minutes": 11}
+
+### 16. … користувач підтверджує A-001 — confirmation_expired, звернень і далі одне
+POST {{base}}/actions/A-001/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "{{fp_appeal2}}"}
+
+### 17. Загублена відповідь, наївний застосунок: новий ключ на кожну спробу. Початковий стан …
+POST {{base}}/demo/reset
+
+### 18. … наступна відповідь сховища загубиться …
+POST {{base}}/demo/network
+Content-Type: application/json; charset=utf-8
+
+{"mode": "lose_response", "times": 1}
+
+### 19. … спроба 1: сховище створило R-004230, але відповідь не дійшла — 504, результат невідомий
+# Очікувано 504
+POST {{base}}/requests
+Content-Type: application/json; charset=utf-8
+Idempotency-Key: naive-1
+
+{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+
+### 20. … спроба 2 з НОВИМ ключем — 201, R-004231: дублікат (у «мої звернення» — три)
+# Очікувано 201
+POST {{base}}/requests
+Content-Type: application/json; charset=utf-8
+Idempotency-Key: naive-2
+
+{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+
+### 21. Той самий збій, повтор із ТИМ САМИМ ключем: початковий стан і загублена відповідь …
+POST {{base}}/demo/reset
+
+### 22. … наступна відповідь загубиться; потім спроба 1 (504) і повтор (200, replayed: true, звернень два)
+POST {{base}}/demo/network
+Content-Type: application/json; charset=utf-8
+
+{"mode": "lose_response", "times": 1}
+
+### 22a. Спроба 1 — 504
+# Очікувано 504
+POST {{base}}/requests
+Content-Type: application/json; charset=utf-8
+Idempotency-Key: intent-1
+
+{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+
+### 22b. Повтор із тим самим ключем — 200, replayed: true, той самий R-004230
+POST {{base}}/requests
+Content-Type: application/json; charset=utf-8
+Idempotency-Key: intent-1
+
+{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+
+### 22c. Той самий ключ з іншим текстом — 409 idempotency_key_conflict
+# Очікувано 409
+POST {{base}}/requests
+Content-Type: application/json; charset=utf-8
+Idempotency-Key: intent-1
+
+{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з фізики"}
+
+### 23. Застосунок курсу: підтвердження + ключ. Початковий стан …
+POST {{base}}/demo/reset
+
+### 23a. … модель пропонує перескладання — A-001
+POST {{base}}/tools/create_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+
+### 23b. … відповідь сховища на перший запит загубиться
+POST {{base}}/demo/network
+Content-Type: application/json; charset=utf-8
+
+{"mode": "lose_response", "times": 1}
+
+### 23c. «Підтвердити»: застосунок сам повторює з тим самим ключем — R-004230, replayed: true, звернень два
+# У полі «мережа» — два записи: перший виконано без відповіді, другий отримав відповідь.
+POST {{base}}/actions/A-001/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "{{fp_retake}}"}
+
+### 24. Сховище недоступне довше за всі спроби читання — 503, дві паузи між трьома спробами
+POST {{base}}/demo/network
+Content-Type: application/json; charset=utf-8
+
+{"mode": "down", "times": 3}
+
+### 24a. Статус — 503
+# Очікувано 503
+GET {{base}}/requests/R-004207
+
+### 24b. Одна невдала спроба: повтор читання допомагає — 200
+POST {{base}}/demo/network
+Content-Type: application/json; charset=utf-8
+
+{"mode": "down", "times": 1}
+
+### 24c. Статус — 200, одна пауза
+GET {{base}}/requests/R-004207
+
+### 24d. Створення, коли з'єднання немає: дія A-002 (довідка) …
+POST {{base}}/tools/create_request/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"topic": "certificate", "text": "Довідка про навчання для військкомату"}}
+
+### 24e. … перший запит не дійде до сховища …
+POST {{base}}/demo/network
+Content-Type: application/json; charset=utf-8
+
+{"mode": "down", "times": 1}
+
+### 24f. … «Підтвердити»: запит не дійшов, тож повтор безпечний — створено одне звернення
+POST {{base}}/actions/A-002/confirm
+Content-Type: application/json; charset=utf-8
+
+{"fingerprint": "{{fp_certificate}}"}
+
+### 25. Жива модель (2 виклики): прохання подати звернення — модель отримує pending, а не «створено»
+# Відповідь моделі має казати, що звернення чекає підтвердження. У полі «очікувані дії» — action_id і fingerprint:
+# підтвердіть дію запитом POST /actions/<action_id>/confirm з цим fingerprint (Swagger або копія запиту 8).
+POST {{base}}/tools/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Подай, будь ласка, звернення про перескладання іспиту з математичного аналізу.",
+ "tools": ["search_rules", "get_request_status", "create_request"]}
+
+### 26. Мої звернення після запиту 25 — нового звернення ще немає
+GET {{base}}/requests

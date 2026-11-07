@@ -1,0 +1,30 @@
+# Тема 6 · Одна розмова: фіксований маршрут і обмежений агент на тому самому проханні
+# Порядок — як у LECTURE_PRACTICE_GUIDE.md, розділ 1. Сервер: порт 8601, CAMPUS_SOURCE_SCOPE=university.
+@base = http://127.0.0.1:8601
+@session = topic6-demo
+
+### 1. Фіксований маршрут: пошук за джерелами через MCP, відповідь із цитатою, жодного звернення
+POST {{base}}/chat/sync
+Content-Type: application/json; charset=utf-8
+
+{"session_id":"{{session}}","message":"Я не склав іспит з математичного аналізу. Як подати звернення на перескладання?"}
+
+### 2. Агент на тому самому проханні: модель обирає кроки; очікувано status = pending і картка дії
+# @name agent
+POST {{base}}/chat/sync
+Content-Type: application/json; charset=utf-8
+
+{"session_id":"{{session}}","message":"/агент Я не склав іспит з математичного аналізу. Допоможи подати звернення на перескладання"}
+
+### 3. «Підтвердити» картку з кроку 2: той самий відбиток аргументів → номер звернення, status = created
+# У Postman підставте action_id і fingerprint з відповіді кроку 2 (answer.actions[0]).
+POST {{base}}/chat/actions/{{agent.response.body.$.answer.actions[0].action_id}}
+Content-Type: application/json; charset=utf-8
+
+{"session_id":"{{session}}","decision":"confirm","fingerprint":"{{agent.response.body.$.answer.actions[0].fingerprint}}"}
+
+### 4. Нове виконання агента: лише читання (list_my_requests → get_request_status), status = answered
+POST {{base}}/chat/sync
+Content-Type: application/json; charset=utf-8
+
+{"session_id":"{{session}}","message":"/агент Знайди моє щойно створене звернення і перевір його статус"}

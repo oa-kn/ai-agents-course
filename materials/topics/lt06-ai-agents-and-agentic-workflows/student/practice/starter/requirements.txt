@@ -1,0 +1,7 @@
+# Практична «Рейка». Встановлення: README.md, крок 2 (uv pip install -r requirements.txt -c constraints.txt).
+# Моделей векторних представлень, PyTorch і MCP тут немає: встановлення легке.
+openai>=1.40
+pydantic>=2.7
+python-dotenv>=1.0
+pytest>=8.0
+-e .

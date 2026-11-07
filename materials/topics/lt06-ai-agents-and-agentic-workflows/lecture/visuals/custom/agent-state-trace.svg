@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+<title id="title">Явний стан агента і журнал перебігу</title>
+<desc id="desc">Ліворуч поля стану: мета, історія повідомлень (бачить модель), лічильники кроків, інструментів, token і часу, сигнатури повторів, очікувана дія, статус і причина. Посередині дві функції, що змінюють стан: крок моделі й крок інструментів. Праворуч журнал перебігу: три кола сценарію перескладання і рядок зупинки awaiting_confirmation.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1800" height="1000" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Стан змінюють лише дві функції; кожен перехід — рядок журналу</text>
+<text x="40" y="120" font-family="Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#172033">Стан агента</text>
+<rect x="40" y="150" width="560" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="320.0" y="204" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">мета</text>
+<rect x="40" y="270" width="560" height="90" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="320.0" y="324" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">історія — бачить модель</text>
+<rect x="40" y="390" width="560" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="320.0" y="444" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">лічильники: кроки, token, час</text>
+<rect x="40" y="510" width="560" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="320.0" y="564" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">сигнатури повторів</text>
+<rect x="40" y="630" width="560" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="320.0" y="684" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">очікувана дія</text>
+<rect x="40" y="750" width="560" height="90" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="320.0" y="804" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">статус і причина</text>
+<rect x="720" y="380" width="300" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="870.0" y="425" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">model_step</text>
+<text x="870.0" y="463" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">бюджет → модель</text>
+<rect x="720" y="500" width="300" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="870.0" y="545" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">tool_step</text>
+<text x="870.0" y="583" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">виконання, повтори</text>
+<polyline points="720,435.0 600,435" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="720,555.0 600,555" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1140" y="120" font-family="Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#172033">Журнал перебігу</text>
+<rect x="1140" y="150" width="620" height="86" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1450.0" y="202" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">1 модель: list_my_requests</text>
+<rect x="1140" y="262" width="620" height="86" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1450.0" y="314" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">1 інструмент: ok</text>
+<rect x="1140" y="374" width="620" height="86" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1450.0" y="426" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">2 модель: search_rules</text>
+<rect x="1140" y="486" width="620" height="86" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1450.0" y="538" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">2 інструмент: ok</text>
+<rect x="1140" y="598" width="620" height="86" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1450.0" y="650" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">3 модель: create_request</text>
+<rect x="1140" y="710" width="620" height="86" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="1450.0" y="762" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#78350f">3 інструмент: pending</text>
+<rect x="1140" y="822" width="620" height="86" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="1450.0" y="874" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">3 стоп: awaiting_confirmation</text>
+<polyline points="1020,435.0 1140,435" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1020,555.0 1140,555" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+</svg>

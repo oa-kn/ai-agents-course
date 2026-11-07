@@ -1,0 +1,1327 @@
+{
+ "trains": [
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-10",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 3
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-10",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 8
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-10",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 12
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-10",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 2
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-10",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 8
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-10",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 2
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-10",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 8
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-11",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 10
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-11",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 2
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-11",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 6
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-11",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 9
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-11",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 2
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-11",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 9
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-11",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 2
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-12",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 4
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-12",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 9
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-12",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 0
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-12",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 3
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-12",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 9
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-12",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 3
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-12",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 9
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-13",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 11
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-13",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 3
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-13",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 7
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-13",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 10
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-13",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 3
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-13",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 10
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-13",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 3
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-14",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 5
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-14",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 0
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-14",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 1
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-14",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 4
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-14",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 10
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-14",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 4
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-14",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 10
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-15",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 12
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-15",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 4
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-15",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 8
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-15",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 11
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-15",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 4
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-15",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 11
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-15",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 4
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-16",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 6
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-16",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 11
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-16",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 2
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-16",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 5
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-16",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 11
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-16",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 5
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-16",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 11
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-17",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 0
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-17",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 5
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-17",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 9
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-17",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 12
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-17",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 5
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-17",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 12
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-17",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 5
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-18",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 7
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-18",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 12
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-18",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 3
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-18",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 6
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-18",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 12
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-18",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 6
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-18",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 12
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-19",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 1
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-19",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 6
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-19",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 10
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-19",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 0
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-19",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 6
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-19",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 0
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-19",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 6
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-20",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 8
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-20",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 0
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-20",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 4
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-20",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 7
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-20",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 0
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-20",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 7
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-20",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 0
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-21",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 2
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-21",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 7
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-21",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 11
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-21",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 1
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-21",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 7
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-21",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 1
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-21",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 7
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-22",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 9
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-22",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 1
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-22",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 5
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-22",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 8
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-22",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 1
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-22",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 8
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-22",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 1
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-23",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 3
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-23",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 8
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-23",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 12
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-23",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 2
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-23",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 8
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-23",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 2
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-23",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 8
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-24",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 10
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-24",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 2
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-24",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 6
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-24",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 9
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-24",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 2
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-24",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 9
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-24",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 2
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-25",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 4
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-25",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 9
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-25",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 0
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-25",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 3
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-25",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 9
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-25",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 3
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-25",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 9
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-26",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 11
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-26",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 3
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-26",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 7
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-26",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 10
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-26",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 3
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-26",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 10
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-26",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 3
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-27",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 5
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-27",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 10
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-27",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 1
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-27",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 4
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-27",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 10
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-27",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 4
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-27",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 10
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-28",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 12
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-28",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 4
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-28",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 8
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-28",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 11
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-28",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 4
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-28",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 11
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-28",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 4
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-29",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 6
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-29",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 11
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-29",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 2
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-29",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 5
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-29",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 11
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-29",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 5
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-29",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 11
+  },
+  {
+   "train": "743",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-30",
+   "departs": "07:10",
+   "price_uah": 640,
+   "seats_free": 0
+  },
+  {
+   "train": "749",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-30",
+   "departs": "13:40",
+   "price_uah": 640,
+   "seats_free": 5
+  },
+  {
+   "train": "63",
+   "from": "Київ",
+   "to": "Львів",
+   "date": "2026-11-30",
+   "departs": "22:05",
+   "price_uah": 520,
+   "seats_free": 9
+  },
+  {
+   "train": "15",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-30",
+   "departs": "19:30",
+   "price_uah": 590,
+   "seats_free": 12
+  },
+  {
+   "train": "744",
+   "from": "Львів",
+   "to": "Київ",
+   "date": "2026-11-30",
+   "departs": "16:20",
+   "price_uah": 640,
+   "seats_free": 5
+  },
+  {
+   "train": "91",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-30",
+   "departs": "23:05",
+   "price_uah": 710,
+   "seats_free": 12
+  },
+  {
+   "train": "105",
+   "from": "Київ",
+   "to": "Одеса",
+   "date": "2026-11-30",
+   "departs": "07:45",
+   "price_uah": 780,
+   "seats_free": 5
+  }
+ ]
+}
