@@ -122,19 +122,43 @@ def open_searcher(source: str):
         index.close()
 
 
-async def search(source: str, query: str, tracer):
+MISSING_SERVER_COMMAND = "campus-server-does-not-exist"
+
+
+async def _start_missing_server(tracer) -> None:
+    """Запланований збій: host справді запускає неіснуючу команду сервера через stdio."""
+    from .mcp_client import connect, server_params
+
+    started = tracer.clock()
+    try:
+        async with connect(server_params(command=MISSING_SERVER_COMMAND)) as client:
+            await client.list_tools()
+    except Exception as err:                          # OSError або група винятків anyio
+        tracer.emit("mcp.list", "Host", "fail", "Запуск сервера MCP",
+                    "Дочірній процес не стартував: host не отримав переліку інструментів.",
+                    output={"transport": "stdio", "command": MISSING_SERVER_COMMAND,
+                            "error": type(err).__name__}, since=started)
+        raise RuntimeError("Сервер MCP недоступний.") from err
+    raise RuntimeError("Неочікувано: неіснуюча команда сервера запустилася.")
+
+
+async def search(source: str, query: str, tracer, missing_server: bool = False):
     from .mcp_client import connect
     from .mcp_server import build_server
 
+    if missing_server:
+        await _start_missing_server(tracer)
     role = "student" if source == "university" else "staff"
     arguments = {"query": query[:300], "top_k": 3}
     started = tracer.clock()
     with open_searcher(source) as searcher:
+        # Індекс уже відкрито в процесі застосунку, тому клієнт з'єднується з об'єктом сервера без
+        # підпроцесу. Запуск дочірнього процесу через stdio показує режим v10 · сервер MCP.
         async with connect(build_server(searcher, role)) as client:
             listed = await client.list_tools()
             names = [item.name for item in listed.tools]
             tracer.emit("mcp.list", "Host", "decision", "Перелік інструментів", source,
-                        output={"tools": names})
+                        output={"tools": names, "transport": "у процесі застосунку (Client(server))"})
             if "search_rules" not in names:
                 raise RuntimeError("Сервер MCP не надає пошук.")
             result = await client.call_tool("search_rules", arguments)
@@ -179,9 +203,8 @@ def run_turn(req, memory, chat, tracer) -> dict:
         query = rewrite_query(memory, sid, question, model)
         tracer.emit(stage, "Сервіс", "process", "Пошуковий запит", query)
         stage = "mcp.call"
-        if "mcp_missing_server" in req.config.faults:
-            raise RuntimeError("Контрольований збій: сервер MCP недоступний.")
-        fragments = asyncio.run(search(selected, query, tracer))
+        fragments = asyncio.run(search(selected, query, tracer,
+                                       missing_server="mcp_missing_server" in req.config.faults))
         if req.web_search:
             from .university_web import search_via_mcp
 

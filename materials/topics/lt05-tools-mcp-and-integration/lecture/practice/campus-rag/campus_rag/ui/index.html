@@ -279,7 +279,7 @@ function takeWebSearch(){
     checkbox.checked=false;
     return enabled;
 }
-function keyOf(c){return cfg?.source_scope?'sources':c.version==='v10'?(c.tool_source==='mcp'?'v10-mcp':'v10'):'v9';}
+function keyOf(c){return cfg?.source_scope&&c.version!=='v10'?'sources':c.version==='v10'?(c.tool_source==='mcp'?'v10-mcp':'v10'):'v9';}
 function pipe(){return cfg.pipelines?.[pipeKey]??cfg.pipeline;}
 function readDraft(){const version=$('version').value;return {role:$('role').value,version,today:$('today').value,tool_source:$('tool-source').value||'direct',student:$('student').value||'S-1077',faults:[...$('faults').querySelectorAll('.fault:not([hidden]) input:checked')].map(el=>el.value)};}
 function faultFits(fault,version){return fault.versions.includes(version)||(version==='v10'&&fault.versions.includes('action'));}
@@ -299,7 +299,7 @@ function syncComposer(){
     $('message').placeholder=operation?(operation==='replay'?'[{"call_id":"call_a","name":"…","arguments":{}}]':'{}'):'Скільки днів є на апеляцію?';
     $('message-label').textContent=operation?'JSON-аргументи':'Ваше питання';
 }
-function updateBrief(){syncComposer();const faults=applied.faults.length?'збоїв: '+applied.faults.length:'без збоїв';const v10=applied.version==='v10'?' · '+(applied.tool_source==='mcp'?'MCP':'direct')+' · '+applied.student:'';const brief=applied.role+' · '+applied.version+v10+' · '+applied.today+' · '+faults;$('role-badge').textContent=applied.role;$('config-brief').textContent=applied.version+v10+' · '+applied.today+' · '+faults;$('config-brief').title=brief+' · '+sessionId+' · '+$('model').textContent;$('graph-context').textContent=brief;$('graph-context').title=brief;}
+function updateBrief(){syncComposer();if(cfg?.source_scope)$('web-search-tag').style.display=applied.version==='v10'?'none':'inline-flex';const faults=applied.faults.length?'збоїв: '+applied.faults.length:'без збоїв';const v10=applied.version==='v10'?' · '+(applied.tool_source==='mcp'?'MCP':'direct')+' · '+applied.student:'';const brief=applied.role+' · '+applied.version+v10+' · '+applied.today+' · '+faults;$('role-badge').textContent=applied.role;$('config-brief').textContent=applied.version+v10+' · '+applied.today+' · '+faults;$('config-brief').title=brief+' · '+sessionId+' · '+$('model').textContent;$('graph-context').textContent=brief;$('graph-context').title=brief;}
 $('edit-config').addEventListener('click',()=>{restoreDraft();$('settings').showModal();});
 $('cancel-config').addEventListener('click',()=>{restoreDraft();$('settings').close();});
 $('settings').addEventListener('cancel',()=>restoreDraft());
@@ -409,9 +409,9 @@ $('eval-date').addEventListener('click',()=>{$('today').value=cfg.eval_today;});
 $('new-session').addEventListener('click',()=>{pendingSession=true;$('session').textContent='Нова сесія після OK';});
 async function init(){lock(true);$('retry').hidden=true;try{cfg=await getJSON('/chat/config');if(cfg.source_scope){
     $('web-search-tag').style.display='inline-flex';
-    for(const id of ['role','version','today'])$(id).closest('label').style.display='none';
+    $('today').closest('label').style.display='none';
     $('eval-date').style.display='none';
-    document.querySelector('.version-note').textContent=cfg.source_scope;
+    document.querySelector('.version-note').textContent=cfg.source_scope+'. Джерела НаУОА — пошук через MCP запускає код. Інструменти — модель пропонує виклик, а застосунок перевіряє й виконує.';
     $('source-prompts').hidden=false;
     $('source-prompt-list').replaceChildren();
     for(const prompt of cfg.prompts){
