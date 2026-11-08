@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import threading
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -47,15 +48,17 @@ class PendingActions:
         self.clock = clock
         self.new_key = new_key
         self.items: dict[str, PendingAction] = {}
+        self.lock = threading.Lock()   # вебчат обслуговує кілька запитів паралельно: номер і запис — атомарно
 
     def create(self, tool: str, args: dict, student_id: str) -> PendingAction:
-        action = PendingAction(
-            action_id=f"A-{len(self.items) + 1:03d}", tool=tool, args=args, student_id=student_id,
-            fingerprint=fingerprint({"student_id": student_id, **args}),      # відбиток точних аргументів
-            idempotency_key=self.new_key(),                                    # ключ генерує застосунок, не модель
-            expires_at=self.clock() + CONFIRMATION_TTL,
-        )
-        self.items[action.action_id] = action
+        with self.lock:
+            action = PendingAction(
+                action_id=f"A-{len(self.items) + 1:03d}", tool=tool, args=args, student_id=student_id,
+                fingerprint=fingerprint({"student_id": student_id, **args}),  # відбиток точних аргументів
+                idempotency_key=self.new_key(),                                # ключ генерує застосунок, не модель
+                expires_at=self.clock() + CONFIRMATION_TTL,
+            )
+            self.items[action.action_id] = action
         return action
 
     def get(self, action_id: str, student_id: str) -> PendingAction | None:

@@ -202,7 +202,9 @@ class ChatRequest(BaseModel):
 
 def run_turn(req: ChatRequest, role: str, tracer: Tracer, student: str = "S-1077") -> dict:
     """Один крок розмови з подією на кожному етапі. Повертає відповідь і слід."""
-    if source_chat.enabled():
+    # Набір джерел НаУОА обслуговує v9 (код запускає пошук через MCP); v10 у тій самій розмові
+    # показує обмін, у якому інструмент пропонує модель (лекція, розділи 1–2, 5.5, 6.3).
+    if source_chat.enabled() and req.config.version != "v10":
         state = _state()
         command, _, goal = req.message.partition(" ")
         if command.casefold() == "/агент" and goal.strip():
@@ -461,19 +463,26 @@ def chat_config() -> dict:
     if source_chat.enabled():
         from .agent_chat import AGENT_SYSTEM, PIPELINE as AGENT_PIPELINE
 
+        # v9 — джерела НаУОА, пошук запускає код; v10 — у тій самій розмові модель пропонує виклик.
+        in_sources = {"mcp_missing_server", "lose_response"}
+        faults = [{"id": k, "label": label, "short": brief,
+                   "versions": [*versions, "v9"] if k in in_sources else versions}
+                  for k, (label, versions, brief) in chat_tools.FAULTS.items()]
         return {
-            "key_configured": has_key(), "roles": ["student"],
-            "versions": [{"id": "v9", "label": "Кампус"}],
-            "today": date.today().isoformat(),
+            "key_configured": has_key(), "roles": ["student", "staff"], "students": ["S-1077", "S-2040"],
+            "versions": [{"id": "v9", "label": "Джерела НаУОА: пошук запускає код"},
+                         {"id": "v10", "label": "Інструменти: виклик пропонує модель"}],
+            "tool_sources": [{"id": "direct", "label": "застосунок (прямий виклик)"},
+                             {"id": "mcp", "label": "сервер MCP (stdio)"}],
+            "today": date.today().isoformat(), "eval_today": EVAL_TODAY.isoformat(),
             "source_scope": source_chat.SCOPES[source_chat.scope()],
             "prompts": [*source_chat.PROMPTS, {"title": "Обмежений агент", "text": AGENT_SYSTEM}],
-            "faults": [
-                {"id": "mcp_missing_server", "label": "Сервер MCP недоступний", "versions": ["v9"]},
-                {"id": "lose_response", "label": "Сховище втратить першу відповідь", "versions": ["v9"]},
-            ],
+            "faults": faults,
             "pipeline": source_chat.PIPELINE,
             "pipelines": {"v9": source_chat.PIPELINE, "sources": source_chat.PIPELINE,
-                          "action": chat_tools.PIPELINE_ACTION, "agent": AGENT_PIPELINE},
+                          "v10": chat_tools.PIPELINE_TOOLS, "v10-mcp": chat_tools.PIPELINE_MCP,
+                          "action": chat_tools.PIPELINE_ACTION, "manual": chat_tools.PIPELINE_MANUAL,
+                          "agent": AGENT_PIPELINE},
             **_model(),
         }
     s = _state()
@@ -552,9 +561,12 @@ def chat_action(body: ActionDecision, action_id: str, x_demo_role: str = Header(
                 x_demo_student: str = Header(default="S-1077")) -> dict:
     from .chat_tools import run_action
     from .tools import Session
-    demo = source_chat.enabled()
-    session = (source_chat.action_session(body.session_id) if demo
-               else Session(_student(x_demo_student), _role(x_demo_role)))
+    from .tools_api import state as tools_state
+    # Дію команди /звернення (v9) збережено в сесії розмови, дію v10 — у сесії студента з заголовка.
+    source_session = source_chat.action_session(body.session_id) if source_chat.enabled() else None
+    demo = (source_session is not None
+            and tools_state()["pending"].get(action_id, source_session.student_id) is not None)
+    session = source_session if demo else Session(_student(x_demo_student), _role(x_demo_role))
     with _lock:
         result = run_action(action_id, body.decision, body.fingerprint, session, body.faults, Tracer())
         label = "Підтвердити" if body.decision == "confirm" else "Скасувати"
