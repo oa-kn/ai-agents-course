@@ -11,6 +11,7 @@ from .agent import AGENT_SYSTEM, Budget, run_agent
 from .agent_tools import AGENT_TOOL_NAMES, AgentToolbox, agent_tool_descriptions
 from .chat_tools import action_card
 from .llm import chat_tools
+from .memory import build_history
 from .source_chat import action_session, session_key
 from .tools_api import state
 
@@ -34,9 +35,11 @@ def run(req, goal: str, memory, tracer) -> dict:
     box = AgentToolbox(demo["rules"], demo["adapter"], demo["pending"])
     registry = box.registry()
     tools = {name: registry[name] for name in REQUEST_TOOLS}
+    sid = session_key(req.session_id)
+    history = build_history(memory, sid)
     tracer.emit("agent.goal", "Кампус", "process", "Мета агента", goal)
     outcome = run_agent(goal, session, tools, agent_tool_descriptions(REQUEST_TOOLS),
-                        chat_tools, CHAT_BUDGET)
+                        chat_tools, CHAT_BUDGET, history=history)
     stages = {"модель": "agent.model", "інструмент": "agent.tool", "стоп": "agent.stop"}
     for event in outcome.trace:
         kind = KIND.get(event["результат"].split(" ")[0], "process") if event["результат"] else "model"
@@ -52,7 +55,6 @@ def run(req, goal: str, memory, tracer) -> dict:
         cards = [action_card(pending)]
         status = "pending"
         answer = pending_answer(outcome.messages)
-    sid = session_key(req.session_id)
     memory.add(sid, "user", f"/агент {goal}")
     memory.add(sid, "assistant", answer)
     tracer.emit("final", "Кампус", "final", "Результат", answer,

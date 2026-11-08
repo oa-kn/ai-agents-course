@@ -103,9 +103,12 @@ class AgentState:
         return cls(**{f.name: data[f.name] for f in dataclasses.fields(cls) if f.name in data})
 
 
-def new_state(goal: str, clock: Clock = time.monotonic, system: str = AGENT_SYSTEM) -> AgentState:
+def new_state(goal: str, clock: Clock = time.monotonic, system: str = AGENT_SYSTEM,
+              history: list[dict] | None = None) -> AgentState:
     return AgentState(goal=goal, started_at=clock(),
-                      messages=[{"role": "system", "content": system}, {"role": "user", "content": goal}])
+                      messages=[{"role": "system", "content": system},
+                                *(dict(item) for item in history or []),
+                                {"role": "user", "content": goal}])
 
 
 # --- бюджети, token, сигнатури ---------------------------------------------------------------
@@ -221,9 +224,10 @@ def tool_step(state: AgentState, tools: dict[str, Handler], session: Session, bu
 
 
 def run_agent(goal: str, session: Session, tools: dict[str, Handler], descriptions: list[dict], llm: LLM,
-              budget: Budget = Budget(), clock: Clock = time.monotonic) -> AgentState:
+              budget: Budget = Budget(), clock: Clock = time.monotonic,
+              history: list[dict] | None = None) -> AgentState:
     """Обмежений цикл агента: виконується, доки не настане один із п'яти кінцевих станів."""
-    state = new_state(goal, clock)
+    state = new_state(goal, clock, history=history)
     while not state.done:
         model_step(state, llm, descriptions, budget, clock)
         if not state.done:

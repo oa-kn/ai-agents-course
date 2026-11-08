@@ -58,6 +58,45 @@ def test_changed_arguments_and_expiry(env):
     assert store.count("S-1077") == 1
 
 
+def test_confirmed_action_cannot_be_rejected(env):
+    store, _, adapter, pending = env
+    action = propose(pending)
+    first = execute_confirmed(action.action_id, action.fingerprint, STUDENT, pending, adapter)
+    assert reject(action.action_id, STUDENT, pending).error == "already_confirmed"
+    assert action.state == "confirmed"
+    again = execute_confirmed(action.action_id, action.fingerprint, STUDENT, pending, adapter)
+    assert again.data["request_id"] == first.data["request_id"]
+    assert store.count(STUDENT.student_id) == 2
+
+
+def test_reject_during_confirmed_write_cannot_report_cancellation(env):
+    """Запис ще триває: другий запит не може оголосити вже погоджену дію скасованою."""
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Event
+
+    store, _, adapter, pending = env
+    action = propose(pending)
+    entered, release = Event(), Event()
+
+    class WaitingAdapter:
+        def create(self, *args):
+            entered.set()
+            if not release.wait(timeout=5):
+                raise TimeoutError("Тест не дозволив завершити запис")
+            return adapter.create(*args)
+
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(execute_confirmed, action.action_id, action.fingerprint,
+                             STUDENT, pending, WaitingAdapter())
+        try:
+            assert entered.wait(timeout=5)
+            assert reject(action.action_id, STUDENT, pending).error == "already_confirmed"
+        finally:
+            release.set()
+        assert future.result(timeout=5).outcome == "ok"
+    assert action.state == "confirmed" and store.count(STUDENT.student_id) == 2
+
+
 def test_lost_response_naive_retry_duplicates(env):
     store, network, adapter, pending = env
     network.fail("lose_response")

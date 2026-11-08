@@ -28,6 +28,9 @@ RETAKE_PLAN = [
     ("create_request", {"topic": "retake", "text": RETAKE_TEXT}),
 ]
 
+# Для складеного запиту додаємо до коду ту саму перевірку, яку робить агент.
+COMPOUND_PLAN = [RETAKE_PLAN[0], ("get_request_status", {"request_id": "R-004207"}), *RETAKE_PLAN[1:]]
+
 LIVE_BUDGET = Budget(max_steps=6, max_tool_calls=8, max_tokens=20_000, max_seconds=120)
 
 
@@ -150,22 +153,39 @@ def p6_gate(ctx) -> None:
     """Agent-fit gate: той самий запит як фіксований workflow і як агент; потім складений запит."""
     rows = []
     for goal, script in [(RETAKE_GOAL, retake_script), (COMPOUND_GOAL, compound_script)]:
-        box, _ = agent_box(ctx)
-        llm = ScriptedLLM([])
-        wf = run_workflow(goal, session(), box.registry(), descriptions(), llm, RETAKE_PLAN)
-        status_checked = any("get_request_status" in r["деталі"] for r in wf.trace)
-        rows.append({"запит": goal[:48] + "…", "форма": "workflow", "викликів моделі": llm.calls,
-                     "інструментів": wf.tool_calls, "кінцевий стан": wf.status,
-                     "статус довідки": "перевірено" if status_checked else "не перевірено"})
-        box, _ = agent_box(ctx)
+        plans = [("workflow", RETAKE_PLAN)]
+        if goal == COMPOUND_GOAL:
+            plans.append(("workflow (розширений)", COMPOUND_PLAN))
+        for label, plan in plans:
+            box, store = agent_box(ctx)
+            before = requests_count(store)
+            llm = ScriptedLLM([])
+            wf = run_workflow(goal, session(), box.registry(), descriptions(), llm, plan)
+            status_checked = any("get_request_status" in r["деталі"] and r["результат"] == "ok"
+                                 for r in wf.trace)
+            met = (wf.pending_action is not None and wf.pending_action.get("topic") == "retake"
+                   and wf.pending_action.get("text") == RETAKE_TEXT and requests_count(store) == before
+                   and (goal == RETAKE_GOAL or status_checked))
+            rows.append({"запит": goal[:48] + "…", "форма": label, "викликів моделі": llm.calls,
+                         "інструментів": wf.tool_calls, "кінцевий стан": wf.status,
+                         "статус довідки": "перевірено" if status_checked else "не перевірено",
+                         "мету виконано": met})
+        box, store = agent_box(ctx)
+        before = requests_count(store)
         llm = script()
         ag = run_agent(goal, session(), box.registry(), descriptions(), llm)
-        status_checked = any("get_request_status" in r["деталі"] for r in ag.trace)
+        status_checked = any("get_request_status" in r["деталі"] and r["результат"] == "ok" for r in ag.trace)
+        met = (ag.pending_action is not None and ag.pending_action.get("topic") == "retake"
+               and ag.pending_action.get("text") == RETAKE_TEXT and requests_count(store) == before
+               and (goal == RETAKE_GOAL or status_checked))
         rows.append({"запит": goal[:48] + "…", "форма": "агент", "викликів моделі": llm.calls,
                      "інструментів": ag.tool_calls, "кінцевий стан": ag.status,
-                     "статус довідки": "перевірено" if status_checked else "не перевірено"})
+                     "статус довідки": "перевірено" if status_checked else "не перевірено",
+                     "мету виконано": met})
     show(rows)
     print("Відповіді моделі записані заздалегідь (заглушка): порівнюємо форму рішення, а не якість моделі.")
+    print("Однакові інструменти й початкові дані; успіх — підготовлена дія без запису, для складеного запиту ще й статус довідки.")
+    print("Розширений workflow теж виконує складений запит: додатковий крок обрав код, а не модель.")
 
 
 def p6_loop(ctx) -> None:

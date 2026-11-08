@@ -90,24 +90,31 @@ def propose_create_request(raw_args: str, session: Session, pending: PendingActi
 
 def reject(action_id: str, session: Session, pending: PendingActions) -> ToolResult:
     """Користувач натиснув «Скасувати»: дію не виконано, модель дізнається про відмову."""
-    action = pending.get(action_id, session.student_id)
-    if action is None:
-        return ToolResult.failed("not_found", "Очікувану дію не знайдено")
-    action.state = "rejected"
+    with pending.lock:
+        action = pending.get(action_id, session.student_id)
+        if action is None:
+            return ToolResult.failed("not_found", "Очікувану дію не знайдено")
+        if action.state == "confirmed":
+            return ToolResult.failed("already_confirmed", "Дію вже підтверджено; скасувати її цим запитом не можна. "
+                                     "Перевірте результат створення звернення")
+        action.state = "rejected"
     return ToolResult.failed("user_rejected", "Користувач відмовився створювати звернення")
 
 
 def execute_confirmed(action_id: str, confirmed_fingerprint: str, session: Session,
                       pending: PendingActions, adapter: RequestsAdapter) -> ToolResult:
     """Користувач натиснув «Підтвердити» на екрані з відбитком confirmed_fingerprint."""
-    action = pending.get(action_id, session.student_id)
-    if action is None or action.state == "rejected" or pending.expired(action):
-        return ToolResult.failed("confirmation_expired", "Підтвердження недійсне; сформуйте дію заново")
-    if action.fingerprint != confirmed_fingerprint:
-        return ToolResult.failed("arguments_changed", "Аргументи змінилися; потрібне нове підтвердження")
-    if (denied := check_can_create(session)) is not None:
-        return denied
-    action.state = "confirmed"
+    # Перевірка й рішення — одна операція: підтвердження та скасування не можуть перемогти разом.
+    with pending.lock:
+        action = pending.get(action_id, session.student_id)
+        if action is None or action.state == "rejected" or pending.expired(action):
+            return ToolResult.failed("confirmation_expired", "Підтвердження недійсне; сформуйте дію заново")
+        if action.fingerprint != confirmed_fingerprint:
+            return ToolResult.failed("arguments_changed", "Аргументи змінилися; потрібне нове підтвердження")
+        if (denied := check_can_create(session)) is not None:
+            return denied
+        action.state = "confirmed"
+    # Мережу не тримаємо під замком. Повтор підтвердження використовує той самий ключ.
     a = action.args
     outcome = adapter.create(session.student_id, a["topic"], a["text"], action.idempotency_key)
     if outcome.outcome == "unknown":                     # відповідь загубилася: повтор лише з ТИМ САМИМ ключем

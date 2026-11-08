@@ -2,6 +2,7 @@ from fastapi.testclient import TestClient
 
 from campus_rag import agent_chat, api
 from campus_rag.agent import ScriptedLLM, proposal
+from campus_rag.llm import ToolTurn
 
 
 def test_agent_prepares_action_in_same_chat(monkeypatch, index, reranker, memory, tmp_path):
@@ -35,3 +36,52 @@ def test_web_agent_has_four_tools_and_reports_checked_facts():
     ]
     answer = agent_chat.pending_answer(messages)
     assert "R-120001 (received)" in answer and "не подано" in answer
+
+
+def test_agent_reads_own_chat_history_but_starts_new_counters(monkeypatch, index, reranker, memory, tmp_path):
+    monkeypatch.setenv("CAMPUS_SOURCE_INDEX_ROOT", str(tmp_path))
+    monkeypatch.setenv("CAMPUS_SOURCE_SCOPE", "university")
+    monkeypatch.setattr(api, "_state", {})
+    api.init(index=index, reranker=reranker, memory=memory, chat=lambda _: "так")
+    received = []
+
+    def model(messages, tools, tool_choice):
+        received.append([dict(item) for item in messages])
+        return ToolTurn("Обговорили математичний аналіз.", [])
+
+    monkeypatch.setattr(agent_chat, "chat_tools", model)
+    client = TestClient(api.app, base_url="http://127.0.0.1", client=("127.0.0.1", 50000))
+    for session, message in [("own", "/агент Розкажи про математичний аналіз"),
+                             ("own", "/агент Зроби те саме для фізики"),
+                             ("other", "/агент Про який предмет ми говорили?")]:
+        response = client.post("/chat/sync", json={"session_id": session, "message": message})
+        assert response.status_code == 200
+        assert response.json()["model_calls"] == 1  # історія спільна, бюджет кожного виконання новий
+    assert received[1][1:-1] == [
+        {"role": "user", "content": "/агент Розкажи про математичний аналіз"},
+        {"role": "assistant", "content": "Обговорили математичний аналіз."},
+    ]
+    assert received[1][-1] == {"role": "user", "content": "Зроби те саме для фізики"}
+    assert len(received[2]) == 2  # інша сесія отримує лише інструкцію й власне питання
+
+
+def test_agent_includes_existing_summary(monkeypatch, index, reranker, memory, tmp_path):
+    from campus_rag.source_chat import session_key
+
+    monkeypatch.setenv("CAMPUS_SOURCE_INDEX_ROOT", str(tmp_path))
+    monkeypatch.setenv("CAMPUS_SOURCE_SCOPE", "university")
+    monkeypatch.setattr(api, "_state", {})
+    api.init(index=index, reranker=reranker, memory=memory, chat=lambda _: "так")
+    memory.set_summary(session_key("summary"), "Студент обговорював апеляцію з фізики.")
+    received = []
+
+    def model(messages, tools, tool_choice):
+        received.extend(dict(item) for item in messages)
+        return ToolTurn("Обговорювали апеляцію з фізики.", [])
+
+    monkeypatch.setattr(agent_chat, "chat_tools", model)
+    client = TestClient(api.app, base_url="http://127.0.0.1", client=("127.0.0.1", 50000))
+    response = client.post("/chat/sync", json={"session_id": "summary", "message": "/агент Що ми обговорювали?"})
+    assert response.status_code == 200
+    assert received[1]["content"] == "Підсумок попередньої розмови: Студент обговорював апеляцію з фізики."
+    assert received[-1] == {"role": "user", "content": "Що ми обговорювали?"}

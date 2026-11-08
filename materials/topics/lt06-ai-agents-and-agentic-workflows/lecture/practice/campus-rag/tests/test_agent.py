@@ -264,6 +264,36 @@ def test_skipped_calls_keep_history_paired(box_and_store):
     assert state.status == "awaiting_confirmation" and calls == outputs == {"c1", "c2"}
 
 
+def test_extended_workflow_and_agent_meet_same_compound_goal(box_and_store):
+    outcomes = []
+    for is_agent in (False, True):
+        box, store = box_and_store()
+        before = store.count(STUDENT.student_id)
+        tools = box.registry()
+        read_status = tools["get_request_status"]
+        checked = []
+
+        def record_status(raw_args, session):
+            result = read_status(raw_args, session)
+            checked.append(result)
+            return result
+
+        tools["get_request_status"] = record_status
+        if is_agent:
+            state = run_agent(pa.COMPOUND_GOAL, STUDENT, tools, agent_tool_descriptions(), pa.compound_script())
+        else:
+            state = run_workflow(pa.COMPOUND_GOAL, STUDENT, tools, agent_tool_descriptions(),
+                                 ScriptedLLM([]), pa.COMPOUND_PLAN)
+        assert state.status == "awaiting_confirmation" and state.tool_calls == 4
+        assert state.pending_action["topic"] == "retake"
+        assert state.pending_action["text"] == pa.RETAKE_TEXT
+        assert store.count(STUDENT.student_id) == before
+        assert len(checked) == 1 and checked[0].outcome == "ok"
+        assert checked[0].data["status"] == "in_review"
+        outcomes.append(state.steps)
+    assert outcomes == [1, 4]
+
+
 def test_three_identical_failures_are_stuck_not_failed(box_and_store):
     """Порядок перевірок: повтор перевіряється раніше за лічильник невдач."""
     box, _ = box_and_store()
