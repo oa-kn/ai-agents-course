@@ -391,9 +391,21 @@ return state
 
 ### 4.2. Де цикл зупиняється
 
-Перші рядки `model_step` перетворюють результат перевірки на кінцевий стан:
+`budget_stop` повертає причину зупинки або `None`, а перші рядки `model_step` перетворюють цю причину на кінцевий стан:
 
 ```python
+def budget_stop(state, budget, clock) -> str | None:
+    if state.steps >= budget.max_steps:
+        return f"кроків моделі {state.steps} з {budget.max_steps}"
+    if state.tool_calls >= budget.max_tool_calls:
+        return f"викликів інструментів {state.tool_calls} з {budget.max_tool_calls}"
+    if state.tokens >= budget.max_tokens:
+        return f"token {state.tokens} з {budget.max_tokens}"
+    if (elapsed := clock() - state.started_at) >= budget.max_seconds:
+        return f"час {elapsed:.0f} с з {budget.max_seconds:.0f} с"
+    return None
+
+# на початку model_step:
 if (why := budget_stop(state, budget, clock)) is not None:
     state.finish("budget_exhausted", why)
     return

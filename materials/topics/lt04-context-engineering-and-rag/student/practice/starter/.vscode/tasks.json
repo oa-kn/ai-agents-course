@@ -1,0 +1,157 @@
+// Задачі VS Code для «Скрині»: Terminal → Run Task. Відкрийте в VS Code саме папку проєкту.
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "provider",
+      "type": "pickString",
+      "description": "Провайдер моделі генерації",
+      "options": [
+        "openrouter",
+        "openai"
+      ],
+      "default": "openrouter"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Сервіс Скриня (порт 8402)",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "uvicorn",
+        "skrynia_rag.api:app",
+        "--port",
+        "8402"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8",
+          "LLM_PROVIDER": "${input:provider}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [
+        {
+          "owner": "uvicorn",
+          "pattern": {
+            "regexp": "^__never__$"
+          },
+          "background": {
+            "activeBegins": true,
+            "beginsPattern": "Started server process|Waiting for application startup",
+            "endsPattern": "Application startup complete"
+          }
+        }
+      ],
+      "detail": "ваш бот через API; Swagger — http://127.0.0.1:8402/docs; зупинка — Ctrl+C",
+      "isBackground": true
+    },
+    {
+      "label": "Тести (pytest)",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "правила результатів 1–3 на заглушках, без мережі"
+    },
+    {
+      "label": "check.py — пошук",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "check.py"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "hit@3, MRR, витоки, нечинні фрагменти"
+    },
+    {
+      "label": "check.py --answers --save",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "check.py",
+        "--answers",
+        "--save"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8",
+          "LLM_PROVIDER": "${input:provider}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "відповіді моделі на 9 питаннях, звіт у data/results/"
+    }
+  ]
+}
