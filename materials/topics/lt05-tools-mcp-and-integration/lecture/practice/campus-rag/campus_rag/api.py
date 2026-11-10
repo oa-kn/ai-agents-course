@@ -34,9 +34,18 @@ _state: dict = {}
 async def lifespan(_app: FastAPI):
     if not _state:                                  # моделі завантажуються один раз, під час старту
         init()
-    yield
-    if "index" in _state:
-        _state["index"].close()
+    try:
+        if _state.get("live_demo"):
+            from anyio import to_thread
+            from .chat_tools import prepare_product_connection
+            await to_thread.run_sync(prepare_product_connection)
+            _state["mcp_ready"] = True
+        yield
+    finally:
+        from .mcp_session import close_connections
+        close_connections()
+        if "index" in _state:
+            _state["index"].close()
 
 
 class UTF8JSONResponse(JSONResponse):
@@ -93,7 +102,12 @@ def init(index=None, reranker=None, memory=None, chat=None) -> None:
     from .memory import SQLiteMemory
     from .rag import default_chat
     from .rerank import Reranker
+    from .mcp_session import close_connections
 
+    close_connections()                           # новий стан не використовує клієнта попереднього запуску
+
+    _state["live_demo"] = index is None
+    _state["mcp_ready"] = False
     _state["index"] = index or CampusIndex(load_chunks("headings"), get_embedder("e5"))
     if reranker is None and os.getenv("CAMPUS_NO_RERANK") != "1":
         reranker = Reranker()

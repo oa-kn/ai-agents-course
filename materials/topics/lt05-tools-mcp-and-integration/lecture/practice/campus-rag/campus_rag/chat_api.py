@@ -462,7 +462,7 @@ def chat_config() -> dict:
                    "versions": [*versions, "v9"] if k in in_sources else versions}
                   for k, (label, versions, brief) in chat_tools.FAULTS.items()]
         return {
-            "key_configured": has_key(), "roles": ["student", "staff"], "students": ["S-1077", "S-2040"],
+            "default_version": "v10", "default_tool_source": "mcp", "key_configured": has_key(), "roles": ["student", "staff"], "students": ["S-1077", "S-2040"],
             "versions": [{"id": "v9", "label": "Джерела НаУОА: пошук запускає код"},
                          {"id": "v10", "label": "Інструменти: виклик пропонує модель"}],
             "tool_sources": [{"id": "direct", "label": "застосунок (прямий виклик)"},
@@ -483,7 +483,7 @@ def chat_config() -> dict:
     faults = [{"id": k, "label": v, "short": short[k], "versions": ["v9"]} for k, v in FAULTS.items()]
     faults += [{"id": k, "label": label, "short": brief, "versions": versions}
                for k, (label, versions, brief) in chat_tools.FAULTS.items()]
-    return {"key_configured": has_key(), "roles": ["student", "staff"], "students": ["S-1077", "S-2040"],
+    return {"default_version": "v10", "default_tool_source": "mcp", "key_configured": has_key(), "roles": ["student", "staff"], "students": ["S-1077", "S-2040"],
             "versions": [{"id": "v9", "label": "v9 — пам'ять + RAG з перевіркою (тема 4)"},
                          {"id": "v10", "label": "v10 — інструменти, MCP, підтвердження дій (тема 5)"}],
             "tool_sources": [{"id": "direct", "label": "застосунок (прямий виклик)"},
@@ -502,13 +502,20 @@ def _student(x_demo_student: str) -> str:
     return x_demo_student
 
 
+def conversation_id(session_id: str, role: str, student: str) -> str:
+    """Сесія моделі й журнал належать конкретній навчальній особі та ролі."""
+    return f"{role}:{student}:{session_id}"
+
+
 @router.post("/chat/sync", tags=["Технічний чат"], summary="Повідомлення → відповідь і повний слід одним JSON")
 def chat_sync(req: ChatRequest, x_demo_role: str = Header(default="student"),
               x_demo_student: str = Header(default="S-1077")) -> dict:
     role, student = _role(x_demo_role), _student(x_demo_student)
+    scoped = req.model_copy(update={"session_id": conversation_id(req.session_id, role, student)})
     with _lock:
-        result = run_turn(req, role, Tracer(), student)
-    _remember(req, result)
+        result = run_turn(scoped, role, Tracer(), student)
+        result["session_id"] = req.session_id
+        _remember(scoped, result)
     return result
 
 
@@ -516,13 +523,15 @@ def chat_sync(req: ChatRequest, x_demo_role: str = Header(default="student"),
 def chat_stream(req: ChatRequest, x_demo_role: str = Header(default="student"),
                 x_demo_student: str = Header(default="S-1077")):
     role, student = _role(x_demo_role), _student(x_demo_student)
+    scoped = req.model_copy(update={"session_id": conversation_id(req.session_id, role, student)})
     events: queue.Queue = queue.Queue()
 
     def work() -> None:
         try:
             with _lock:
-                result = run_turn(req, role, Tracer(on_event=lambda e: events.put(("trace", e.to_dict()))), student)
-            _remember(req, result)
+                result = run_turn(scoped, role, Tracer(on_event=lambda e: events.put(("trace", e.to_dict()))), student)
+                result["session_id"] = req.session_id
+                _remember(scoped, result)
             events.put(("answer", {k: v for k, v in result.items() if k != "trace"}))
         except Exception as err:                         # запасний випадок: run_turn сам ловить збої етапів
             events.put(("error", {"detail": f"{type(err).__name__}"}))
@@ -555,14 +564,16 @@ def chat_action(body: ActionDecision, action_id: str, x_demo_role: str = Header(
     from .tools import Session
     from .tools_api import state as tools_state
     # Дію команди /звернення (v9) збережено в сесії розмови, дію v10 — у сесії студента з заголовка.
-    source_session = source_chat.action_session(body.session_id) if source_chat.enabled() else None
+    role, student = _role(x_demo_role), _student(x_demo_student)
+    scoped_id = conversation_id(body.session_id, role, student)
+    source_session = source_chat.action_session(scoped_id) if source_chat.enabled() else None
     demo = (source_session is not None
             and tools_state()["pending"].get(action_id, source_session.student_id) is not None)
-    session = source_session if demo else Session(_student(x_demo_student), _role(x_demo_role))
+    session = source_session if demo else Session(student, role)
     with _lock:
         result = run_action(action_id, body.decision, body.fingerprint, session, body.faults, Tracer())
         label = "Підтвердити" if body.decision == "confirm" else "Скасувати"
-        key = source_chat.session_key(body.session_id)
+        key = source_chat.session_key(scoped_id)
         turns = _turns.setdefault(key, [])
         turns.append({"message": f"«{label}» {action_id}",
                       "config": {"version": "v9" if demo else "v10", "faults": body.faults},
@@ -583,8 +594,22 @@ def chat_document(doc_id: str):
 
 
 @router.get("/chat/{session_id}", tags=["Технічний чат"], summary="Історія розмови й слід останніх кроків")
-def chat_history(session_id: str) -> dict:
+def chat_history(session_id: str, x_demo_role: str = Header(default="student"),
+                 x_demo_student: str = Header(default="S-1077")) -> dict:
+    from copy import deepcopy
+    from .tools_api import state as tools_state
+
     memory = _state()["memory"]
-    key = source_chat.session_key(session_id)
+    role, student = _role(x_demo_role), _student(x_demo_student)
+    scoped_id = conversation_id(session_id, role, student)
+    key = source_chat.session_key(scoped_id)
+    turns = deepcopy(_turns.get(key, []))
+    source_session = source_chat.action_session(scoped_id) if source_chat.enabled() else None
+    for turn in turns:
+        for card in (turn.get("answer") or {}).get("actions", []):
+            action = tools_state()["pending"].get(card["action_id"], student)
+            if action is None and source_session is not None:
+                action = tools_state()["pending"].get(card["action_id"], source_session.student_id)
+            card["state"] = action.state if action is not None else "unavailable"
     return {"session_id": session_id, "messages": memory.all(key), "summary": memory.summary(key),
-            "turns": _turns.get(key, [])}
+            "turns": turns}

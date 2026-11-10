@@ -22,6 +22,8 @@ def client(index, reranker, memory):
     api._state["tool_chat"] = fake_tool_llm
     api._state["mcp_stub"] = True
     yield TestClient(api.app)
+    from campus_rag.mcp_session import close_connections
+    close_connections()
     api._state.clear()
 
 
@@ -66,7 +68,7 @@ def test_manual_replay_and_retry_use_real_handlers(client):
 
 def test_direct_exchange_has_every_stage_and_matches_tools_chat(client):
     r = turn(client, "Коли подати остаточний примірник роботи на кафедру?")
-    assert stages(r) == ["request", "tools.describe", "model.propose", "tool.check", "tool.search_rules",
+    assert stages(r) == ["request", "memory.load", "tools.describe", "model.propose", "tool.check", "tool.search_rules",
                          "tool.result", "model.answer", "memory.save", "final"]
     assert r["status"] == "answered" and r["model_calls"] == 2 and r["pipeline"] == "v10"
     same = client.post("/tools/chat", json={"question": "Коли подати остаточний примірник роботи на кафедру?",
@@ -138,11 +140,13 @@ def test_store_down_during_status_read_is_honest_and_does_not_leak(client):
 
 def test_mcp_path_on_stub_server(client):
     r = turn(client, "Коли подати остаточний примірник роботи на кафедру?", {"tool_source": "mcp"})
-    assert stages(r) == ["request", "mcp.start", "mcp.list", "model.propose", "mcp.check", "mcp.call",
+    assert stages(r) == ["request", "memory.load", "mcp.start", "mcp.list", "model.propose", "mcp.check", "mcp.call",
                          "tool.result", "model.answer", "memory.save", "final"]
     assert r["pipeline"] == "v10-mcp" and r["model_calls"] == 2 and r["status"] == "answered"
     listed = next(e for e in r["trace"] if e["stage"] == "mcp.list")["output"]
-    assert listed["shown_to_model"] == ["search_rules"]
+    assert set(listed["shown_to_model"]) == {"search_rules", "get_request_status", "create_request",
+                                             "compare_submission_rules"}
+    assert [tool["name"] for tool in listed["server_tools"]] == ["search_rules"]
     call = next(e for e in r["trace"] if e["stage"] == "mcp.call")["output"]
     direct = client.post("/mcp/compare", json={"query": "строк подання роботи"}).json()["прямий виклик"]
     assert call["is_error"] is False and call["chunk_id"] == direct

@@ -242,6 +242,8 @@ def _run(fn, *args):
     Запити /mcp/* виконуються по черзі: два одночасні сервери з моделями пошуку не вмістяться в 8 ГБ."""
     factory = getattr(asyncio, "ProactorEventLoop", None) if sys.platform == "win32" else None
     with _mcp_lock:
+        from .mcp_session import close_connections
+        close_connections()  # діагностика не тримає ще одну копію моделей поруч із чат-з'єднанням
         return asyncio.run(fn(*args), loop_factory=factory)
 
 

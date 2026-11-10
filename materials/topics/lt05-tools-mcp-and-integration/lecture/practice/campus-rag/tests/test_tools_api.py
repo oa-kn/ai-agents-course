@@ -20,7 +20,7 @@ def fake_tool_llm(messages, tools, tool_choice):
     """Пропонує виклик за ключовими словами; після результатів (tool_choice=none) — пише текст."""
     if tool_choice == "none":
         return ToolTurn("Відповідь за результатами інструментів", [])
-    question = next(m["content"] for m in messages if m.get("role") == "user")
+    question = next(m["content"] for m in reversed(messages) if m.get("role") == "user")
     names = {t["name"] for t in tools}
     if "повторне завантаження" in question and "create_request" in names:
         args = {"topic": "recheck", "text": RETAKE}
