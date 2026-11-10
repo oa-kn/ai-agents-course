@@ -247,7 +247,7 @@
 </select></label>
 <label id="demo-name-control" hidden><span id="demo-name-label">Назва інструмента</span><input id="demo-name" maxlength="200" disabled></label>
 <label id="message-label" for="message">Ваше питання</label>
-<textarea id="message" placeholder="Скільки днів є на апеляцію?" required maxlength="2000" disabled></textarea>
+<textarea id="message" placeholder="Коли подати остаточний примірник роботи на кафедру?" required maxlength="2000" disabled></textarea>
 <button id="send" disabled>Надіслати</button>
 <label id="web-search-tag" style="display:none;grid-column:1/-1"><input id="web-search" type="checkbox"> Пошук на сайтах НаУОА</label>
 </form>
@@ -296,7 +296,7 @@ function syncComposer(){
     $('message').hidden=$('message-label').hidden=!!operation&&!argumentsNeeded;
     $('message').required=!operation;
     $('message').maxLength=operation?6000:2000;
-    $('message').placeholder=operation?(operation==='replay'?'[{"call_id":"call_a","name":"…","arguments":{}}]':'{}'):'Скільки днів є на апеляцію?';
+    $('message').placeholder=operation?(operation==='replay'?'[{"call_id":"call_a","name":"…","arguments":{}}]':'{}'):'Коли подати остаточний примірник роботи на кафедру?';
     $('message-label').textContent=operation?'JSON-аргументи':'Ваше питання';
 }
 function updateBrief(){syncComposer();if(cfg?.source_scope)$('web-search-tag').style.display=applied.version==='v10'?'none':'inline-flex';const faults=applied.faults.length?'збоїв: '+applied.faults.length:'без збоїв';const v10=applied.version==='v10'?' · '+(applied.tool_source==='mcp'?'MCP':'direct')+' · '+applied.student:'';const brief=applied.role+' · '+applied.version+v10+' · '+applied.today+' · '+faults;$('role-badge').textContent=applied.role;$('config-brief').textContent=applied.version+v10+' · '+applied.today+' · '+faults;$('config-brief').title=brief+' · '+sessionId+' · '+$('model').textContent;$('graph-context').textContent=brief;$('graph-context').title=brief;}

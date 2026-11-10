@@ -41,20 +41,20 @@ def context_versions(question: str) -> dict[str, list[dict]]:
     return {
         "v0_no_context": build_messages(question),
         "v1_stuff_all": build_messages(question, [as_text(d) for d in docs]),
-        "v2_selected": build_messages(question, [as_text(by_id["reg-grading-v2"])]),
+        "v2_selected": build_messages(question, [as_text(by_id["thesis-regulation-v2"])]),
     }
 
 
-NEEDLE = "Апеляцію подають протягом трьох робочих днів після оприлюднення оцінки."
+NEEDLE = "Здобувач здає на кафедру паперовий та електронний примірники роботи не пізніше ніж за 8 календарних днів до засідання екзаменаційної комісії."
 
 
 def haystack(position: str, filler_docs: list[Document] | None = None) -> list[str]:
     """«Голка в копиці»: рядок із чинним строком на початку, у середині або в кінці.
 
-    Копиця — інші документи корпусу без регламентів оцінювання й дайджесту форуму,
+    Копиця — інші документи корпусу без положень про кваліфікаційну роботу, хронології захисту й дайджесту чату,
     щоб голка була єдиним джерелом строку.
     """
-    skip = ("reg-grading-v1", "reg-grading-v2", "student-forum-digest")
+    skip = ("thesis-regulation-v1", "thesis-regulation-v2", "student-chat-digest", "defense-procedure")
     docs = filler_docs or [d for d in load_documents() if d.doc_id not in skip]
     texts = [as_text(d) for d in docs] * 3            # повторюємо, щоб контекст став довшим
     where = {"start": 0, "middle": len(texts) // 2, "end": len(texts)}[position]

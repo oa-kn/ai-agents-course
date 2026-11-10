@@ -17,7 +17,7 @@ from .requests_store import RequestsAdapter, fingerprint
 from .tools import CreateRequestArgs, Session, ToolResult, parse
 
 CONFIRMATION_TTL = timedelta(minutes=10)
-TOPICS_UA = {"appeal": "апеляція", "retake": "перескладання", "certificate": "довідка"}
+TOPICS_UA = {"topic_change": "зміна теми кваліфікаційної роботи", "recheck": "повторне завантаження на перевірку", "certificate": "довідка"}
 
 
 def utc_now() -> datetime:

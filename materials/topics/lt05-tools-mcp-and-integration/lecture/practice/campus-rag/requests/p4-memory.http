@@ -16,7 +16,7 @@ POST {{base}}/ask
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: student
 
-{"session_id": "{{session}}", "question": "Скільки днів є на апеляцію?"}
+{"session_id": "{{session}}", "question": "Коли подати остаточний примірник роботи на кафедру?"}
 
 ### 3. Що сервіс запам'ятав
 GET {{base}}/sessions/{{session}}
@@ -25,7 +25,7 @@ GET {{base}}/sessions/{{session}}
 POST {{base}}/rewrite
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "{{session}}", "question": "А якщо я запізнився на три дні?"}
+{"session_id": "{{session}}", "question": "А якщо я захворів і не захистився?"}
 
 ### 5. Уточнення в тій самій сесії
 # 2 виклики: переписування + відповідь.
@@ -33,7 +33,7 @@ POST {{base}}/ask
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: student
 
-{"session_id": "{{session}}", "question": "А якщо я запізнився на три дні?"}
+{"session_id": "{{session}}", "question": "А якщо я захворів і не захистився?"}
 
 ### 5a. Шлях усередині сервісу: те саме уточнення через /ask/trace у сесії {{session}}-trace
 # Як /ask, але показує: що сервіс пам'ятав, запит для пошуку, контекст для моделі, виклики моделі.
@@ -41,35 +41,35 @@ POST {{base}}/ask/trace
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: student
 
-{"session_id": "{{session}}-trace", "question": "Скільки днів є на апеляцію?"}
+{"session_id": "{{session}}-trace", "question": "Коли подати остаточний примірник роботи на кафедру?"}
 
 ### 5b. /ask/trace — уточнення: видно історію і переписаний запит
 POST {{base}}/ask/trace
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: student
 
-{"session_id": "{{session}}-trace", "question": "А якщо я запізнився на три дні?"}
+{"session_id": "{{session}}-trace", "question": "А якщо я захворів і не захистився?"}
 
 ### 6. Те саме уточнення в новій сесії — без пам'яті
 POST {{base}}/ask
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: student
 
-{"session_id": "{{session}}-new", "question": "А якщо я запізнився на три дні?"}
+{"session_id": "{{session}}-new", "question": "А якщо я захворів і не захистився?"}
 
-### 7. Роль student: хто розглядає апеляцію
+### 7. Роль student: що кафедра перевіряє в остаточному PDF (пам'ятка для кафедр закрита)
 POST {{base}}/ask
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: student
 
-{"session_id": "{{session}}-student", "question": "Хто входить до комісії, що розглядає апеляцію?"}
+{"session_id": "{{session}}-student", "question": "Що кафедра перевіряє в остаточному PDF?"}
 
 ### 8. Те саме питання — роль staff
 POST {{base}}/ask
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: staff
 
-{"session_id": "{{session}}-staff", "question": "Хто входить до комісії, що розглядає апеляцію?"}
+{"session_id": "{{session}}-staff", "question": "Що кафедра перевіряє в остаточному PDF?"}
 
 ### 9. Невідома роль
 # Очікувано 403: навчальна роль із заголовка — її може підробити будь-хто.
@@ -77,4 +77,4 @@ POST {{base}}/ask
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: admin
 
-{"session_id": "{{session}}-admin", "question": "Скільки днів є на апеляцію?"}
+{"session_id": "{{session}}-admin", "question": "Коли подати остаточний примірник роботи на кафедру?"}

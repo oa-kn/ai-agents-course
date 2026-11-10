@@ -13,7 +13,7 @@ from campus_rag.index import CampusIndex, check_index_model, content_hash, point
 
 from conftest import TODAY
 
-RECORDS_QUERY = "Скільки зберігаються письмові роботи?"
+RECORDS_QUERY = "Куди заносять тему й оцінку роботи?"
 
 
 @pytest.fixture
@@ -26,7 +26,7 @@ def fresh_index():
 
 @pytest.fixture
 def reg_v2():
-    return parse_document(DOCS_DIR / "reg-grading-v2.md")       # копія в пам'яті, файл не змінюємо
+    return parse_document(DOCS_DIR / "thesis-regulation-v2.md")       # копія в пам'яті, файл не змінюємо
 
 
 def without_section(doc, anchor: str):
@@ -41,14 +41,14 @@ def all_searches(index):
 
 
 def test_point_id_is_stable_and_valid_uuid():
-    assert point_id("reg-grading-v2#appeal") == point_id("reg-grading-v2#appeal")
-    assert point_id("reg-grading-v2#appeal") != point_id("reg-grading-v1#appeal")
-    assert len(point_id("reg-grading-v2#appeal")) == 36
+    assert point_id("thesis-regulation-v2#submission") == point_id("thesis-regulation-v2#submission")
+    assert point_id("thesis-regulation-v2#submission") != point_id("thesis-regulation-v1#submission")
+    assert len(point_id("thesis-regulation-v2#submission")) == 36
 
 
 def test_reload_same_document_creates_no_duplicates(fresh_index, reg_v2):
     before = fresh_index.count()
-    report = fresh_index.sync_document("reg-grading-v2", split_by_headings(reg_v2))
+    report = fresh_index.sync_document("thesis-regulation-v2", split_by_headings(reg_v2))
     assert fresh_index.count() == before
     assert report.changed == [] and report.removed == []          # нічого не перераховано
 
@@ -56,22 +56,22 @@ def test_reload_same_document_creates_no_duplicates(fresh_index, reg_v2):
 def test_removed_section_never_returns(fresh_index, reg_v2):
     edited = without_section(reg_v2, "records")
     assert "#records" not in edited.body
-    report = fresh_index.sync_document("reg-grading-v2", split_by_headings(edited))
-    assert report.removed == ["reg-grading-v2#records"]
+    report = fresh_index.sync_document("thesis-regulation-v2", split_by_headings(edited))
+    assert report.removed == ["thesis-regulation-v2#records"]
     for search in all_searches(fresh_index):
         ids = [cid for cid, _ in search(RECORDS_QUERY, "student", TODAY, k=20)]
-        assert "reg-grading-v2#records" not in ids, search.__name__
+        assert "thesis-regulation-v2#records" not in ids, search.__name__
 
 
 def test_updated_section_returns_new_text(fresh_index, reg_v2):
-    body = reg_v2.body.replace("## Апеляція {#appeal}\n",
-                               "## Апеляція {#appeal}\n\nАпеляцію подають через особистий кабінет.\n")
-    report = fresh_index.sync_document("reg-grading-v2",
+    body = reg_v2.body.replace("## Остаточне подання на кафедру {#submission}\n",
+                               "## Остаточне подання на кафедру {#submission}\n\nПримірник можна подати й через електронний кабінет.\n")
+    report = fresh_index.sync_document("thesis-regulation-v2",
                                        split_by_headings(dataclasses.replace(reg_v2, body=body)))
-    assert report.changed == ["reg-grading-v2#appeal"]
-    assert "особистий кабінет" in fresh_index.chunk_by_id["reg-grading-v2#appeal"].text
-    hits = fresh_index.client.retrieve(fresh_index.collection, [point_id("reg-grading-v2#appeal")])
-    assert "особистий кабінет" in hits[0].payload["text"]
+    assert report.changed == ["thesis-regulation-v2#submission"]
+    assert "електронний кабінет" in fresh_index.chunk_by_id["thesis-regulation-v2#submission"].text
+    hits = fresh_index.client.retrieve(fresh_index.collection, [point_id("thesis-regulation-v2#submission")])
+    assert "електронний кабінет" in hits[0].payload["text"]
 
 
 def test_metadata_change_updates_payload(fresh_index, reg_v2):
@@ -79,30 +79,30 @@ def test_metadata_change_updates_payload(fresh_index, reg_v2):
     staff_only = dataclasses.replace(reg_v2, access="staff")
     chunks = split_by_headings(staff_only)
     assert content_hash(chunks[0]) != content_hash(split_by_headings(reg_v2)[0])
-    report = fresh_index.sync_document("reg-grading-v2", chunks)
+    report = fresh_index.sync_document("thesis-regulation-v2", chunks)
     assert len(report.changed) == len(chunks)
     for search in all_searches(fresh_index):
-        ids = [cid for cid, _ in search("апеляція на оцінку", "student", TODAY, k=20)]
-        assert not any(cid.startswith("reg-grading-v2#") for cid in ids), search.__name__
+        ids = [cid for cid, _ in search("подання роботи на кафедру", "student", TODAY, k=20)]
+        assert not any(cid.startswith("thesis-regulation-v2#") for cid in ids), search.__name__
 
 
 def test_delete_document_removes_everything(fresh_index):
     before = fresh_index.count()
-    n = sum(c.doc_id == "reg-grading-v2" for c in fresh_index.chunks)
-    fresh_index.delete_document("reg-grading-v2")
+    n = sum(c.doc_id == "thesis-regulation-v2" for c in fresh_index.chunks)
+    fresh_index.delete_document("thesis-regulation-v2")
     assert fresh_index.count() == before - n
-    assert not any(c.doc_id == "reg-grading-v2" for c in fresh_index.chunks)
+    assert not any(c.doc_id == "thesis-regulation-v2" for c in fresh_index.chunks)
     assert fresh_index.P.shape[0] == len(fresh_index.chunks)
 
 
 def test_qdrant_only_update_leaks_through_bm25(fresh_index):
     """Запланований збій: прибрали фрагмент лише з Qdrant — BM25 і гібрид його далі знаходять."""
     fresh_index.client.delete(fresh_index.collection,
-                              points_selector=[point_id("reg-grading-v2#records")])
+                              points_selector=[point_id("thesis-regulation-v2#records")])
     vec = [cid for cid, _ in fresh_index.vector_search(RECORDS_QUERY, "student", TODAY, k=20)]
     bm = [cid for cid, _ in fresh_index.bm25_search_filtered(RECORDS_QUERY, "student", TODAY, k=20)]
-    assert "reg-grading-v2#records" not in vec
-    assert "reg-grading-v2#records" in bm
+    assert "thesis-regulation-v2#records" not in vec
+    assert "thesis-regulation-v2#records" in bm
 
 
 def test_reopen_with_other_model_requires_reindex(tmp_path, chunks):
@@ -118,7 +118,7 @@ def test_reopen_with_other_model_requires_reindex(tmp_path, chunks):
         CampusIndex(chunks, OtherModel(), path=tmp_path / "qdrant", rebuild=False)
     reopened = CampusIndex(chunks, HashEmbedder(), path=tmp_path / "qdrant", rebuild=False)
     assert reopened.count() == len(chunks)
-    assert reopened.vector_search("апеляція", "student", TODAY, k=3)
+    assert reopened.vector_search("подання роботи", "student", TODAY, k=3)
     reopened.close()
 
 
@@ -129,7 +129,7 @@ def test_parent_child_returns_sections_without_duplicates():
     sections = {c.chunk_id for c in load_chunks("headings")}
     assert all(c.parent_id in sections for c in children)
     idx = CampusIndex(children, HashEmbedder(), path=None)
-    parents = [pid for pid, _ in parent_child_search(idx, "Скільки днів є на апеляцію?",
+    parents = [pid for pid, _ in parent_child_search(idx, "Коли подати остаточний примірник роботи на кафедру?",
                                                      "student", TODAY, top=3)]
     idx.close()
     assert len(parents) == len(set(parents))

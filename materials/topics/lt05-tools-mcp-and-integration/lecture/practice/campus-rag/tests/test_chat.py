@@ -9,8 +9,8 @@ from campus_rag import api, chat_api
 
 from test_demo_api import fake_chat          # та сама заглушка моделі, що й у тестах практики
 
-QUESTION = "Скільки днів є на апеляцію?"
-FOLLOW_UP = "А якщо я запізнився на три дні?"
+QUESTION = "Коли подати остаточний примірник роботи на кафедру?"
+FOLLOW_UP = "А якщо я захворів і не захистився?"
 
 
 @pytest.fixture

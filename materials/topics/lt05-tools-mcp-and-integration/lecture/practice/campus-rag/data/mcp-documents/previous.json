@@ -1,10 +1,10 @@
 {
-  "document_id": "grading-policy",
-  "version": "2025",
+  "document_id": "thesis-policy",
+  "version": "2020",
   "values": {
-    "appeal_days": 5,
-    "passing_score": 60,
-    "response_days": 10,
-    "submission_channel": "паперова заява"
+    "review_days": 5,
+    "library_days": 7,
+    "submission_days": 10,
+    "submission_channel": "лише паперовий примірник"
   }
 }

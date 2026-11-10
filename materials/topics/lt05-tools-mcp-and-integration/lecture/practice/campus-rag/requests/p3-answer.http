@@ -15,7 +15,7 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/answer
 Content-Type: application/json; charset=utf-8
 
-{"question": "Скільки днів є на апеляцію?", "version": "v6"}
+{"question": "Коли подати остаточний примірник роботи на кафедру?", "version": "v6"}
 
 ### 3. v6: питання без відповіді в довіднику
 POST {{base}}/answer
@@ -27,23 +27,23 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/answer
 Content-Type: application/json; charset=utf-8
 
-{"question": "Чи можна подати апеляцію будь-коли?", "version": "v6"}
+{"question": "Чи можна мати в магістерській роботі 50% збігів?", "version": "v6"}
 
 ### 5. Збій 1: пошук без фільтра чинності
-# У контексті з'являється скасований reg-grading-v1.
+# У контексті з'являється скасований thesis-regulation-v1.
 POST {{base}}/answer
 Content-Type: application/json; charset=utf-8
 
-{"question": "Скільки днів є на апеляцію?", "version": "v6", "validity_filter": false}
+{"question": "Коли подати остаточний примірник роботи на кафедру?", "version": "v6", "validity_filter": false}
 
 ### 6. Збій 3: перефразована цитата
 POST {{base}}/verify-citation
 Content-Type: application/json; charset=utf-8
 
-{"chunk_id": "reg-grading-v2#appeal", "quote": "апеляцію можна подати впродовж трьох днів"}
+{"chunk_id": "thesis-regulation-v2#submission", "quote": "остаточний примірник можна подати в день захисту"}
 
 ### 7. Та сама перевірка з дослівною цитатою
 POST {{base}}/verify-citation
 Content-Type: application/json; charset=utf-8
 
-{"chunk_id": "reg-grading-v2#appeal", "quote": "Апеляцію подають протягом трьох робочих днів після оприлюднення оцінки."}
+{"chunk_id": "thesis-regulation-v2#submission", "quote": "Здобувач здає на кафедру паперовий та електронний примірники роботи не пізніше ніж за 8 календарних днів до засідання екзаменаційної комісії."}

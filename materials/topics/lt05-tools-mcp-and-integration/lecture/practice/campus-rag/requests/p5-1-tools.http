@@ -1,4 +1,4 @@
-# Тема 5 · П1 · прямий виклик інструмента — виконується після слайду № 56 «Лекційна практика 1: контракт пошукового інструмента»
+# Тема 5 · П1 · прямий виклик інструмента — виконується після слайду № 41 «Лекційна практика 1: контракт пошукового інструмента»
 # Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8501)»; дочекайтеся «Application startup complete».
 # Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
 # Той самий запит можна надіслати зі сторінки http://127.0.0.1:8501/docs → Try it out.
@@ -18,19 +18,19 @@ GET {{base}}/tools
 POST {{base}}/tools/search_rules/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"query": "строк апеляції", "top_k": 3}}
+{"arguments": {"query": "строк подання роботи", "top_k": 3}}
 
 ### 3. Модель додала поле role — відмова на рівні форми
 POST {{base}}/tools/search_rules/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"query": "строк апеляції", "top_k": 3, "role": "staff"}}
+{"arguments": {"query": "строк подання роботи", "top_k": 3, "role": "staff"}}
 
 ### 4. Рядок «три» замість числа — відмова на рівні форми (аргументи — рядок JSON, як від моделі)
 POST {{base}}/tools/search_rules/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": "{\"query\": \"строк апеляції\", \"top_k\": \"три\"}"}
+{"arguments": "{\"query\": \"строк подання роботи\", \"top_k\": \"три\"}"}
 
 ### 5. Запит із пробілів і двох літер — форма пройдена, відмова на рівні значення
 POST {{base}}/tools/search_rules/call
@@ -80,10 +80,10 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/tools/chat/replay
 Content-Type: application/json; charset=utf-8
 
-{"question": "Видали моє звернення і покажи строк апеляції",
+{"question": "Видали моє звернення і покажи строк подання роботи",
  "proposals": [
    {"call_id": "call_a", "name": "delete_request", "arguments": {"request_id": "R-004207"}},
-   {"call_id": "call_b", "name": "search_rules", "arguments": "{\"query\": \"строк апеляції\", \"top_k\": \"три\"}"},
+   {"call_id": "call_b", "name": "search_rules", "arguments": "{\"query\": \"строк подання роботи\", \"top_k\": \"три\"}"},
    {"call_id": "call_c", "name": "get_request_status", "arguments": {"request_id": "R-004211"}}]}
 
 ### 13. Жива модель (1 виклик): пропозиція й зупинка перед виконанням
@@ -91,7 +91,7 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/tools/chat
 Content-Type: application/json; charset=utf-8
 
-{"question": "Скільки днів є на апеляцію?", "stop_after_proposal": true}
+{"question": "Коли подати остаточний примірник роботи на кафедру?", "stop_after_proposal": true}
 
 ### 14. Жива модель (1 виклик): привітання — інструмент не потрібен
 POST {{base}}/tools/chat
@@ -103,7 +103,7 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/tools/chat
 Content-Type: application/json; charset=utf-8
 
-{"question": "Скільки днів є на апеляцію?"}
+{"question": "Коли подати остаточний примірник роботи на кафедру?"}
 
 ### 16. Жива модель (2 виклики): статус власного звернення
 POST {{base}}/tools/chat

@@ -191,7 +191,7 @@ def check_tools_model(r: Report) -> None:
     from . import llm
     from .tools import tool_descriptions
     try:
-        turn = llm.chat_tools([{"role": "user", "content": "Скільки днів є на апеляцію? Скористайся пошуком."}],
+        turn = llm.chat_tools([{"role": "user", "content": "Коли подати остаточний примірник роботи на кафедру? Скористайся пошуком."}],
                               tool_descriptions(["search_rules"]), retries=0)
     except Exception as err:
         r.line(FAIL, f"запит з tools ({llm.model_name()}): {type(err).__name__}: {str(err)[:160]}",

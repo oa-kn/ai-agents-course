@@ -25,7 +25,7 @@ npm.cmd ci --ignore-scripts --no-audit --no-fund
 ## 2. Що саме додано до проєкту
 
 - `package.json` і `package-lock.json` — версія та відтворюване встановлення готового сервера.
-- `data/mcp-documents/previous.json` і `current.json` — дві самодостатні **синтетичні** редакції документа. Це навчальні дані, а не офіційні положення установи.
+- `data/mcp-documents/previous.json` і `current.json` — дві самодостатні структуровані редакції правил подання кваліфікаційної роботи. `current.json` містить строки з чинного Положення НаУОА про кваліфікаційну роботу (наказ № 87 від 26.06.2026, пп. 6.7, 8.2, 8.5); `previous.json` — **синтетична** навчальна попередня редакція, а не офіційний документ.
 - `external_mcp.py` у Python-пакеті — другий client, запуск Node-процесу, перевірка tools, обмеження папки, читання та порівняння.
 - API підключає `make_router()`; маршрути — `GET /files/config`, `GET /files/tools`, `POST /files/compare`.
 

@@ -6,7 +6,7 @@
 # Запити без «виклик…» у назві працюють без ключа. Надсилайте по черзі: група дій починається з /demo/reset.
 
 @base = http://127.0.0.1:8501
-@fp_retake = 3a5ee4ba80a1491364b2e3683ecfcf2024b1cde0d0c9b2ca0e4c5e366a0aa477
+@fp_recheck = e419b31b41e0133214d48dd8474de227bc807fde17f0392fbb9e599282413a9a
 
 ### 0. Початковий стан: R-004207 (S-1077) і R-004211 (S-2040), жодної очікуваної дії
 POST {{base}}/demo/reset
@@ -14,18 +14,18 @@ POST {{base}}/demo/reset
 ### 1. Що знає сторінка: версії v9 і v10, схеми конвеєрів, збої кожної версії
 GET {{base}}/chat/config
 
-### 2. v10, застосунок: питання про апеляцію (2 виклики)
+### 2. v10, застосунок: питання про строк подання роботи (2 виклики)
 # Етапи: request → tools.describe → model.propose → tool.check → tool.search_rules → tool.result → model.answer
 POST {{base}}/chat/sync
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-1", "message": "Скільки днів є на апеляцію?", "config": {"version": "v10"}}
+{"session_id": "http-t5-1", "message": "Коли подати остаточний примірник роботи на кафедру?", "config": {"version": "v10"}}
 
 ### 3. v10, застосунок: зупинка після пропозиції — є function_call, журнал виконання порожній (1 виклик)
 POST {{base}}/chat/sync
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-2", "message": "Скільки днів є на апеляцію?", "config": {"version": "v10", "faults": ["stop_after_proposal"]}}
+{"session_id": "http-t5-2", "message": "Коли подати остаточний примірник роботи на кафедру?", "config": {"version": "v10", "faults": ["stop_after_proposal"]}}
 
 ### 4. v10: чуже звернення — сесія S-2040 питає про R-004207; tool.check: level right, модель отримує not_found (2 виклики)
 POST {{base}}/chat/sync
@@ -45,31 +45,31 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/chat/sync
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-5", "message": "Скільки днів є на апеляцію?", "config": {"version": "v10", "tool_source": "mcp"}}
+{"session_id": "http-t5-5", "message": "Коли подати остаточний примірник роботи на кафедру?", "config": {"version": "v10", "tool_source": "mcp"}}
 
 ### 7. v10, сервер MCP не стартує: mcp.start ✕, модель не викликали, статус error (без моделі)
 POST {{base}}/chat/sync
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-6", "message": "Скільки днів є на апеляцію?", "config": {"version": "v10", "tool_source": "mcp", "faults": ["mcp_missing_server"]}}
+{"session_id": "http-t5-6", "message": "Коли подати остаточний примірник роботи на кафедру?", "config": {"version": "v10", "tool_source": "mcp", "faults": ["mcp_missing_server"]}}
 
 ### 8. Очікувана дія без моделі: пропозиція create_request → A-001 (outcome: pending), звернень одне
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+{"arguments": {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}}
 
 ### 9. «Підтвердити» A-001, відповідь сховища губиться: store.attempt ! → store.retry ✓ з тим самим ключем → R-004230
 POST {{base}}/chat/actions/A-001
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-7", "decision": "confirm", "fingerprint": "{{fp_retake}}", "faults": ["lose_response"]}
+{"session_id": "http-t5-7", "decision": "confirm", "fingerprint": "{{fp_recheck}}", "faults": ["lose_response"]}
 
 ### 10. Подвійне натискання «Підтвердити» — той самий R-004230 (replayed: true), звернень два
 POST {{base}}/chat/actions/A-001
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-7", "decision": "confirm", "fingerprint": "{{fp_retake}}"}
+{"session_id": "http-t5-7", "decision": "confirm", "fingerprint": "{{fp_recheck}}"}
 
 ### 11. Строк і відбиток. Початковий стан …
 POST {{base}}/demo/reset
@@ -78,19 +78,19 @@ POST {{base}}/demo/reset
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+{"arguments": {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}}
 
 ### 13. «Підтвердити» через 11 хв — action.check ✕ confirmation_expired, нічого не створено
 POST {{base}}/chat/actions/A-001
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-8", "decision": "confirm", "fingerprint": "{{fp_retake}}", "faults": ["confirm_expired"]}
+{"session_id": "http-t5-8", "decision": "confirm", "fingerprint": "{{fp_recheck}}", "faults": ["confirm_expired"]}
 
 ### 14. «Підтвердити» з відбитком іншого екрана — arguments_changed, нічого не створено
 POST {{base}}/chat/actions/A-001
 Content-Type: application/json; charset=utf-8
 
-{"session_id": "http-t5-8", "decision": "confirm", "fingerprint": "{{fp_retake}}", "faults": ["changed_arguments"]}
+{"session_id": "http-t5-8", "decision": "confirm", "fingerprint": "{{fp_recheck}}", "faults": ["changed_arguments"]}
 
 ### 15. «Скасувати» — user_rejected; у студента одне звернення
 POST {{base}}/chat/actions/A-001

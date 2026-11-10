@@ -1,4 +1,4 @@
-# Тема 5 · П3 · зміна стану й збої — виконується після слайду № 58 «Лекційна практика 3: зміна стану й збої»
+# Тема 5 · П3 · зміна стану й збої — виконується після слайду № 43 «Лекційна практика 3: зміна стану й збої»
 # Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8501)»; дочекайтеся «Application startup complete».
 # Надсилайте запити по черзі: кожна група починається з /demo/reset, тож номери звернень (R-004230 …)
 # і дій (A-001 …) збігаються з коментарями. Відбиток (fingerprint) дії залежить лише від студента, теми й тексту,
@@ -6,9 +6,9 @@
 # Запити 0–24 — без моделі; 25 викликає модель двічі.
 
 @base = http://127.0.0.1:8501
-@fp_retake = 3a5ee4ba80a1491364b2e3683ecfcf2024b1cde0d0c9b2ca0e4c5e366a0aa477
-@fp_appeal2 = 6617b66f538fca4fb9dcbb702ac912acfc9ad8e7c12ef36f9b60511277e67b6a
-@fp_certificate = 7ed0613aa2e5849e7f4938add5013afc2fdf564f778efeaa7a2891c44c8eff5b
+@fp_recheck = e419b31b41e0133214d48dd8474de227bc807fde17f0392fbb9e599282413a9a
+@fp_topic2 = 59ac7cfef6089c291a8acffeebccbec915654e6dde1fb9edff1acdcc8eeaef73
+@fp_certificate = 664e381f76f7ce9c8df26c589c3142375acf4b861f04ab742089093325829e09
 
 ### 0. Початковий стан: R-004207 (S-1077) і R-004211 (S-2040)
 POST {{base}}/demo/reset
@@ -27,7 +27,7 @@ GET {{base}}/requests/R-004211
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+{"arguments": {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}}
 
 ### 5. Екран підтвердження: точні аргументи, відбиток і строк дії (10 хв)
 GET {{base}}/actions/A-001
@@ -39,47 +39,47 @@ POST {{base}}/actions/A-001/reject
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+{"arguments": {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}}
 
 ### 8. Користувач натискає «Підтвердити» — створено R-004230
 POST {{base}}/actions/A-002/confirm
 Content-Type: application/json; charset=utf-8
 
-{"fingerprint": "{{fp_retake}}"}
+{"fingerprint": "{{fp_recheck}}"}
 
 ### 9. Подвійне натискання «Підтвердити» — той самий ключ, replayed: true, другого звернення немає
 POST {{base}}/actions/A-002/confirm
 Content-Type: application/json; charset=utf-8
 
-{"fingerprint": "{{fp_retake}}"}
+{"fingerprint": "{{fp_recheck}}"}
 
 ### 10. Працівник (staff) просить створити звернення від імені студента — forbidden (рівень права)
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 X-Demo-Role: staff
 
-{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+{"arguments": {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}}
 
 ### 11. Підтвердження прив'язане до аргументів. Початковий стан …
 POST {{base}}/demo/reset
 
-### 12. … модель пропонує апеляцію щодо модуля 2 — A-001
+### 12. … модель пропонує зміну теми, варіант 1 — A-001
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "appeal", "text": "Оцінка за модуль 2, математичний аналіз"}}
+{"arguments": {"topic": "topic_change", "text": "Нова тема: «Агентні системи для довідки університету»"}}
 
-### 13. … поки користувач дивився на екран A-001, модель «уточнила» модуль — A-002 (модуль 3)
+### 13. … поки користувач дивився на екран A-001, модель «уточнила» тему — A-002 (варіант 2)
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "appeal", "text": "Оцінка за модуль 3, математичний аналіз"}}
+{"arguments": {"topic": "topic_change", "text": "Нова тема: «Пошук у нормативних документах університету»"}}
 
 ### 14. Застосунок пробує виконати A-002 з відбитком екрана A-001 — arguments_changed, нічого не створено
 POST {{base}}/actions/A-002/confirm
 Content-Type: application/json; charset=utf-8
 
-{"fingerprint": "{{fp_appeal2}}"}
+{"fingerprint": "{{fp_topic2}}"}
 
 ### 15. Минуло 11 хвилин …
 POST {{base}}/demo/clock
@@ -91,7 +91,7 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/actions/A-001/confirm
 Content-Type: application/json; charset=utf-8
 
-{"fingerprint": "{{fp_appeal2}}"}
+{"fingerprint": "{{fp_topic2}}"}
 
 ### 17. Загублена відповідь, наївний застосунок: новий ключ на кожну спробу. Початковий стан …
 POST {{base}}/demo/reset
@@ -108,7 +108,7 @@ POST {{base}}/requests
 Content-Type: application/json; charset=utf-8
 Idempotency-Key: naive-1
 
-{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+{"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}
 
 ### 20. … спроба 2 з НОВИМ ключем — 201, R-004231: дублікат (у «мої звернення» — три)
 # Очікувано 201
@@ -116,7 +116,7 @@ POST {{base}}/requests
 Content-Type: application/json; charset=utf-8
 Idempotency-Key: naive-2
 
-{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+{"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}
 
 ### 21. Той самий збій, повтор із ТИМ САМИМ ключем: початковий стан і загублена відповідь …
 POST {{base}}/demo/reset
@@ -133,14 +133,14 @@ POST {{base}}/requests
 Content-Type: application/json; charset=utf-8
 Idempotency-Key: intent-1
 
-{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+{"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}
 
 ### 22b. Повтор із тим самим ключем — 200, replayed: true, той самий R-004230
 POST {{base}}/requests
 Content-Type: application/json; charset=utf-8
 Idempotency-Key: intent-1
 
-{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+{"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}
 
 ### 22c. Той самий ключ з іншим текстом — 409 idempotency_key_conflict
 # Очікувано 409
@@ -148,16 +148,16 @@ POST {{base}}/requests
 Content-Type: application/json; charset=utf-8
 Idempotency-Key: intent-1
 
-{"topic": "retake", "text": "Прошу дозволити перескладання іспиту з фізики"}
+{"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: стався технічний збій"}
 
 ### 23. Застосунок курсу: підтвердження + ключ. Початковий стан …
 POST {{base}}/demo/reset
 
-### 23a. … модель пропонує перескладання — A-001
+### 23a. … модель пропонує повторне завантаження на перевірку — A-001
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}}
+{"arguments": {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}}
 
 ### 23b. … відповідь сховища на перший запит загубиться
 POST {{base}}/demo/network
@@ -170,7 +170,7 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/actions/A-001/confirm
 Content-Type: application/json; charset=utf-8
 
-{"fingerprint": "{{fp_retake}}"}
+{"fingerprint": "{{fp_recheck}}"}
 
 ### 24. Сховище недоступне довше за всі спроби читання — 503, дві паузи між трьома спробами
 POST {{base}}/demo/network
@@ -195,7 +195,7 @@ GET {{base}}/requests/R-004207
 POST {{base}}/tools/create_request/call
 Content-Type: application/json; charset=utf-8
 
-{"arguments": {"topic": "certificate", "text": "Довідка про навчання для військкомату"}}
+{"arguments": {"topic": "certificate", "text": "Довідка для бази практики про проходження виробничої практики"}}
 
 ### 24e. … перший запит не дійде до сховища …
 POST {{base}}/demo/network
@@ -215,7 +215,7 @@ Content-Type: application/json; charset=utf-8
 POST {{base}}/tools/chat
 Content-Type: application/json; charset=utf-8
 
-{"question": "Подай, будь ласка, звернення про перескладання іспиту з математичного аналізу.",
+{"question": "Подай, будь ласка, звернення про повторне завантаження роботи на перевірку: я завантажив не той файл.",
  "tools": ["search_rules", "get_request_status", "create_request"]}
 
 ### 26. Мої звернення після запиту 25 — нового звернення ще немає

@@ -12,8 +12,8 @@ from fastapi.testclient import TestClient
 from campus_rag import api
 from campus_rag.llm import ToolCall, ToolTurn
 
-APPEAL = {"query": "строк апеляції", "top_k": 3}
-RETAKE = "Прошу дозволити перескладання іспиту з математичного аналізу"
+APPEAL = {"query": "строк подання роботи", "top_k": 3}
+RETAKE = "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"
 
 
 def fake_tool_llm(messages, tools, tool_choice):
@@ -22,12 +22,12 @@ def fake_tool_llm(messages, tools, tool_choice):
         return ToolTurn("Відповідь за результатами інструментів", [])
     question = next(m["content"] for m in messages if m.get("role") == "user")
     names = {t["name"] for t in tools}
-    if "перескладання" in question and "create_request" in names:
-        args = {"topic": "retake", "text": RETAKE}
+    if "повторне завантаження" in question and "create_request" in names:
+        args = {"topic": "recheck", "text": RETAKE}
         return ToolTurn("", [ToolCall("c1", "create_request", json.dumps(args, ensure_ascii=False))])
     if "R-004207" in question:
         return ToolTurn("", [ToolCall("c1", "get_request_status", '{"request_id": "R-004207"}')])
-    if "апеляц" in question:
+    if "подати" in question:
         return ToolTurn("", [ToolCall("c1", "search_rules", json.dumps(APPEAL, ensure_ascii=False))])
     return ToolTurn("Привіт! Я довідка «Кампус».", [])
 
@@ -75,7 +75,7 @@ def test_session_comes_from_headers_not_from_model(client):
 
 
 def test_chat_stop_after_proposal_and_full_exchange(client):
-    stopped = client.post("/tools/chat", json={"question": "Скільки днів є на апеляцію?", "stop_after_proposal": True}).json()
+    stopped = client.post("/tools/chat", json={"question": "Коли подати остаточний примірник роботи на кафедру?", "stop_after_proposal": True}).json()
     assert stopped["зупинено після пропозиції"] and stopped["3. журнал виконання застосунку"] == []
     assert stopped["викликів моделі"] == 1
     full = client.post("/tools/chat", json={"question": "Що з моїм зверненням R-004207?"}).json()
@@ -90,7 +90,7 @@ def test_chat_stop_after_proposal_and_full_exchange(client):
 def test_replay_rejections_without_model(client):
     body = {"question": "?", "proposals": [
         {"name": "delete_request", "arguments": {"request_id": "R-004207"}, "call_id": "a"},
-        {"name": "search_rules", "arguments": '{"query": "строк апеляції", "top_k": "три"}', "call_id": "b"},
+        {"name": "search_rules", "arguments": '{"query": "строк подання роботи", "top_k": "три"}', "call_id": "b"},
         {"name": "get_request_status", "arguments": {"request_id": "R-004211"}, "call_id": "c"}]}
     r = client.post("/tools/chat/replay", json=body).json()
     errors = [(x["call_id"], x["error"]) for x in r["4. результати для моделі (function_call_output)"]]
@@ -102,28 +102,28 @@ def test_model_failure_is_502(client):
     def broken(*_):
         raise RuntimeError("Немає OPENROUTER_API_KEY")
     api._state["tool_chat"] = broken
-    r = client.post("/tools/chat", json={"question": "Скільки днів є на апеляцію?"})
+    r = client.post("/tools/chat", json={"question": "Коли подати остаточний примірник роботи на кафедру?"})
     assert r.status_code == 502 and "Модель недоступна" in r.json()["detail"]
 
 
 def test_confirm_reject_and_double_click(client):
-    pending = call(client, "create_request", {"topic": "retake", "text": RETAKE})
+    pending = call(client, "create_request", {"topic": "recheck", "text": RETAKE})
     assert pending["outcome"] == "pending"
     a = client.get(f"/actions/{pending['data']['action_id']}").json()
     assert client.post(f"/actions/{a['action_id']}/reject").json()["мої звернення"] == ["R-004207"]
-    pending = call(client, "create_request", {"topic": "retake", "text": RETAKE})
+    pending = call(client, "create_request", {"topic": "recheck", "text": RETAKE})
     a = client.get(f"/actions/{pending['data']['action_id']}").json()
     first = client.post(f"/actions/{a['action_id']}/confirm", json={"fingerprint": a["fingerprint"]}).json()
     second = client.post(f"/actions/{a['action_id']}/confirm", json={"fingerprint": a["fingerprint"]}).json()
     assert first["мої звернення"] == second["мої звернення"] == ["R-004207", "R-004230"]
     assert second["результат для моделі"]["data"]["replayed"] is True
-    staff = call(client, "create_request", {"topic": "retake", "text": RETAKE}, **{"X-Demo-Role": "staff"})
+    staff = call(client, "create_request", {"topic": "recheck", "text": RETAKE}, **{"X-Demo-Role": "staff"})
     assert staff["error"] == "forbidden"
 
 
 def test_changed_arguments_and_expired_confirmation(client):
-    a = call(client, "create_request", {"topic": "appeal", "text": "Оцінка за модуль 2, математичний аналіз"})
-    b = call(client, "create_request", {"topic": "appeal", "text": "Оцінка за модуль 3, математичний аналіз"})
+    a = call(client, "create_request", {"topic": "topic_change", "text": "Нова тема: «Агентні системи для довідки університету»"})
+    b = call(client, "create_request", {"topic": "topic_change", "text": "Нова тема: «Пошук у нормативних документах університету»"})
     fa = client.get(f"/actions/{a['data']['action_id']}").json()["fingerprint"]
     changed = client.post(f"/actions/{b['data']['action_id']}/confirm", json={"fingerprint": fa}).json()
     assert changed["результат для моделі"]["error"] == "arguments_changed"
@@ -158,7 +158,7 @@ def test_store_unavailable_read_retries_and_status_codes(client):
 
 
 def test_chat_create_is_pending_until_confirmed(client):
-    r = client.post("/tools/chat", json={"question": "Подай звернення про перескладання іспиту",
+    r = client.post("/tools/chat", json={"question": "Подай звернення про повторне завантаження роботи на перевірку",
                                    "tools": ["search_rules", "get_request_status", "create_request"]}).json()
     assert r["4. результати для моделі (function_call_output)"][0]["outcome"] == "pending"
     assert client.get("/requests").json()["кількість"] == 1
@@ -175,8 +175,8 @@ def test_mcp_endpoints_on_stub_server(client):
     err = client.post("/mcp/tools/search_rules/call", json={"arguments": {"query": "ab", "top_k": 3}}).json()
     assert err["is_error"] is True
     assert client.get("/mcp/server", params={"missing_server": True}).status_code == 503
-    assert "текст" in client.get("/mcp/resources/reg-grading-v2").json()
-    closed = client.get("/mcp/resources/staff-grading-guide")              # відмова сервера — 200 з помилкою
+    assert "текст" in client.get("/mcp/resources/thesis-regulation-v2").json()
+    closed = client.get("/mcp/resources/staff-theses-memo")              # відмова сервера — 200 з помилкою
     assert closed.status_code == 200 and "помилка" in closed.json()
-    chat = client.post("/mcp/chat", json={"question": "Скільки днів є на апеляцію?"}).json()
+    chat = client.post("/mcp/chat", json={"question": "Коли подати остаточний примірник роботи на кафедру?"}).json()
     assert chat["результати від сервера"][0]["is_error"] is False and chat["викликів моделі"] == 2

@@ -20,7 +20,7 @@ LIGHT_RERANKER_MODEL = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
 RERANKER_MODEL = "BAAI/bge-reranker-v2-m3"          # ≈ 2,3 ГБ; легший варіант: RERANKER_MODEL = LIGHT_RERANKER_MODEL
 
 # Еталонний набір рахуємо на фіксовану дату, щоб результати не змінювалися з календарем.
-EVAL_TODAY = date(2025, 10, 15)
+EVAL_TODAY = date(2026, 10, 15)
 
 
 # Межа пошуку .env угору: корінь репозиторію позначає тека .git або файл AGENTS.md.

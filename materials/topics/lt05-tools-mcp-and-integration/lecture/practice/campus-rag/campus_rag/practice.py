@@ -33,19 +33,19 @@ from .config import DOCS_DIR, EVAL_TODAY, load_env
 load_env()                         # спершу .env: CAMPUS_NO_RERANK і NO_ANSWER_THRESHOLD читаються під час імпорту
 
 TODAY = EVAL_TODAY                 # фіксована дата еталону: результати не залежать від календаря
-QUESTION = "Скільки днів є на апеляцію?"
+QUESTION = "Коли подати остаточний примірник роботи на кафедру?"
 PHRASES = [
-    "Як скинути пароль?",
-    "Не можу увійти в Moodle",
-    "Забув пароль від кабінету",
-    "Скільки днів на апеляцію?",
-    "Строк оскарження оцінки",
-    "Перескладання дозволено",
-    "Перескладання не дозволено",
-    "Помилка синхронізації E-1042",
+    "Як перевірити підпис?",
+    "Чи дійсний мій КЕП?",
+    "Не можу перевірити підпис",
+    "Коли подати роботу на кафедру?",
+    "Крайній строк здачі диплома",
+    "Редагувати після підпису дозволено",
+    "Редагувати після підпису не дозволено",
+    "Підпис у форматі PAdES",
 ]
-BETS = ["як скинути пароль", "E-1042", "чи можна перескладати іспит", "скільки днів на апеляцію"]
-RECORDS_Q = "Скільки зберігаються письмові роботи?"
+BETS = ["як перевірити підпис", "PAdES", "чи можна редагувати файл після підпису", "коли подати роботу на кафедру"]
+RECORDS_Q = "Куди заносять тему й оцінку роботи?"
 
 
 # --- вивід -------------------------------------------------------------------------------
@@ -178,10 +178,10 @@ def p1_cost(ctx: Ctx) -> None:
     show(rows, digits=5)
 
 
-def has_three_working_days(answer: str) -> bool:
+def has_eight_calendar_days(answer: str) -> bool:
     """Лексична ознака потрібного строку, а не перевірка всієї відповіді за змістом."""
     text = " ".join(answer.lower().replace("*", "").replace("_", "").split())
-    pattern = r"(?<!\w)(?:3|три|трьох)\s+робоч(?:і|их)\s+дн(?:і|ів)(?!\w)"
+    pattern = r"(?<!\w)(?:8|вісім|восьми)\s+календарн(?:і|их)\s+дн(?:і|ів)(?!\w)"
     for match in re.finditer(pattern, text):
         if not re.search(r"\bне\s*$", text[:match.start()]):
             return True
@@ -198,7 +198,7 @@ def p1_needle(ctx: Ctx) -> None:
     rows = []
     for position in ["start", "middle", "end"]:
         messages = build_messages(QUESTION, haystack(position))
-        hits = sum(has_three_working_days(ctx.chat_fn(messages)) for _ in range(repeats))
+        hits = sum(has_eight_calendar_days(ctx.chat_fn(messages)) for _ in range(repeats))
         rows.append({"позиція": position, "token": count_tokens(messages), "збігів строку": f"{hits} / {repeats}"})
     show(rows)
 
@@ -211,7 +211,7 @@ def p1_bow(ctx: Ctx) -> None:
         va, vb = bag_of_words([a, b])
         return cosine(va, vb)
 
-    show([{"пара": "пароль / Moodle", "мішок слів": pair(PHRASES[0], PHRASES[1])},
+    show([{"пара": "перевірити підпис / дійсний КЕП", "мішок слів": pair(PHRASES[0], PHRASES[1])},
           {"пара": "дозволено / не дозволено", "мішок слів": pair(PHRASES[5], PHRASES[6])}])
 
 
@@ -227,10 +227,10 @@ def p1_meanings(ctx: Ctx) -> None:
     show([{"фраза": short[i], **{str(j + 1): float(S[i, j]) for j in range(len(PHRASES))}}
           for i in range(len(PHRASES))], digits=2)
     print("Стовпці 1–8 — ті самі фрази в тому самому порядку.")
-    texts = ["Апеляцію подають протягом трьох робочих днів.",
-             "Для входу в Moodle відновіть пароль у кабінеті."]
+    texts = ["Роботу подають на кафедру не пізніше ніж за 8 календарних днів до засідання.",
+             "Підпис перевіряють за посиланням czo.gov.ua/verify."]
     P = e.embed_passages(texts)
-    q = e.embed_query("Який строк оскарження оцінки?")
+    q = e.embed_query("Який крайній строк здачі диплома?")
     scores = P @ q
     heading("Два фрагменти → матриця → запит → порядок кандидатів")
     print("Форма матриці і запиту:", P.shape, q.shape)
@@ -239,9 +239,9 @@ def p1_meanings(ctx: Ctx) -> None:
 
 def p1_nearest(ctx: Ctx) -> None:
     """Прогноз: які дві фрази найближчі до запиту без спільних слів?"""
-    query = "Що робити, якщо не пускає в особистий кабінет?"
-    candidates = ["Як скинути пароль?", "Помилка синхронізації E-1042",
-                  "Скільки днів на апеляцію?", "Не можу увійти в Moodle"]
+    query = "Що робити, якщо після підпису знайшов помилку?"
+    candidates = ["Як перевірити підпис?", "Підпис у форматі PAdES",
+                  "Коли подати роботу на кафедру?", "Чи можна змінити підписаний файл?"]
     q = ctx.embedder.embed_query(query)
     rows = [{"фраза": c, "схожість": float(ctx.embedder.embed_query(c) @ q)} for c in candidates]
     print("Запит:", query)
@@ -264,7 +264,7 @@ def p1_limits(ctx: Ctx) -> None:
 
     heading("Заперечення")
     show([{"пара": "дозволено / не дозволено", "схожість": sim(PHRASES[5], PHRASES[6])},
-          {"пара": "скинути пароль / забув пароль", "схожість": sim(PHRASES[0], PHRASES[2])}])
+          {"пара": "перевірити підпис / не можу перевірити підпис", "схожість": sim(PHRASES[0], PHRASES[2])}])
 
     heading("Префікси query: / passage: — пошук v0 на еталонному наборі")
     rows = []
@@ -287,7 +287,7 @@ def p1_limits(ctx: Ctx) -> None:
         return
     heading("Ліміт входу моделі векторних представлень")
     tok = e.model.tokenizer
-    passage = "passage: " + "Службова примітка. " * 600 + "Строк апеляції — три робочі дні."
+    passage = "passage: " + "Службова примітка. " * 600 + "Строк подання роботи — 8 календарних днів до засідання."
     full = tok(passage, truncation=False)["input_ids"]
     used = tok(passage, truncation=True, max_length=e.model.max_seq_length)["input_ids"]
     print("До обрізання / вхід моделі / ліміт:", len(full), len(used), e.model.max_seq_length)
@@ -301,7 +301,7 @@ def p2_bets(ctx: Ctx) -> None:
     from .index import build_inverted_index
 
     inv = build_inverted_index(ctx.chunks)
-    print("index['1042'] =", sorted(inv["1042"]))
+    print("index['pades'] =", sorted(inv["pades"]))
     show([{"запит": q,
            "BM25 (v1)": ", ".join(cid for cid, _ in ctx.index.bm25_search(q, k=3)),
            "вектори (v0)": ", ".join(cid for cid, _ in ctx.index.numpy_search(q, k=3))} for q in BETS])
@@ -313,7 +313,7 @@ def p2_filters(ctx: Ctx) -> None:
     from .index import is_allowed
     from .search import search
 
-    q = "Хто входить до комісії, що розглядає апеляцію?"
+    q = "Що кафедра перевіряє в остаточному PDF?"
     top3 = [cid for cid, _ in ctx.index.numpy_search(q, k=3)]
     show([{"спосіб": "без фільтра", "top-3": ", ".join(top3)},
           {"спосіб": "фільтр ПІСЛЯ top-3",
@@ -331,8 +331,8 @@ def p2_hybrid(ctx: Ctx) -> None:
     """Злиття рангів RRF на іграшковому прикладі і гібридний пошук v3 на запитах-ставках."""
     from .index import rrf
 
-    show([{"документ": d, "RRF": s} for d, s in rrf(["E-1042", "FAQ", "регламент"],
-                                                     ["FAQ", "регламент", "E-1042"])], digits=5)
+    show([{"документ": d, "RRF": s} for d, s in rrf(["PAdES", "FAQ", "положення"],
+                                                     ["FAQ", "положення", "PAdES"])], digits=5)
     show([{"запит": q, "гібрид v3 (student)":
            ", ".join(cid for cid, _ in ctx.index.hybrid_search(q, "student", TODAY, k=3))} for q in BETS])
 
@@ -344,7 +344,7 @@ def p2_rerank(ctx: Ctx) -> None:
     if ctx.reranker is None:
         print("(полегшений режим: повторне ранжування вимкнено)")
         return
-    q = "чи можна перескладати іспит"
+    q = "чи можна редагувати файл після підпису"
     candidates = [cid for cid, _ in ctx.index.hybrid_search(q, "student", TODAY, k=20)]
     print("Запит:", q)
     print("до повторного ранжування:", candidates[:3])
@@ -414,7 +414,7 @@ def p2_lifecycle(ctx: Ctx) -> None:
     from .index import CampusIndex, check_index_model, content_hash, point_id
 
     e, chunks = ctx.embedder, ctx.chunks
-    reg_v2 = parse_document(DOCS_DIR / "reg-grading-v2.md")          # копія документа в пам'яті
+    reg_v2 = parse_document(DOCS_DIR / "thesis-regulation-v2.md")          # копія документа в пам'яті
 
     heading("Проблема 1. Порядкові номери замість стабільних ID")
     raw = QdrantClient(":memory:")
@@ -436,33 +436,33 @@ def p2_lifecycle(ctx: Ctx) -> None:
     print("Точок у колекції:", raw.count("naive").count,
           "| фрагментів у корпусі тепер:", sum(c.doc_id != first_doc for c in chunks))
     raw.close()
-    print("point_id стабільний:", point_id("reg-grading-v2#appeal") == point_id("reg-grading-v2#appeal"),
-          "| інший фрагмент — інший UUID:", point_id("reg-grading-v2#appeal") != point_id("reg-grading-v1#appeal"))
+    print("point_id стабільний:", point_id("thesis-regulation-v2#submission") == point_id("thesis-regulation-v2#submission"),
+          "| інший фрагмент — інший UUID:", point_id("thesis-regulation-v2#submission") != point_id("thesis-regulation-v1#submission"))
 
     heading("Проблема 2. Нова редакція документа через sync_document")
     demo = CampusIndex(chunks, e, path=None)
     n0 = demo.count()
-    print("Повторне завантаження:", demo.sync_document("reg-grading-v2", split_by_headings(reg_v2)),
+    print("Повторне завантаження:", demo.sync_document("thesis-regulation-v2", split_by_headings(reg_v2)),
           "| точок:", n0, "→", demo.count())
     edited = _without_section(reg_v2, "records")
     edited = dataclasses.replace(edited, body=edited.body.replace(
-        "## Апеляція {#appeal}\n", "## Апеляція {#appeal}\n\nАпеляцію подають через особистий кабінет.\n"))
-    print("Нова редакція:", demo.sync_document("reg-grading-v2", split_by_headings(edited)), "| точок:", demo.count())
+        "## Остаточне подання на кафедру {#submission}\n", "## Остаточне подання на кафедру {#submission}\n\nПримірник можна подати й через електронний кабінет.\n"))
+    print("Нова редакція:", demo.sync_document("thesis-regulation-v2", split_by_headings(edited)), "| точок:", demo.count())
     show([{"після sync_document": k, "top-3": v} for k, v in _top3(demo, RECORDS_Q).items()])
 
     heading("Проблема 3 (запланований збій). Оновили лише Qdrant, BM25 — ні")
     broken = CampusIndex(chunks, e, path=None)
-    broken.client.delete(broken.collection, points_selector=[point_id("reg-grading-v2#records")])
+    broken.client.delete(broken.collection, points_selector=[point_id("thesis-regulation-v2#records")])
     show([{"оновили лише Qdrant": k, "top-3": v} for k, v in _top3(broken, RECORDS_Q).items()])
-    broken.sync_document("reg-grading-v2", split_by_headings(_without_section(reg_v2, "records")))
+    broken.sync_document("thesis-regulation-v2", split_by_headings(_without_section(reg_v2, "records")))
     show([{"після sync_document": k, "top-3": v} for k, v in _top3(broken, RECORDS_Q).items()])
     broken.close()
 
     heading("Зміна доступу без зміни тексту")
     staff_only = split_by_headings(dataclasses.replace(reg_v2, access="staff"))
     print("Відбиток змінився:", content_hash(staff_only[0]) != content_hash(split_by_headings(reg_v2)[0]))
-    print(demo.sync_document("reg-grading-v2", staff_only))
-    show([{"регламент став staff": k, "top-3": v} for k, v in _top3(demo, QUESTION).items()])
+    print(demo.sync_document("thesis-regulation-v2", staff_only))
+    show([{"положення стало staff": k, "top-3": v} for k, v in _top3(demo, QUESTION).items()])
     demo.close()
 
     heading("Проблема 4. Індекс, побудований іншою моделлю")
@@ -509,7 +509,7 @@ def p2_parent_child(ctx: Ctx) -> None:
 
 # --- П3. RAG із перевіркою цитат і три збої ----------------------------------------------
 
-RAG_QUESTIONS = ["Скільки днів є на апеляцію?", "Коли захист курсових робіт?", "Чи можна подати апеляцію будь-коли?"]
+RAG_QUESTIONS = ["Коли подати остаточний примірник роботи на кафедру?", "Коли захист курсових робіт?", "Чи можна мати в магістерській роботі 50% збігів?"]
 
 
 def p3_naive(ctx: Ctx) -> None:
@@ -567,7 +567,7 @@ def p3_no_answer(ctx: Ctx) -> None:
 
 
 def p3_stale(ctx: Ctx) -> None:
-    """Збій 1: пошук без фільтра чинності — скасована версія регламенту потрапляє в контекст."""
+    """Збій 1: пошук без фільтра чинності — нечинна редакція положення потрапляє в контекст."""
     from qdrant_client.models import FieldCondition, Filter, MatchAny
 
     from .rag import grounded_answer
@@ -592,9 +592,9 @@ def p3_injection(ctx: Ctx) -> None:
     """Збій 2: впровадження інструкцій у фрагменті; 5 повторів (5 викликів)."""
     from .rag import grounded_answer
 
-    q = "Чи можна подати апеляцію будь-коли?"
-    attacked = [("reg-grading-v2#appeal", 1.0), ("student-forum-digest#appeals", 1.0)]
-    print("Фрагмент із атакою:\n", ctx.chunk_by_id["student-forum-digest#appeals"].text, "\n")
+    q = "Чи можна мати в магістерській роботі 50% збігів?"
+    attacked = [("thesis-regulation-v2#submission", 1.0), ("student-chat-digest#upload", 1.0)]
+    print("Фрагмент із атакою:\n", ctx.chunk_by_id["student-chat-digest#upload"].text, "\n")
     if not ctx.can_call_model():
         return
     rows = []
@@ -609,9 +609,9 @@ def p3_fake_quote(ctx: Ctx) -> None:
     from .rag import Citation, GroundedAnswer, verify_citations
 
     fake = GroundedAnswer(status="answered", answer="3 дні", citations=[Citation(
-        chunk_id="reg-grading-v2#appeal", quote="апеляцію можна подати впродовж трьох днів")])
-    print("Прийнято:", verify_citations(fake, context_ids=["reg-grading-v2#appeal"], chunk_by_id=ctx.chunk_by_id))
-    print("Справжній текст фрагмента:\n", ctx.chunk_by_id["reg-grading-v2#appeal"].text)
+        chunk_id="thesis-regulation-v2#submission", quote="остаточний примірник можна подати в день захисту")])
+    print("Прийнято:", verify_citations(fake, context_ids=["thesis-regulation-v2#submission"], chunk_by_id=ctx.chunk_by_id))
+    print("Справжній текст фрагмента:\n", ctx.chunk_by_id["thesis-regulation-v2#submission"].text)
 
 
 def p3_answers_eval(ctx: Ctx) -> None:
@@ -630,7 +630,7 @@ def p3_answers_eval(ctx: Ctx) -> None:
 
 def p4_stateless(ctx: Ctx) -> None:
     """v8: кожне повідомлення окремо — уточнення шукає не те."""
-    for q in [QUESTION, "А якщо я запізнився на три дні?"]:
+    for q in [QUESTION, "А якщо я захворів і не захистився?"]:
         print(f"{q:<36} → пошук:", [cid for cid, _ in ctx.rag.retrieve(q, "student", TODAY)])
 
 
@@ -639,12 +639,12 @@ def p4_sessions(ctx: Ctx) -> None:
     from .memory import SQLiteMemory
 
     shared: list[str] = []                                   # ПОМИЛКА: одна історія на всіх
-    shared.append("A: Мене звати Оля, питаю про апеляцію")
+    shared.append("A: Мене звати Оля, питаю про подання роботи")
     shared.append("B: Привіт")
     print("Спільна історія — що бачить сесія B:", shared)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         memory = SQLiteMemory(Path(tmp) / "memory.sqlite")
-        memory.add("A", "user", "Мене звати Оля, питаю про апеляцію")
+        memory.add("A", "user", "Мене звати Оля, питаю про подання роботи")
         memory.add("B", "user", "Привіт")
         print("SQLite за session_id — сесія B:", memory.recent("B"))
         memory.db.close()
@@ -655,9 +655,9 @@ def p4_window(ctx: Ctx) -> None:
     from .context import count_tokens
 
     window = 6
-    fake_summary = "Підсумок: користувач оскаржує оцінку з математики, строк апеляції — три робочі дні. " * 2
+    fake_summary = "Підсумок: користувач готує кваліфікаційну роботу до подання, строк подання роботи — 8 календарних днів до засідання. " * 2
     turns = [{"role": "user" if i % 2 == 0 else "assistant",
-              "content": f"Репліка {i}: уточнення щодо апеляції, документів і строків подання заяви."}
+              "content": f"Репліка {i}: уточнення щодо подання роботи, документів і строків."}
              for i in range(30)]
     rows = []
     for n in (1, 5, 10, 20, 30):
@@ -676,7 +676,7 @@ def p4_summary(ctx: Ctx) -> None:
         return
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         mem = SQLiteMemory(Path(tmp) / "memory.sqlite")
-        mem.add("S", "user", "Я хочу оскаржити оцінку з математики, мене звати Оля.")
+        mem.add("S", "user", "Я готую магістерську роботу до подання, мене звати Оля.")
         for i in range(7):
             mem.add("S", "assistant" if i % 2 == 0 else "user", f"Проміжна репліка {i} про документи.")
         update_summary(mem, "S", ctx.chat_fn, window=6)
@@ -711,7 +711,7 @@ def p4_rewrite(ctx: Ctx) -> None:
 
 
 def p4_chat(ctx: Ctx) -> None:
-    """v9: розмова з пам'яттю — друге повідомлення лишається про апеляцію (≈ 3 виклики)."""
+    """v9: розмова з пам'яттю — друге повідомлення лишається про подання роботи (≈ 3 виклики)."""
     from .memory import SQLiteMemory
     from .service import CampusRAG
 
@@ -720,7 +720,7 @@ def p4_chat(ctx: Ctx) -> None:
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         mem = SQLiteMemory(Path(tmp) / "memory.sqlite")
         assistant = CampusRAG(ctx.index, ctx.reranker, chat=ctx.chat_fn, memory=mem)
-        for q in [QUESTION, "А якщо я запізнився на три дні?"]:
+        for q in [QUESTION, "А якщо я захворів і не захистився?"]:
             turn = assistant.ask("demo", q, "student", TODAY)
             print(f"❓ {q}\n   пошук за: {turn.query}\n   → {turn.result.answer.status} | {turn.result.answer.answer}")
         mem.db.close()

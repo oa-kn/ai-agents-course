@@ -14,7 +14,7 @@ HEADING = re.compile(r"^## (.+?)\s*\{#([a-z0-9-]+)\}\s*$", re.M)
 
 
 class Heading(str):
-    """Заголовок розділу, що пам'ятає свою стабільну адресу з розмітки `{#appeal}`."""
+    """Заголовок розділу, що пам'ятає свою стабільну адресу з розмітки `{#submission}`."""
 
     anchor: str
 
@@ -58,7 +58,7 @@ class Document:
 
 @dataclass
 class Chunk:
-    chunk_id: str      # "reg-grading-v2#appeal"
+    chunk_id: str      # "thesis-regulation-v2#submission"
     doc_id: str
     title: str
     heading: str

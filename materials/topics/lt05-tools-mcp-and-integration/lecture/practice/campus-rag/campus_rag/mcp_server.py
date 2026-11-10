@@ -34,8 +34,8 @@ def build_server(searcher: rules.RulesSearch, role: str) -> MCPServer:
         top_k: Annotated[int, Field(ge=1, le=5, description="Скільки фрагментів повернути")] = 3,
     ) -> list[rules.Fragment]:
         """Шукає фрагменти чинних правил навчання в довіднику «Кампус».
-        Використовуй для питань про строки, оцінювання, апеляції, перескладання.
-        Не використовуй для статусу конкретного звернення."""
+        Використовуй для питань про кваліфікаційні роботи: строки, перевірку на текстові збіги,
+        подання, допуск і захист. Не використовуй для статусу конкретного звернення."""
         log.info("search_rules query_len=%d top_k=%d role=%s", len(query), top_k, role)
         try:
             return searcher.search(query, top_k=top_k, role=role)      # роль — з налаштувань запуску

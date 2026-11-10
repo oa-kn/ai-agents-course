@@ -9,25 +9,25 @@
 POST {{base}}/demo/filter-order
 Content-Type: application/json; charset=utf-8
 
-{"query": "Хто входить до комісії, що розглядає апеляцію?", "role": "student"}
+{"query": "Що кафедра перевіряє в остаточному PDF?", "role": "student"}
 
 ### 2. Пошук v4 (гібрид + повторне ранжування), роль student
 POST {{base}}/search
 Content-Type: application/json; charset=utf-8
 
-{"query": "Скільки днів є на апеляцію?", "role": "student", "version": "v4"}
+{"query": "Коли подати остаточний примірник роботи на кафедру?", "role": "student", "version": "v4"}
 
-### 3. Той самий запит без фільтрів (v0) — бачимо скасовану версію регламенту
+### 3. Той самий запит без фільтрів (v0) — бачимо нечинну редакцію положення
 POST {{base}}/search
 Content-Type: application/json; charset=utf-8
 
-{"query": "Скільки днів є на апеляцію?", "role": "student", "version": "v0"}
+{"query": "Коли подати остаточний примірник роботи на кафедру?", "role": "student", "version": "v0"}
 
 ### 4. BM25 (v1) на коді помилки
 POST {{base}}/search
 Content-Type: application/json; charset=utf-8
 
-{"query": "E-1042", "version": "v1"}
+{"query": "PAdES", "version": "v1"}
 
 ### 5. Метрики v0–v4 на еталонному наборі (1–4 хв)
 # Надішліть заздалегідь, поки обговорюєте прогноз: рахується 1–4 хв.
@@ -38,4 +38,4 @@ GET {{base}}/demo/metrics
 POST {{base}}/demo/index-sync
 Content-Type: application/json; charset=utf-8
 
-{"doc_id": "reg-grading-v2", "remove_section": "records", "query": "Скільки зберігаються письмові роботи?"}
+{"doc_id": "thesis-regulation-v2", "remove_section": "records", "query": "Куди заносять тему й оцінку роботи?"}

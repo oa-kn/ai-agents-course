@@ -5,11 +5,11 @@ from campus_rag.text import bag_of_words, cosine, words
 
 
 def test_words_split_error_code():
-    assert words("Помилка E-1042") == ["помилка", "e", "1042"]
+    assert words("Формат PDF/A") == ["формат", "pdf", "a"]
 
 
 def test_bag_of_words_misses_paraphrase():
-    a, b = bag_of_words(["Як скинути пароль?", "Не можу увійти в Moodle"])
+    a, b = bag_of_words(["Як перевірити підпис?", "Чи дійсний мій КЕП?"])
     assert cosine(a, b) == 0
 
 

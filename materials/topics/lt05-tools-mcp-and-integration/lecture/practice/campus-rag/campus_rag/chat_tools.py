@@ -328,7 +328,7 @@ def _retry_demo(operation, session, tracer):
     if naive:
         code, second = attempt("store.retry", body, uuid4().hex)
         return f"HTTP 504 → {code} · мої звернення: {', '.join(second.get('мої звернення', []))}"
-    changed = body.model_copy(update={"text": "Прошу дозволити перескладання іспиту з фізики"})
+    changed = body.model_copy(update={"text": "Прошу відкрити повторне завантаження роботи в Moodle: стався технічний збій"})
     code, second = attempt("store.retry", changed, key)
     return f"HTTP 201 → {code} · {second.get('error') or second['outcome']}"
 

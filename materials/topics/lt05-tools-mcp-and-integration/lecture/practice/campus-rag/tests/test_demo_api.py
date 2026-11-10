@@ -7,19 +7,19 @@ from fastapi.testclient import TestClient
 
 from campus_rag import api
 
-QUOTE = "Апеляцію подають протягом трьох робочих днів після оприлюднення оцінки."
+QUOTE = "Здобувач здає на кафедру паперовий та електронний примірники роботи не пізніше ніж за 8 календарних днів до засідання екзаменаційної комісії."
 
 
 def fake_chat(messages):
     prompt = messages[-1]["content"]
     if prompt.startswith("Перепиши"):
-        return "Що робити, якщо я пропустив строк апеляції на три дні?"
+        return "Що робити, якщо я не встиг подати роботу вчасно?"
     if prompt.startswith("Стисни"):
-        return "Користувач питає про строк апеляції."
+        return "Користувач питає про строк подання роботи."
     if "Поверни ЛИШЕ JSON" in prompt:
-        if "[reg-grading-v2#appeal]" in prompt:
+        if "[thesis-regulation-v2#submission]" in prompt:
             return json.dumps({"status": "answered", "answer": "Три робочі дні.",
-                               "citations": [{"chunk_id": "reg-grading-v2#appeal", "quote": QUOTE}]},
+                               "citations": [{"chunk_id": "thesis-regulation-v2#submission", "quote": QUOTE}]},
                               ensure_ascii=False)
         return json.dumps({"status": "no_answer", "answer": "У довіднику немає відповіді", "citations": []},
                           ensure_ascii=False)
@@ -54,9 +54,9 @@ def test_similarity_sorted(client):
 
 def test_search_versions_and_access(client):
     for version in ["v0", "v1", "v2", "v3", "v4"]:
-        r = client.post("/search", json={"query": "Скільки днів є на апеляцію?", "version": version})
+        r = client.post("/search", json={"query": "Коли подати остаточний примірник роботи на кафедру?", "version": version})
         assert r.status_code == 200 and len(r.json()["фрагменти"]) == 3
-    student = client.post("/search", json={"query": "комісія апеляції", "role": "student", "version": "v2"}).json()
+    student = client.post("/search", json={"query": "протокол засідання кафедри", "role": "student", "version": "v2"}).json()
     assert all(f["доступ"] == "public" for f in student["фрагменти"])
 
 
@@ -75,16 +75,16 @@ def test_metrics(client):
 def test_index_sync_does_not_touch_service_index(client):
     before = api._state["index"].count()
     body = client.post("/demo/index-sync", json={}).json()
-    assert "reg-grading-v2#records" in body["2. оновили лише Qdrant (збій)"]["BM25"]   # BM25 досі бачить розділ
-    assert body["sync_document прибрав з обох індексів"] == ["reg-grading-v2#records"]
+    assert "thesis-regulation-v2#records" in body["2. оновили лише Qdrant (збій)"]["BM25"]   # BM25 досі бачить розділ
+    assert body["sync_document прибрав з обох індексів"] == ["thesis-regulation-v2#records"]
     fixed = " ".join(body["3. після sync_document"].values())
-    assert "reg-grading-v2#records" not in fixed
+    assert "thesis-regulation-v2#records" not in fixed
     assert api._state["index"].count() == before
 
 
 def test_answer_versions(client):
-    v6 = client.post("/answer", json={"question": "Скільки днів є на апеляцію?"}).json()
-    assert v6["статус"] == "answered" and v6["цитати"][0]["chunk_id"] == "reg-grading-v2#appeal"
+    v6 = client.post("/answer", json={"question": "Коли подати остаточний примірник роботи на кафедру?"}).json()
+    assert v6["статус"] == "answered" and v6["цитати"][0]["chunk_id"] == "thesis-regulation-v2#submission"
     v5 = client.post("/answer", json={"version": "v5"}).json()
     assert v5["відповідь (вільний текст)"] == "Три робочі дні."
     stale = client.post("/answer", json={"validity_filter": False}).json()
@@ -98,10 +98,10 @@ def test_verify_citation(client):
 
 
 def test_sessions_and_rewrite(client):
-    client.post("/ask", json={"session_id": "t1", "question": "Скільки днів є на апеляцію?"})
+    client.post("/ask", json={"session_id": "t1", "question": "Коли подати остаточний примірник роботи на кафедру?"})
     hist = client.get("/sessions/t1").json()
     assert hist["повідомлень"] == 2 and hist["повідомлення"][0]["role"] == "user"
-    r = client.post("/rewrite", json={"session_id": "t1", "question": "А якщо я запізнився на три дні?"}).json()
+    r = client.post("/rewrite", json={"session_id": "t1", "question": "А якщо я захворів і не захистився?"}).json()
     assert r["переписаний запит"].startswith("Що робити") and r["викликів моделі"] == 1
     assert client.get("/sessions/t1").json()["повідомлень"] == 2        # /rewrite пам'ять не змінює
     empty = client.post("/rewrite", json={"session_id": "new", "question": "А якщо?"}).json()
@@ -131,9 +131,9 @@ def test_documents_show_what_role_sees(client):
     staff = client.get("/documents", params={"role": "staff"}).json()
     assert staff["доступних документів"] > student["доступних документів"]
     states = {d["doc_id"]: d["для цієї ролі"] for d in student["документи"]}
-    assert states["reg-grading-v2"] == "доступний" and states["reg-grading-v1"].startswith("нечинний")
-    doc = client.get("/documents/reg-grading-v2").json()
-    assert any(r["chunk_id"] == "reg-grading-v2#appeal" for r in doc["розділи"])
+    assert states["thesis-regulation-v2"] == "доступний" and states["thesis-regulation-v1"].startswith("нечинний")
+    doc = client.get("/documents/thesis-regulation-v2").json()
+    assert any(r["chunk_id"] == "thesis-regulation-v2#submission" for r in doc["розділи"])
     assert client.get("/documents/nope").status_code == 404
 
 
@@ -144,11 +144,11 @@ def test_questions_list(client):
 
 
 def test_ask_trace_matches_ask(client):
-    plain = client.post("/ask", json={"session_id": "p", "question": "Скільки днів є на апеляцію?"}).json()
-    traced = client.post("/ask/trace", json={"session_id": "t", "question": "Скільки днів є на апеляцію?"}).json()
+    plain = client.post("/ask", json={"session_id": "p", "question": "Коли подати остаточний примірник роботи на кафедру?"}).json()
+    traced = client.post("/ask/trace", json={"session_id": "t", "question": "Коли подати остаточний примірник роботи на кафедру?"}).json()
     assert traced["відповідь"] == plain
     assert traced["слід"]["що сервіс пам'ятав до питання"] == [] and traced["слід"]["переписано"] is False
-    follow = client.post("/ask/trace", json={"session_id": "t", "question": "А якщо я запізнився на три дні?"}).json()
+    follow = client.post("/ask/trace", json={"session_id": "t", "question": "А якщо я захворів і не захистився?"}).json()
     assert len(follow["слід"]["що сервіс пам'ятав до питання"]) == 2 and follow["слід"]["переписано"] is True
     assert follow["слід"]["викликів моделі"] == 2 and follow["слід"]["контекст для моделі"]
     assert client.post("/ask/trace", json={}, headers={"X-Demo-Role": "admin"}).status_code == 403

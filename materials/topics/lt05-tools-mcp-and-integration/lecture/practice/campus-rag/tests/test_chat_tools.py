@@ -65,11 +65,11 @@ def test_manual_replay_and_retry_use_real_handlers(client):
 
 
 def test_direct_exchange_has_every_stage_and_matches_tools_chat(client):
-    r = turn(client, "Скільки днів є на апеляцію?")
+    r = turn(client, "Коли подати остаточний примірник роботи на кафедру?")
     assert stages(r) == ["request", "tools.describe", "model.propose", "tool.check", "tool.search_rules",
                          "tool.result", "model.answer", "memory.save", "final"]
     assert r["status"] == "answered" and r["model_calls"] == 2 and r["pipeline"] == "v10"
-    same = client.post("/tools/chat", json={"question": "Скільки днів є на апеляцію?",
+    same = client.post("/tools/chat", json={"question": "Коли подати остаточний примірник роботи на кафедру?",
                                             "tools": ["search_rules", "get_request_status", "create_request"]}).json()
     by_stage = {e["stage"]: e for e in r["trace"]}
     assert by_stage["model.propose"]["output"]["function_call"][0]["name"] == \
@@ -89,13 +89,13 @@ def test_foreign_request_is_stopped_at_the_right_level(client):
 
 
 def test_stop_after_proposal_executes_nothing(client):
-    r = turn(client, "Скільки днів є на апеляцію?", {"faults": ["stop_after_proposal"]})
+    r = turn(client, "Коли подати остаточний примірник роботи на кафедру?", {"faults": ["stop_after_proposal"]})
     assert r["status"] == "proposal" and r["model_calls"] == 1
     assert "tool.check" not in stages(r) and "tool.search_rules" not in stages(r)
 
 
 def test_create_is_pending_then_confirm_twice_is_one_request(client):
-    r = turn(client, "Подай звернення про перескладання іспиту")
+    r = turn(client, "Подай звернення про повторне завантаження роботи на перевірку")
     assert r["status"] == "pending" and "action.pending" in stages(r)
     action = r["answer"]["actions"][0]
     assert client.get("/requests").json()["кількість"] == 1                  # пропозиція нічого не створила
@@ -112,7 +112,7 @@ def test_create_is_pending_then_confirm_twice_is_one_request(client):
 
 
 def test_reject_expired_changed_and_lost_response(client):
-    action = turn(client, "Подай звернення про перескладання іспиту")["answer"]["actions"][0]
+    action = turn(client, "Подай звернення про повторне завантаження роботи на перевірку")["answer"]["actions"][0]
     url, fp = f"/chat/actions/{action['action_id']}", action["fingerprint"]
     changed = client.post(url, json={"decision": "confirm", "fingerprint": fp, "faults": ["changed_arguments"]}).json()
     expired = client.post(url, json={"decision": "confirm", "fingerprint": fp, "faults": ["confirm_expired"]}).json()
@@ -122,7 +122,7 @@ def test_reject_expired_changed_and_lost_response(client):
     assert lost["status"] == "created" and lost["my_requests"] == ["R-004207", "R-004230"]
     store = [e for e in lost["trace"] if e["stage"].startswith("store.")]
     assert [(e["stage"], e["kind"]) for e in store] == [("store.attempt", "warning"), ("store.retry", "decision")]
-    other = turn(client, "Подай звернення про перескладання іспиту")["answer"]["actions"][0]
+    other = turn(client, "Подай звернення про повторне завантаження роботи на перевірку")["answer"]["actions"][0]
     rejected = client.post(f"/chat/actions/{other['action_id']}", json={"decision": "reject"}).json()
     assert rejected["status"] == "rejected" and rejected["my_requests"] == ["R-004207", "R-004230"]
 
@@ -137,29 +137,29 @@ def test_store_down_during_status_read_is_honest_and_does_not_leak(client):
 
 
 def test_mcp_path_on_stub_server(client):
-    r = turn(client, "Скільки днів є на апеляцію?", {"tool_source": "mcp"})
+    r = turn(client, "Коли подати остаточний примірник роботи на кафедру?", {"tool_source": "mcp"})
     assert stages(r) == ["request", "mcp.start", "mcp.list", "model.propose", "mcp.check", "mcp.call",
                          "tool.result", "model.answer", "memory.save", "final"]
     assert r["pipeline"] == "v10-mcp" and r["model_calls"] == 2 and r["status"] == "answered"
     listed = next(e for e in r["trace"] if e["stage"] == "mcp.list")["output"]
     assert listed["shown_to_model"] == ["search_rules"]
     call = next(e for e in r["trace"] if e["stage"] == "mcp.call")["output"]
-    direct = client.post("/mcp/compare", json={"query": "строк апеляції"}).json()["прямий виклик"]
+    direct = client.post("/mcp/compare", json={"query": "строк подання роботи"}).json()["прямий виклик"]
     assert call["is_error"] is False and call["chunk_id"] == direct
 
 
 def test_missing_mcp_server_and_missing_key_are_cards_not_500(client):
-    r = turn(client, "Скільки днів є на апеляцію?", {"tool_source": "mcp", "faults": ["mcp_missing_server"]})
+    r = turn(client, "Коли подати остаточний примірник роботи на кафедру?", {"tool_source": "mcp", "faults": ["mcp_missing_server"]})
     assert r["status"] == "error" and r["model_calls"] == 0
     assert next(e for e in r["trace"] if e["stage"] == "mcp.start")["kind"] == "fail"
 
     def no_key(*_):
         raise MissingAPIKeyError("Немає OPENAI_API_KEY у файлі .env")
     api._state["tool_chat"] = no_key
-    r = turn(client, "Скільки днів є на апеляцію?")
+    r = turn(client, "Коли подати остаточний примірник роботи на кафедру?")
     assert r["status"] == "error" and "Немає OPENAI_API_KEY" in r["reason"]
     assert next(e for e in r["trace"] if e["stage"] == "model.propose")["kind"] == "fail"
-    assert client.post("/tools/chat", json={"question": "Скільки днів?"}).status_code == 503
+    assert client.post("/tools/chat", json={"question": "Коли подати роботу?"}).status_code == 503
 
 
 def test_v9_ignores_theme5_faults(client):

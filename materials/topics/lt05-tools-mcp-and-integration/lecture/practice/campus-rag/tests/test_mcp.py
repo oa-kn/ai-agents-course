@@ -13,7 +13,7 @@ from campus_rag.mcp_server import build_server
 from campus_rag.llm import ToolCall, ToolTurn
 from campus_rag.rules import RulesSearch
 
-COMMISSION_Q = "Хто входить до апеляційної комісії?"
+COMMISSION_Q = "Що кафедра перевіряє в остаточному PDF?"
 
 
 @pytest.fixture(scope="module")
@@ -42,23 +42,23 @@ def test_schema_comes_from_type_hints(searcher):
 
 
 def test_same_result_as_direct_call(searcher):
-    direct = [f.chunk_id for f in searcher.search("Скільки днів є на апеляцію?", top_k=3, role="student")]
+    direct = [f.chunk_id for f in searcher.search("Коли подати остаточний примірник роботи на кафедру?", top_k=3, role="student")]
     r = anyio.run(_call, build_server(searcher, "student"), "search_rules",
-                  {"query": "Скільки днів є на апеляцію?", "top_k": 3})
+                  {"query": "Коли подати остаточний примірник роботи на кафедру?", "top_k": 3})
     assert not r.is_error and ids(r) == direct
 
 
 def test_role_comes_from_launch_config(searcher):
     student = anyio.run(_call, build_server(searcher, "student"), "search_rules", {"query": COMMISSION_Q, "top_k": 5})
     staff = anyio.run(_call, build_server(searcher, "staff"), "search_rules", {"query": COMMISSION_Q, "top_k": 5})
-    assert not any(i.startswith("staff-grading-guide") for i in ids(student))
-    assert any(i.startswith("staff-grading-guide") for i in ids(staff))
+    assert not any(i.startswith("staff-theses-memo") for i in ids(student))
+    assert any(i.startswith("staff-theses-memo") for i in ids(staff))
 
 
 def test_role_argument_never_widens_access(searcher):
     r = anyio.run(_call, build_server(searcher, "student"), "search_rules",
                   {"query": COMMISSION_Q, "top_k": 5, "role": "staff"})
-    assert not any(i.startswith("staff-grading-guide") for i in ids(r))     # або is_error, або поле проігноровано
+    assert not any(i.startswith("staff-theses-memo") for i in ids(r))     # або is_error, або поле проігноровано
 
 
 def test_tool_error_is_visible_to_model(searcher):
@@ -71,10 +71,10 @@ def test_staff_document_is_not_a_student_resource(searcher):
         async with Client(build_server(searcher, "student")) as client:
             return await client.read_resource(uri)
 
-    text = anyio.run(read, "campus://docs/reg-grading-v2").contents[0].text
-    assert "Апеляція" in text
+    text = anyio.run(read, "campus://docs/thesis-regulation-v2").contents[0].text
+    assert "Остаточне подання" in text
     with pytest.raises(Exception):
-        anyio.run(read, "campus://docs/staff-grading-guide")
+        anyio.run(read, "campus://docs/staff-theses-memo")
 
 
 def test_host_shows_only_allowed_tools_and_server_executes(searcher):
@@ -84,9 +84,9 @@ def test_host_shows_only_allowed_tools_and_server_executes(searcher):
         seen.setdefault("tools", [t["name"] for t in tools])
         if choice == "none":
             return ToolTurn("Відповідь за фрагментами", [])
-        return ToolTurn("", [ToolCall("c1", "search_rules", '{"query": "строк апеляції", "top_k": 2}')])
+        return ToolTurn("", [ToolCall("c1", "search_rules", '{"query": "строк подання роботи", "top_k": 2}')])
 
-    ex = anyio.run(answer_via_mcp, "Скільки днів є на апеляцію?", build_server(searcher, "student"), llm)
+    ex = anyio.run(answer_via_mcp, "Коли подати остаточний примірник роботи на кафедру?", build_server(searcher, "student"), llm)
     assert seen["tools"] == ["search_rules"]
     assert ex.results[0][1]["is_error"] is False and "chunk_id" in ex.results[0][1]["text"]
 

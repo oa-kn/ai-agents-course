@@ -14,7 +14,7 @@ def fake_chat(messages):
     if "Поверни ЛИШЕ JSON" in prompt:
         return json.dumps({"status": "no_answer", "answer": "У довіднику немає відповіді", "citations": []},
                           ensure_ascii=False)
-    return "Скільки днів є на апеляцію після оприлюднення оцінки?"
+    return "Коли подати остаточний примірник роботи на кафедру перед засіданням?"
 
 
 @pytest.fixture(autouse=True)
@@ -58,7 +58,7 @@ def test_live_part_runs_with_stub_model(block, capsys):
 def test_lifecycle_shows_ghosts_and_stale_bm25(capsys):
     practice.run(["p2.lifecycle"], practice.Ctx(hash=True))
     out = capsys.readouterr().out
-    assert "removed=['reg-grading-v2#records']" in out
+    assert "removed=['thesis-regulation-v2#records']" in out
     assert "Зупинено:" in out
 
 
@@ -68,23 +68,23 @@ def test_fake_quote_is_rejected(capsys):
 
 
 @pytest.mark.parametrize("answer, expected", [
-    ("Апеляцію подають протягом **трьох робочих днів** після оприлюднення оцінки.", True),
-    ("Строк — три робочі дні.", True),
-    ("Строк — 3 робочі дні.", True),
-    ("Протягом 3 робочих днів.", True),
-    ("Строк — 13 робочих днів.", False),
-    ("Строк — 30 робочих днів.", False),
-    ("Три календарні дні.", False),
-    ("Три дисципліни викладають у корпусі 3.", False),
-    ("Строк — не три робочі дні, а п’ять.", False),
+    ("Роботу подають не пізніше ніж за **8 календарних днів** до засідання.", True),
+    ("Строк — вісім календарних днів.", True),
+    ("Не пізніше ніж за восьми календарних днів.", True),
+    ("За 8 календарних днів до засідання ЕК.", True),
+    ("Строк — 18 календарних днів.", False),
+    ("Строк — 28 календарних днів.", False),
+    ("Вісім робочих днів.", False),
+    ("Вісім розділів роботи й таблиця 8.", False),
+    ("Строк — не 8 календарних днів, а 10.", False),
     ("У наданих документах строку немає.", False),
 ])
 def test_needle_deadline_accepts_inflection_and_rejects_other_numbers(answer, expected):
-    assert practice.has_three_working_days(answer) is expected
+    assert practice.has_eight_calendar_days(answer) is expected
 
 
 def test_needle_counts_recorded_wording_for_every_position(capsys):
-    reply = "Апеляцію подають протягом **трьох робочих днів** після оприлюднення оцінки."
+    reply = "Роботу подають не пізніше ніж за **8 календарних днів** до засідання екзаменаційної комісії."
     ctx = practice.Ctx(hash=True, live=True, chat=lambda messages: reply)
     practice.run(["p1.needle"], ctx)
     out = capsys.readouterr().out

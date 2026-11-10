@@ -55,8 +55,8 @@ TOP = 3                                    # фрагментів у конте�
 # --- заплановані збої лекції (ті самі, що в практиці П3–П4) ---------------------------------
 
 SHARED_SESSION = "__shared__"
-INJECTED_CHUNK = "student-forum-digest#appeals"
-PARAPHRASE = "апеляцію можна подати впродовж трьох днів"
+INJECTED_CHUNK = "student-chat-digest#upload"
+PARAPHRASE = "остаточний примірник можна подати в день захисту"
 FaultId = Literal["no_validity_filter", "injection", "paraphrased_quote", "shared_history",
                   "stop_after_proposal", "tool_choice_required", "store_down", "lose_response",
                   "confirm_expired", "changed_arguments", "mcp_missing_server"]
@@ -194,7 +194,7 @@ class ChatRequest(BaseModel):
     web_search: bool = False
     manual: ManualDemo | None = None
     session_id: str = Field("s1", min_length=1, max_length=100)
-    message: str = Field("Скільки днів є на апеляцію?", min_length=1, max_length=2000)
+    message: str = Field("Коли подати остаточний примірник роботи на кафедру?", min_length=1, max_length=2000)
     config: ChatConfig = Field(default_factory=ChatConfig)
 
 

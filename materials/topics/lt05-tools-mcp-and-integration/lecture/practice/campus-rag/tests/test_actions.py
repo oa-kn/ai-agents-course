@@ -10,7 +10,7 @@ from campus_rag.requests_store import Network, RequestsAdapter, RequestsStore
 from campus_rag.tools import Session
 
 STUDENT = Session("S-1077")
-ARGS = {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+ARGS = {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}
 
 
 @pytest.fixture
@@ -49,8 +49,8 @@ def test_reject_then_confirm_then_double_click(env):
 
 def test_changed_arguments_and_expiry(env):
     store, _, adapter, pending = env
-    a = propose(pending, {"topic": "appeal", "text": "Оцінка за модуль 2, математичний аналіз"})
-    b = propose(pending, {"topic": "appeal", "text": "Оцінка за модуль 3, математичний аналіз"})
+    a = propose(pending, {"topic": "topic_change", "text": "Нова тема: «Агентні системи для довідки університету»"})
+    b = propose(pending, {"topic": "topic_change", "text": "Нова тема: «Пошук у нормативних документах університету»"})
     assert execute_confirmed(b.action_id, a.fingerprint, STUDENT, pending, adapter).error == "arguments_changed"
     base = pending.clock()
     pending.clock = lambda: base + timedelta(minutes=11)
@@ -100,8 +100,8 @@ def test_reject_during_confirmed_write_cannot_report_cancellation(env):
 def test_lost_response_naive_retry_duplicates(env):
     store, network, adapter, pending = env
     network.fail("lose_response")
-    assert adapter.create("S-1077", "retake", ARGS["text"], pending.new_key()).outcome == "unknown"
-    assert adapter.create("S-1077", "retake", ARGS["text"], pending.new_key()).outcome == "ok"
+    assert adapter.create("S-1077", "recheck", ARGS["text"], pending.new_key()).outcome == "unknown"
+    assert adapter.create("S-1077", "recheck", ARGS["text"], pending.new_key()).outcome == "ok"
     assert store.count("S-1077") == 3                            # дублікат
 
 
@@ -118,7 +118,7 @@ def test_same_key_other_arguments_is_conflict(env):
     store, _, adapter, pending = env
     a = propose(pending)
     execute_confirmed(a.action_id, a.fingerprint, STUDENT, pending, adapter)
-    r = adapter.create("S-1077", "retake", ARGS["text"] + "!", a.idempotency_key)
+    r = adapter.create("S-1077", "recheck", ARGS["text"] + "!", a.idempotency_key)
     assert r.error == "idempotency_key_conflict"
     b = propose(pending)                                          # новий намір — новий ключ
     assert execute_confirmed(b.action_id, b.fingerprint, STUDENT, pending, adapter).data["replayed"] is False
@@ -163,7 +163,7 @@ def test_store_is_usable_from_other_threads():
     from campus_rag.requests_store import RequestsStore
 
     store, out = RequestsStore(), []
-    t = threading.Thread(target=lambda: out.append(store.create("S-1077", "retake", "Прошу перескладання", "k-1")))
+    t = threading.Thread(target=lambda: out.append(store.create("S-1077", "recheck", "Прошу повторне завантаження", "k-1")))
     t.start()
     t.join()
     assert out == [("R-004230", False)] and store.find("R-004230")["student_id"] == "S-1077"

@@ -169,7 +169,7 @@ class ToolCallBody(BaseModel):
     arguments: dict[str, Any] | str = Field(
         description="Аргументи так, як їх повертає модель: об'єкт або рядок JSON (рядок дозволяє показати "
                     "неправильний JSON)",
-        examples=[{"query": "строк апеляції", "top_k": 3}])
+        examples=[{"query": "строк подання роботи", "top_k": 3}])
 
 
 @router.post("/tools/{name}/call", tags=[T1],
@@ -186,7 +186,7 @@ def tools_call(body: ToolCallBody, name: str = Path(examples=["search_rules"]), 
 
 
 class ChatBody(BaseModel):
-    question: str = Field(examples=["Скільки днів є на апеляцію?"])
+    question: str = Field(examples=["Коли подати остаточний примірник роботи на кафедру?"])
     tools: list[Literal["search_rules", "get_request_status", "create_request"]] = Field(
         default_factory=lambda: list(TOOLS_READ), description="Які інструменти показати моделі в цьому виклику")
     tool_choice: Literal["auto", "required", "none"] = "auto"
@@ -271,7 +271,7 @@ def mcp_server(role: str = Query("student", pattern="^(student|staff)$", descrip
 
 
 class McpCallBody(BaseModel):
-    arguments: dict[str, Any] = Field(examples=[{"query": "Скільки днів є на апеляцію?", "top_k": 3}])
+    arguments: dict[str, Any] = Field(examples=[{"query": "Коли подати остаточний примірник роботи на кафедру?", "top_k": 3}])
     role: Literal["student", "staff"] = "student"
 
 
@@ -292,7 +292,7 @@ def mcp_call(body: McpCallBody, name: str = Path(examples=["search_rules"])) -> 
 
 
 class CompareBody(BaseModel):
-    query: str = Field("Скільки днів є на апеляцію?", examples=["Хто входить до апеляційної комісії?"])
+    query: str = Field("Коли подати остаточний примірник роботи на кафедру?", examples=["Що кафедра перевіряє в остаточному PDF?"])
     role: Literal["student", "staff"] = "student"
     top_k: int = Field(3, ge=1, le=5)
 
@@ -311,7 +311,7 @@ def mcp_compare(body: CompareBody) -> dict:
 
 
 @router.get("/mcp/resources/{doc_id}", tags=[T2], summary="Resource сервера: campus://docs/{doc_id}")
-def mcp_resource(doc_id: str = Path(examples=["retake-rule"]), role: str = Query("student", pattern="^(student|staff)$", description="Роль, з якою host запускає сервер")) -> dict:
+def mcp_resource(doc_id: str = Path(examples=["repeat-defense"]), role: str = Query("student", pattern="^(student|staff)$", description="Роль, з якою host запускає сервер")) -> dict:
     from .mcp_client import read_or_error
     uri = f"campus://docs/{doc_id}"
     try:
@@ -324,7 +324,7 @@ def mcp_resource(doc_id: str = Path(examples=["retake-rule"]), role: str = Query
 
 
 class PromptBody(BaseModel):
-    topic: str = Field("перескладання", examples=["апеляція"])
+    topic: str = Field("повторне завантаження на перевірку", examples=["зміна теми кваліфікаційної роботи"])
 
 
 @router.post("/mcp/prompts/ask_about_rule", tags=[T2], summary="Prompt сервера: шаблон, який обирає користувач "
@@ -339,7 +339,7 @@ def mcp_prompt(body: PromptBody) -> dict:
 
 
 class McpChatBody(BaseModel):
-    question: str = Field(examples=["Скільки днів є на апеляцію?"])
+    question: str = Field(examples=["Коли подати остаточний примірник роботи на кафедру?"])
     role: Literal["student", "staff"] = "student"
 
 
@@ -395,8 +395,8 @@ def requests_one(request_id: str = Path(examples=["R-004207"]), s=Depends(sessio
 
 
 class CreateBody(BaseModel):
-    topic: Literal["appeal", "retake", "certificate"] = "retake"
-    text: str = Field("Прошу дозволити перескладання іспиту з математичного аналізу", min_length=10, max_length=1000)
+    topic: Literal["topic_change", "recheck", "certificate"] = "recheck"
+    text: str = Field("Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл", min_length=10, max_length=1000)
 
 
 @router.post("/requests", tags=[T3], status_code=201,

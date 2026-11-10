@@ -322,7 +322,7 @@ def main() -> None:
     print(f"Фрагментів: {len(chunks)}. Рахую вектори моделлю…")
     index = CampusIndex(chunks, get_embedder("e5"))
     print(f"Індекс у {QDRANT_PATH}: {len(chunks)} фрагментів, вектор {index.P.shape[1]} вимірів.")
-    for cid, score in index.vector_search("Скільки днів є на апеляцію?", "student", date.today(), k=3):
+    for cid, score in index.vector_search("Коли подати остаточний примірник роботи на кафедру?", "student", date.today(), k=3):
         print(f"  {score:.3f}  {cid}")
     index.close()
 
