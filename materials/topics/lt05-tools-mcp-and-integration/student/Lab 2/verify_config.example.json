@@ -7,7 +7,7 @@
   "session_headers": {"user": "X-Demo-User", "role": "X-Demo-Role"},
   "privileged_role": "staff",
   "restricted_role": "member",
-  "lab1": {
+  "records": {
     "list": "/bikes",
     "create": "/bikes",
     "valid_record": {"name": "Міський 7", "type": "city", "frame_cm": 52},

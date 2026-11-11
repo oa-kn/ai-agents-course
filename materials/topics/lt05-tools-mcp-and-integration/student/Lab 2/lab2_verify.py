@@ -113,6 +113,7 @@ class Service:
         import httpx
 
         self.cfg = cfg
+        self.records = cfg.get("records", cfg.get("lab1"))
         self.http = httpx.Client(base_url=cfg.get("base_url", "http://127.0.0.1:8510"), timeout=cfg.get("timeout_s", 120))
 
     def headers(self, role: str, user: str = "verify-user") -> dict:
@@ -120,7 +121,7 @@ class Service:
         return {h["user"]: user, h["role"]: role}
 
     def count(self) -> int:
-        body = self.http.get(self.cfg["lab1"]["list"]).json()
+        body = self.http.get(self.records["list"]).json()
         if isinstance(body, dict):
             body = next((v for v in body.values() if isinstance(v, list)), [])
         return len(body)
@@ -138,14 +139,14 @@ class Service:
         return self.http.post(url, json={"fingerprint": fingerprint}, headers=self.headers(role, user))
 
 
-def lab1_regression(svc: Service, report) -> None:
-    lab1 = svc.cfg["lab1"]
+def verify_manual_records(svc: Service, report) -> None:
+    records = svc.records
     before = svc.count()
-    r = svc.http.post(lab1["create"], json=lab1["invalid_record"])
-    report("лаб. 1: неправильний запис відхилено, кількість та сама", r.status_code >= 400 and svc.count() == before,
+    r = svc.http.post(records["create"], json=records["invalid_record"])
+    report("неправильний запис відхилено, кількість та сама", r.status_code >= 400 and svc.count() == before,
            f"HTTP {r.status_code}")
-    r = svc.http.post(lab1["create"], json=lab1["valid_record"])
-    report("лаб. 1: ручне створення додає один запис", r.status_code in (200, 201) and svc.count() == before + 1,
+    r = svc.http.post(records["create"], json=records["valid_record"])
+    report("ручне створення додає один запис", r.status_code in (200, 201) and svc.count() == before + 1,
            f"HTTP {r.status_code}")
 
 
@@ -216,7 +217,7 @@ def degraded_checks(svc: Service, questions: list[dict], report) -> None:
     body = svc.assistant(svc.cfg["propose_message"], svc.cfg["privileged_role"])
     report("деградація помічника: degraded, нічого не виконано",
            body.get("status") == "degraded" and not body.get("pending") and svc.count() == before, "")
-    lab1_regression(svc, report)
+    verify_manual_records(svc, report)
 
 
 def main() -> None:
@@ -244,7 +245,7 @@ def main() -> None:
         if args.expect_degraded:
             degraded_checks(svc, questions, report)
         else:
-            lab1_regression(svc, report)
+            verify_manual_records(svc, report)
             metrics = ask_checks(svc, chunks, questions, report)
             confirm_flow(svc, report)
     mode = "static" if args.static else ("degraded" if args.expect_degraded else "live")
