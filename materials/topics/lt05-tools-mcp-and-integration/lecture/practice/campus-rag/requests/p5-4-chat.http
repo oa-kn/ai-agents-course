@@ -103,3 +103,9 @@ POST {{base}}/chat/sync
 Content-Type: application/json; charset=utf-8
 
 {"session_id": "http-t4-1", "message": "zzz qqq", "config": {"version": "v9"}}
+
+### 17. Кейс 2 — локальний RAG і живий пошук на сайті НаУОА (2 виклики)
+POST {{base}}/chat/sync
+Content-Type: application/json; charset=utf-8
+
+{"session_id":"http-t5-university","message":"Що в локальній довідці сказано про перевірку кваліфікаційної роботи на плагіат? І звір із публічним сайтом НаУОА, чи є там окреме положення про запобігання академічному плагіату.","config":{"version":"v10","tool_source":"mcp"}}

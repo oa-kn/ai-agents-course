@@ -2571,6 +2571,37 @@
               }
             }
           }
+        },
+        {
+          "name": "17. Кейс 2 — локальний RAG і живий пошук на сайті НаУОА (2 виклики)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/chat/sync",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "chat",
+                "sync"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\":\"http-t5-university\",\"message\":\"Що в локальній довідці сказано про перевірку кваліфікаційної роботи на плагіат? І звір із публічним сайтом НаУОА, чи є там окреме положення про запобігання академічному плагіату.\",\"config\":{\"version\":\"v10\",\"tool_source\":\"mcp\"}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         }
       ]
     },

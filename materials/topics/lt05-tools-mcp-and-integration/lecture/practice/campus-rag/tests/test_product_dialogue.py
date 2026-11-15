@@ -76,6 +76,46 @@ def decide(client, action, decision, *, faults=()):
                              "fingerprint": action["fingerprint"], "faults": list(faults)}).json()
 
 
+@pytest.mark.parametrize("web_available", [True, False])
+def test_combined_question_keeps_local_rag_and_calls_web_mcp(client, monkeypatch, web_available):
+    from campus_rag import university_web
+
+    source = university_web.PAGES["regulations"][1]
+    checked = []
+
+    def read_page(key):
+        checked.append(key)
+        if not web_available:
+            raise OSError("Сайт недоступний")
+        title, url = university_web.PAGES[key]
+        lines = ["Положення про запобігання академічному плагіату"] if key == "regulations" else []
+        return title, url, lines
+
+    def model(messages, tools, choice):
+        if choice == "auto":
+            assert {"search_rules", "search_university_website"} <= {tool["name"] for tool in tools}
+            return ToolTurn("", [
+                ToolCall("call-local", "search_rules", '{"query":"Перевірка кваліфікаційної роботи","top_k":3}'),
+                ToolCall("call-web", "search_university_website", '{"query":"запобігання академічному плагіату"}'),
+            ])
+        outputs = {item["call_id"]: json.loads(item["output"])
+                   for item in messages if item.get("type") == "function_call_output"}
+        assert not outputs["call-local"]["is_error"]
+        if web_available:
+            assert outputs["call-web"]["data"]["fragments"][0]["url"] == source
+        else:
+            assert outputs["call-web"]["error"] == "web_unavailable"
+        return ToolTurn("Локальне правило перевірено.", [])
+
+    monkeypatch.setattr(university_web, "_read_page", read_page)
+    api._state["tool_chat"] = model
+    result = say(client, "Що в довідці й на сайті НаУОА сказано про перевірку на плагіат?")
+    stages = {event["stage"]: event for event in result["trace"]}
+    assert "mcp.call" in stages
+    assert stages["web.search"]["kind"] == ("process" if web_available else "fail")
+    assert sorted(checked) == sorted(university_web.PAGES)
+
+
 def test_whole_dialogue_uses_one_chat_and_no_user_supplied_request_number(client):
     first = say(client, FIRST)
     follow = say(client, FOLLOWUP)
