@@ -1,0 +1,24 @@
+[project]
+name = "libdesk"
+version = "0.1.0"
+description = "Абонемент: сервіс видач бібліотеки з довідкою з цитатами й помічником з інструментами (ЛР 2)"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "pydantic>=2.9",
+    "httpx>=0.28",
+    "openai>=2.0",
+    "numpy>=2.0",
+    "rank-bm25==0.2.2",
+    "sentence-transformers>=3.0",
+    "mcp==2.3.0",
+    "anyio>=4.4",
+    "python-dotenv>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
