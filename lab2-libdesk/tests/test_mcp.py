@@ -6,6 +6,7 @@ import shutil
 import socket
 import threading
 from datetime import date
+from pathlib import Path
 
 import anyio
 import httpx
@@ -114,7 +115,7 @@ class FakeFS:                                                               # [m
         self.calls.append((tool, args))
         if tool not in self.allowed:
             return ToolResult.failed("tool_not_allowed")
-        name = args["path"].rsplit("/", 1)[-1]
+        name = Path(args["path"]).name
         if name not in self.files:
             return ToolResult.failed("fs_tool_error", "ENOENT")
         return ToolResult.ok(self.files[name])
@@ -216,7 +217,14 @@ def _silent_server():
     sock.bind(("127.0.0.1", 0))
     sock.listen()
     conns = []
-    threading.Thread(target=lambda: [conns.append(sock.accept()) for _ in range(3)], daemon=True).start()
+    def accept_quietly():
+        try:
+            for _ in range(3):
+                conns.append(sock.accept())
+        except OSError:       
+            pass
+
+    threading.Thread(target=accept_quietly, daemon=True).start()
     return sock
 
 
