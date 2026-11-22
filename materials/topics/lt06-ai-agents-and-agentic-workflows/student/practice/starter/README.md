@@ -77,7 +77,7 @@ git commit -m "starter"
 Copy-Item .env.example .env         # macOS, Linux: cp .env.example .env
 ```
 
-Впишіть у `.env` ключ OpenRouter (`OPENROUTER_API_KEY`) або OpenAI (`OPENAI_API_KEY`). Файл `.env` не додається в Git (`.gitignore`). Код шукає `.env` спершу в теці проєкту, потім у батьківських теках до кореня репозиторію. Назви моделей і адреси видно в `reika_agent/llm.py`: безкоштовна `dots-studio/dots-3-note-preview:free` через OpenRouter або платна `gpt-5.4-mini` через OpenAI (`python check.py --live --provider openai`). Перед запуском перевірте на сторінці моделі OpenRouter, що вона досі безкоштовна й має **Tools**.
+Впишіть у `.env` ключ OpenRouter (`OPENROUTER_API_KEY`) або OpenAI (`OPENAI_API_KEY`). Файл `.env` не додається в Git (`.gitignore`). Код шукає `.env` спершу в теці проєкту, потім у батьківських теках до кореня репозиторію. Назви моделей і адреси видно в `reika_agent/llm.py`: безкоштовна `apodex/apodex-1.1-mini:free` через OpenRouter або платна `gpt-6.1-terra` через OpenAI (`python check.py --live --provider openai`). Перед запуском перевірте на сторінці моделі OpenRouter, що вона досі безкоштовна й має **Tools**.
 
 ## 5. Команди
 

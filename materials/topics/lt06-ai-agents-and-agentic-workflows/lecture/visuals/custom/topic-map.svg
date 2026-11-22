@@ -1,48 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="660" viewBox="0 0 1600 660" role="img" aria-labelledby="title desc">
 <title id="title">Карта теми AI Agents та Agentic Workflows</title>
 <desc id="desc">Траєкторія курсу: контекст, інструменти, агент (ця тема), контроль, експлуатація. Розділи 1 «Workflow чи агент» і 2 «Цикл агента», потім лекційна практика 1; розділи 3 «Явний стан», 4 «Бюджети й кінцеві стани», 5 «Повтори й збої», потім лекційна практика 2.</desc>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1600" height="660" fill="#f8fbff"/>
-<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Тема 6 у траєкторії курсу і п'ять розділів заняття</text>
-<rect x="40" y="100" width="260" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="170.0" y="154" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Контекст</text>
-<rect x="350" y="100" width="260" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="480.0" y="154" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Інструменти</text>
-<rect x="660" y="100" width="260" height="90" fill="#172033" stroke="#172033" stroke-width="3"/>
-<text x="790.0" y="154" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Агент</text>
-<rect x="970" y="100" width="260" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="1100.0" y="154" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Контроль</text>
-<rect x="1280" y="100" width="260" height="90" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="1410.0" y="154" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Експлуатація</text>
-<polyline points="300,145.0 350,145.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="610,145.0 660,145.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="920,145.0 970,145.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="1230,145.0 1280,145.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="40" y="290" width="420" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="250.0" y="335" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">1. Workflow</text>
-<text x="250.0" y="373" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">чи агент</text>
-<rect x="560" y="290" width="420" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="770.0" y="335" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">2. Цикл агента</text>
-<text x="770.0" y="373" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">model + context + tools</text>
-<rect x="1080" y="290" width="480" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
-<text x="1320.0" y="335" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">П1</text>
-<text x="1320.0" y="373" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">цикл власним кодом</text>
-<rect x="40" y="480" width="340" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="210.0" y="525" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">3. Явний стан</text>
-<text x="210.0" y="563" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">і журнал перебігу</text>
-<rect x="440" y="480" width="340" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="610.0" y="525" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">4. Бюджети</text>
-<text x="610.0" y="563" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">і кінцеві стани</text>
-<rect x="840" y="480" width="340" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="1010.0" y="525" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">5. Повтори</text>
-<text x="1010.0" y="563" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">і збої агента</text>
-<rect x="1240" y="480" width="320" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
-<text x="1400.0" y="525" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">П2</text>
-<text x="1400.0" y="563" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">межі циклу</text>
-<polyline points="460,345.0 560,345.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="980,345.0 1080,345.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="380,535.0 440,535.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="780,535.0 840,535.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="1180,535.0 1240,535.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="1320.0,400 1320,440 210,440 210.0,480" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6168"/></marker></defs>
+<rect width="1600" height="660" fill="#FBFAF7"/>
+<text x="40" y="60" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#1F2428">Тема 6 у траєкторії курсу і п'ять розділів заняття</text>
+<rect x="40" y="100" width="260" height="90" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="170.0" y="154" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Контекст</text>
+<rect x="350" y="100" width="260" height="90" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="480.0" y="154" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Інструменти</text>
+<rect x="660" y="100" width="260" height="90" fill="#0E6B6E" stroke="#0E6B6E" stroke-width="1.9" rx="8"/>
+<text x="790.0" y="154" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Агент</text>
+<rect x="970" y="100" width="260" height="90" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="1100.0" y="154" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Контроль</text>
+<rect x="1280" y="100" width="260" height="90" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="1410.0" y="154" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Експлуатація</text>
+<polyline points="300,145.0 350,145.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="610,145.0 660,145.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="920,145.0 970,145.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="1230,145.0 1280,145.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="40" y="290" width="420" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="250.0" y="335" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">1. Workflow</text>
+<text x="250.0" y="373" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">чи агент</text>
+<rect x="560" y="290" width="420" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="770.0" y="335" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">2. Цикл агента</text>
+<text x="770.0" y="373" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">model + context + tools</text>
+<rect x="1080" y="290" width="480" height="110" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="1.9" rx="8"/>
+<text x="1320.0" y="335" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">П1</text>
+<text x="1320.0" y="373" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">цикл власним кодом</text>
+<rect x="40" y="480" width="340" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="210.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">3. Явний стан</text>
+<text x="210.0" y="563" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">і журнал перебігу</text>
+<rect x="440" y="480" width="340" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="610.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">4. Бюджети</text>
+<text x="610.0" y="563" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">і кінцеві стани</text>
+<rect x="840" y="480" width="340" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
+<text x="1010.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">5. Повтори</text>
+<text x="1010.0" y="563" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">і збої агента</text>
+<rect x="1240" y="480" width="320" height="110" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="1.9" rx="8"/>
+<text x="1400.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">П2</text>
+<text x="1400.0" y="563" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">межі циклу</text>
+<polyline points="460,345.0 560,345.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="980,345.0 1080,345.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="380,535.0 440,535.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="780,535.0 840,535.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="1180,535.0 1240,535.0" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
+<polyline points="1320.0,400 1320,440 210,440 210.0,480" fill="none" stroke="#5B6168" stroke-width="2.5" marker-end="url(#ah)"/>
 </svg>

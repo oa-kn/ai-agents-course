@@ -14,13 +14,13 @@ def fake_tool_llm(messages, tools, tool_choice):
         return ToolTurn("Відповідь за результатами інструментів", [])
     question = messages[-1]["content"]
     names = {t["name"] for t in tools}
-    if "перескладання" in question and "create_request" in names:
-        args = {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+    if "повторне завантаження" in question and "create_request" in names:
+        args = {"topic": "recheck", "text": "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"}
         return ToolTurn("", [ToolCall("c1", "create_request", json.dumps(args, ensure_ascii=False))])
     if "R-004207" in question:
         return ToolTurn("", [ToolCall("c1", "get_request_status", '{"request_id": "R-004207"}')])
-    if "апеляц" in question:
-        return ToolTurn("", [ToolCall("c1", "search_rules", '{"query": "строк апеляції", "top_k": 3}')])
+    if "подати" in question:
+        return ToolTurn("", [ToolCall("c1", "search_rules", '{"query": "строк подання роботи", "top_k": 3}')])
     return ToolTurn("Привіт! Я довідка «Кампус».", [])
 
 

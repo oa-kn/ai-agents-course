@@ -4,8 +4,7 @@
 
 Ці ендпоінти підключає `api.py`, тож вони працюють у тому самому сервісі, що й `/ask`:
     python -m uvicorn campus_rag.api:app --port 8601
-Запити — у requests/campus-ask.http (VS Code, REST Client) і requests/campus-ask.postman_collection.json
-(Postman); той самий перелік видно на сторінці http://127.0.0.1:8601/docs.
+Окремий запит можна надіслати зі сторінки Swagger http://127.0.0.1:8601/docs.
 
 Кроки лише викликають функції пакета `campus_rag`, як і `python -m campus_rag.practice`: логіка одна.
 Пошук і відповіді рахуються на фіксовану дату еталону (EVAL_TODAY), щоб результати збігалися
@@ -25,7 +24,7 @@ from .config import EVAL_TODAY
 
 router = APIRouter()
 TODAY = EVAL_TODAY
-QUESTION = "Скільки днів є на апеляцію?"
+QUESTION = "Коли подати остаточний примірник роботи на кафедру?"
 VERSION_NAMES = {"v5": "наївний RAG: вільний текст", "v6": "відповідь за схемою з перевіркою цитат",
                  "v7": "v6 + поріг відмови до виклику моделі"}
 
@@ -102,14 +101,14 @@ def demo_context(req: ContextRequest) -> dict:
             row["секунд"] = round(time.perf_counter() - start, 1)
         rows.append(row)
     return {"питання": req.question, **_model(), "викликів моделі": chat.calls, "версії": rows,
-            "легенда": {"v0_no_context": "без документів", "v1_stuff_all": "увесь довідник",
+            "легенда": {"v0_no_context": "без документів", "v1_stuff_all": "усі документи",
                         "v2_selected": "одне чинне правило"}}
 
 
 class SimilarityRequest(BaseModel):
-    query: str = Field("Що робити, якщо не пускає в особистий кабінет?")
-    phrases: list[str] = Field(["Як скинути пароль?", "Помилка синхронізації E-1042",
-                                "Скільки днів на апеляцію?", "Не можу увійти в Moodle"])
+    query: str = Field("Що робити, якщо після підпису знайшов помилку?")
+    phrases: list[str] = Field(["Як перевірити підпис?", "Підпис у форматі PAdES",
+                                "Коли подати роботу на кафедру?", "Чи дійсний мій КЕП?"])
 
 
 @router.post("/demo/similarity", tags=["Тема 4 · П1. Контекст і вектори"],
@@ -147,7 +146,7 @@ def search_endpoint(req: SearchRequest) -> dict:
 
 
 class FilterOrderRequest(BaseModel):
-    query: str = Field("Хто входить до комісії, що розглядає апеляцію?")
+    query: str = Field("Що кафедра перевіряє в остаточному PDF?")
     role: Literal["student", "staff"] = "student"
 
 
@@ -185,9 +184,9 @@ def demo_metrics() -> dict:
 
 
 class IndexSyncRequest(BaseModel):
-    doc_id: str = "reg-grading-v2"
+    doc_id: str = "thesis-regulation-v2"
     remove_section: str = Field("records", description="якір розділу, який видаляємо з нової редакції")
-    query: str = "Скільки зберігаються письмові роботи?"
+    query: str = "Куди заносять тему й оцінку роботи?"
 
 
 @router.post("/demo/index-sync", tags=["Тема 4 · П2. Пошук"],
@@ -225,8 +224,8 @@ def demo_index_sync(req: IndexSyncRequest) -> dict:
 # --- П3. RAG із перевіркою цитат ----------------------------------------------------------
 
 class AnswerRequest(BaseModel):
-    question: str = Field(QUESTION, examples=[QUESTION, "Коли захист курсових робіт?",
-                                              "Чи можна подати апеляцію будь-коли?"])
+    question: str = Field(QUESTION, examples=[QUESTION, "Який максимальний обсяг кваліфікаційної роботи у сторінках?",
+                                              "Чи можна мати в магістерській роботі 50% збігів?"])
     role: Literal["student", "staff"] = "student"
     version: Literal["v5", "v6", "v7"] = Field("v6", description="v5 — вільний текст; v6 — схема й перевірка "
                                                                  "цитат; v7 — v6 + поріг відмови")
@@ -278,8 +277,8 @@ def answer_endpoint(req: AnswerRequest) -> dict:
 
 
 class CitationRequest(BaseModel):
-    chunk_id: str = "reg-grading-v2#appeal"
-    quote: str = Field("апеляцію можна подати впродовж трьох днів",
+    chunk_id: str = "thesis-regulation-v2#submission"
+    quote: str = Field("остаточний примірник можна подати в день захисту",
                        description="перефразована цитата: зміст той самий, слова інші")
 
 
@@ -315,10 +314,10 @@ def demo_shared_history() -> dict:
 
     from .memory import SQLiteMemory
 
-    shared = ["A: Мене звати Оля, питаю про апеляцію", "B: Привіт"]        # ПОМИЛКА: одна історія на всіх
+    shared = ["A: Мене звати Оля, питаю про подання роботи", "B: Привіт"]        # ПОМИЛКА: одна історія на всіх
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         memory = SQLiteMemory(Path(tmp) / "memory.sqlite")
-        memory.add("A", "user", "Мене звати Оля, питаю про апеляцію")
+        memory.add("A", "user", "Мене звати Оля, питаю про подання роботи")
         memory.add("B", "user", "Привіт")
         isolated = memory.recent("B")
         memory.db.close()
@@ -327,7 +326,7 @@ def demo_shared_history() -> dict:
 
 class RewriteRequest(BaseModel):
     session_id: str = "s1"
-    question: str = "А якщо я запізнився на три дні?"
+    question: str = "А якщо я захворів і не захистився?"
     role: Literal["student", "staff"] = "student"
 
 
@@ -404,7 +403,7 @@ def questions() -> dict:
 
 class AskTraceRequest(BaseModel):
     session_id: str = "s1"
-    question: str = Field(QUESTION, examples=[QUESTION, "А якщо я запізнився на три дні?"])
+    question: str = Field(QUESTION, examples=[QUESTION, "А якщо я захворів і не захистився?"])
 
 
 @router.post("/ask/trace", tags=["Тема 4 · П4. Пам'ять і сервіс"],

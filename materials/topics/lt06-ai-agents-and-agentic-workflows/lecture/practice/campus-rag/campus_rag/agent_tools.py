@@ -14,7 +14,7 @@ from .tools import CONTRACTS, Handler, SearchRulesArgs, Session, ToolResult, Too
 
 
 class ListMyRequestsArgs(BaseModel):
-    """Повертає всі звернення поточного студента: номер, тип (appeal, retake, certificate) і стан.
+    """Повертає всі звернення поточного студента: номер, тип (topic_change, recheck, certificate) і стан.
     Використовуй перед поданням нового звернення, щоб не створити дубль, і коли студент не пам'ятає номер.
     Аргументів немає: студента визначає застосунок."""
 

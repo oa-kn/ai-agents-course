@@ -16,7 +16,7 @@ from contextlib import asynccontextmanager
 from datetime import date
 
 from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
 from .config import load_env
@@ -34,9 +34,18 @@ _state: dict = {}
 async def lifespan(_app: FastAPI):
     if not _state:                                  # моделі завантажуються один раз, під час старту
         init()
-    yield
-    if "index" in _state:
-        _state["index"].close()
+    try:
+        if _state.get("live_demo"):
+            from anyio import to_thread
+            from .chat_tools import prepare_product_connection
+            await to_thread.run_sync(prepare_product_connection)
+            _state["mcp_ready"] = True
+        yield
+    finally:
+        from .mcp_session import close_connections
+        close_connections()
+        if "index" in _state:
+            _state["index"].close()
 
 
 class UTF8JSONResponse(JSONResponse):
@@ -46,7 +55,14 @@ class UTF8JSONResponse(JSONResponse):
 
 app = FastAPI(title="Довідка «Кампус»", lifespan=lifespan, default_response_class=UTF8JSONResponse,
               description="Довідка «Кампус»: /ask і технічний чат /ui (тема 4), інструменти, MCP і контрольована "
-                          "зміна стану (тема 5). Запити лекційної практики — requests/*.http і колекція Postman.")
+                          "зміна стану (тема 5), обмежений агент (тема 6). Показ — у вебчаті /ui; окремі запити "
+                          "можна надіслати тут, у Swagger.")
+
+
+@app.get("/", include_in_schema=False)
+def root() -> RedirectResponse:
+    """Корінь сервісу відкриває вебчат: http://127.0.0.1:8601 → /ui. Swagger лишається на /docs."""
+    return RedirectResponse(url="/ui")
 
 
 def _include_practice() -> None:
@@ -93,7 +109,12 @@ def init(index=None, reranker=None, memory=None, chat=None) -> None:
     from .memory import SQLiteMemory
     from .rag import default_chat
     from .rerank import Reranker
+    from .mcp_session import close_connections
 
+    close_connections()                           # новий стан не використовує клієнта попереднього запуску
+
+    _state["live_demo"] = index is None
+    _state["mcp_ready"] = False
     _state["index"] = index or CampusIndex(load_chunks("headings"), get_embedder("e5"))
     if reranker is None and os.getenv("CAMPUS_NO_RERANK") != "1":
         reranker = Reranker()

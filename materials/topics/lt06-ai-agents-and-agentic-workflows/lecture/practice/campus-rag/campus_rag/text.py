@@ -6,7 +6,7 @@ import numpy as np
 
 
 def words(text: str) -> list[str]:
-    """Ділить текст на слова: нижній регістр, лише букви й цифри (E-1042 → «e», «1042»)."""
+    """Ділить текст на слова: нижній регістр, лише букви й цифри (PDF/A → «pdf», «a»)."""
     return re.findall(r"\w+", text.lower())
 
 

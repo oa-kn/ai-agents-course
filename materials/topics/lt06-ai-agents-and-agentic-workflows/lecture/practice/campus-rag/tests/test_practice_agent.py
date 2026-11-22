@@ -18,9 +18,9 @@ def fake_agent_llm(messages, tools, tool_choice):
     if "l1" not in done:
         return ToolTurn("", [ToolCall("l1", "list_my_requests", "{}")])
     if "l2" not in done:
-        return ToolTurn("", [ToolCall("l2", "search_rules", '{"query": "перескладання", "top_k": 2}')])
+        return ToolTurn("", [ToolCall("l2", "search_rules", '{"query": "зміна теми", "top_k": 2}')])
     if "l3" not in done:
-        args = {"topic": "retake", "text": "Прошу дозволити перескладання іспиту з математичного аналізу"}
+        args = {"topic": "topic_change", "text": "Нова тема: «Агентні системи для довідки університету»"}
         return ToolTurn("", [ToolCall("l3", "create_request", json.dumps(args, ensure_ascii=False))])
     return ToolTurn("Готово.", [])
 

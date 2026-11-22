@@ -1,6 +1,6 @@
-"""Тема 6: кроки лекційної практики П1–П2 (реєстр — у practice.py, ключі p6.1.* і p6.2.*).
+"""Тема 6: додаткові кроки командного рядка до лекційної практики (реєстр — у practice.py, ключі p6.1.* і p6.2.*).
 
-Наскрізний сценарій: студент S-1077 просить «Допоможи подати звернення на перескладання». Агент має
+Наскрізний сценарій: студент S-1077 просить допомогти подати звернення на зміну теми кваліфікаційної роботи. Агент має
 чотири інструменти: list_my_requests, search_rules, get_request_status, create_request (лише готує дію).
 Офлайн-кроки відтворюють записані відповіді моделі (ScriptedLLM) — без мережі й ключа; кроки *.live
 викликають модель з tools лише з --live, з тими самими цілями й бюджетами, і рахують виклики.
@@ -13,35 +13,35 @@ from .agent import (AgentState, Budget, ScriptedLLM, model_step, naive_loop, new
 from .console import heading, show
 from .llm import ToolTurn
 
-STUDENT = "S-1077"           # той самий студент, що й у попередній темі: має звернення R-004207 (довідка)
+STUDENT = "S-1077"           # той самий студент, що й у попередній темі: має звернення R-004207 (довідка про перевірку)
 
-RETAKE_GOAL = "Я не склав іспит з математичного аналізу. Допоможи подати звернення на перескладання."
-COMPOUND_GOAL = ("Я не склав іспит з математичного аналізу — допоможи подати звернення на перескладання. "
-                 "І що там із моєю довідкою для гуртожитку?")
-RETAKE_TEXT = "Прошу дозволити перескладання іспиту з математичного аналізу (оцінка незадовільна)."
-RULE_QUERY = "перескладання незадовільної оцінки"
+TOPIC_GOAL = "Хочу змінити тему кваліфікаційної роботи на «Агентні системи для довідки університету». Допоможи подати звернення."
+COMPOUND_GOAL = ("Хочу змінити тему кваліфікаційної роботи на «Агентні системи для довідки університету» — допоможи подати звернення. "
+                 "І що там із моєю довідкою про перевірку на текстові збіги?")
+TOPIC_TEXT = "Нова тема: «Агентні системи для довідки університету»"           # той самий текст, що в практиці теми 5
+RULE_QUERY = "змінити тему кваліфікаційної роботи"   # дієслово, як у п. 3.1.4 Положення («уточнити або змінити»)
 
-# Фіксований workflow для звернення про перескладання: порядок кроків задає код (розділ 1 лекції).
-RETAKE_PLAN = [
+# Фіксований workflow для звернення про зміну теми: порядок кроків задає код (розділ 1 лекції).
+TOPIC_PLAN = [
     ("list_my_requests", {}),
     ("search_rules", {"query": RULE_QUERY, "top_k": 2}),
-    ("create_request", {"topic": "retake", "text": RETAKE_TEXT}),
+    ("create_request", {"topic": "topic_change", "text": TOPIC_TEXT}),
 ]
 
 # Для складеного запиту додаємо до коду ту саму перевірку, яку робить агент.
-COMPOUND_PLAN = [RETAKE_PLAN[0], ("get_request_status", {"request_id": "R-004207"}), *RETAKE_PLAN[1:]]
+COMPOUND_PLAN = [TOPIC_PLAN[0], ("get_request_status", {"request_id": "R-004207"}), *TOPIC_PLAN[1:]]
 
 LIVE_BUDGET = Budget(max_steps=6, max_tool_calls=8, max_tokens=20_000, max_seconds=120)
 
 
 # --- записані відповіді моделі (сценарії) ------------------------------------------------------
 
-def retake_script() -> ScriptedLLM:
+def topic_script() -> ScriptedLLM:
     """Очікуваний шлях агента: перелік звернень → правило → підготовка звернення (3 виклики моделі)."""
     return ScriptedLLM([
         proposal("list_my_requests", {}, "c1"),
         proposal("search_rules", {"query": RULE_QUERY, "top_k": 2}, "c2"),
-        proposal("create_request", {"topic": "retake", "text": RETAKE_TEXT}, "c3"),
+        proposal("create_request", {"topic": "topic_change", "text": TOPIC_TEXT}, "c3"),
     ])
 
 
@@ -51,7 +51,7 @@ def compound_script() -> ScriptedLLM:
         proposal("list_my_requests", {}, "c1"),
         proposal("get_request_status", {"request_id": "R-004207"}, "c2"),
         proposal("search_rules", {"query": RULE_QUERY, "top_k": 2}, "c3"),
-        proposal("create_request", {"topic": "retake", "text": RETAKE_TEXT}, "c4"),
+        proposal("create_request", {"topic": "topic_change", "text": TOPIC_TEXT}, "c4"),
     ])
 
 
@@ -147,13 +147,13 @@ class TickingClock:
         return timed
 
 
-# --- П1. Цикл власним кодом ---------------------------------------------------------------------
+# --- p6.1. Цикл власним кодом ---------------------------------------------------------------------
 
 def p6_gate(ctx) -> None:
     """Agent-fit gate: той самий запит як фіксований workflow і як агент; потім складений запит."""
     rows = []
-    for goal, script in [(RETAKE_GOAL, retake_script), (COMPOUND_GOAL, compound_script)]:
-        plans = [("workflow", RETAKE_PLAN)]
+    for goal, script in [(TOPIC_GOAL, topic_script), (COMPOUND_GOAL, compound_script)]:
+        plans = [("workflow", TOPIC_PLAN)]
         if goal == COMPOUND_GOAL:
             plans.append(("workflow (розширений)", COMPOUND_PLAN))
         for label, plan in plans:
@@ -163,9 +163,9 @@ def p6_gate(ctx) -> None:
             wf = run_workflow(goal, session(), box.registry(), descriptions(), llm, plan)
             status_checked = any("get_request_status" in r["деталі"] and r["результат"] == "ok"
                                  for r in wf.trace)
-            met = (wf.pending_action is not None and wf.pending_action.get("topic") == "retake"
-                   and wf.pending_action.get("text") == RETAKE_TEXT and requests_count(store) == before
-                   and (goal == RETAKE_GOAL or status_checked))
+            met = (wf.pending_action is not None and wf.pending_action.get("topic") == "topic_change"
+                   and wf.pending_action.get("text") == TOPIC_TEXT and requests_count(store) == before
+                   and (goal == TOPIC_GOAL or status_checked))
             rows.append({"запит": goal[:48] + "…", "форма": label, "викликів моделі": llm.calls,
                          "інструментів": wf.tool_calls, "кінцевий стан": wf.status,
                          "статус довідки": "перевірено" if status_checked else "не перевірено",
@@ -175,9 +175,9 @@ def p6_gate(ctx) -> None:
         llm = script()
         ag = run_agent(goal, session(), box.registry(), descriptions(), llm)
         status_checked = any("get_request_status" in r["деталі"] and r["результат"] == "ok" for r in ag.trace)
-        met = (ag.pending_action is not None and ag.pending_action.get("topic") == "retake"
-               and ag.pending_action.get("text") == RETAKE_TEXT and requests_count(store) == before
-               and (goal == RETAKE_GOAL or status_checked))
+        met = (ag.pending_action is not None and ag.pending_action.get("topic") == "topic_change"
+               and ag.pending_action.get("text") == TOPIC_TEXT and requests_count(store) == before
+               and (goal == TOPIC_GOAL or status_checked))
         rows.append({"запит": goal[:48] + "…", "форма": "агент", "викликів моделі": llm.calls,
                      "інструментів": ag.tool_calls, "кінцевий стан": ag.status,
                      "статус довідки": "перевірено" if status_checked else "не перевірено",
@@ -191,8 +191,8 @@ def p6_gate(ctx) -> None:
 def p6_loop(ctx) -> None:
     """Ручний цикл на записаних відповідях моделі: траса кроків до зупинки перед записом."""
     box, store = agent_box(ctx)
-    print(f"❓ {RETAKE_GOAL}")
-    state = run_agent(RETAKE_GOAL, session(), box.registry(), descriptions(), retake_script())
+    print(f"❓ {TOPIC_GOAL}")
+    state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), topic_script())
     print_trace(state)
     print_summary(state)
 
@@ -201,11 +201,11 @@ def p6_runaway(ctx) -> None:
     """Запланований збій: цикл «поки модель просить інструменти» без бюджету й без виявлення повторів."""
     box, store = agent_box(ctx)
     before = requests_count(store)
-    run = naive_loop(RETAKE_GOAL, session(), box.registry(), descriptions(), runaway_script(vary=True))
+    run = naive_loop(TOPIC_GOAL, session(), box.registry(), descriptions(), runaway_script(vary=True))
     show([{"викликів моделі": run.model_calls, "викликів інструментів": run.tool_calls, "зупинив": run.stopped_by}])
     print(f"звернень студента до і після: {before} → {requests_count(store)}")
     print("Без запобіжника цикл тривав би, доки модель сама не відповість текстом. Кінцевого стану немає:")
-    print("з результату не видно, чи це успіх, вичерпання грошей чи «ходіння по колу». Відновлення — у П2.")
+    print("з результату не видно, чи це успіх, вичерпання грошей чи «ходіння по колу». Відновлення — у кроці p6.2.budget.")
 
 
 def p6_live_loop(ctx) -> None:
@@ -214,19 +214,19 @@ def p6_live_loop(ctx) -> None:
         return
     box, store = agent_box(ctx)
     before = requests_count(store)
-    state = run_agent(RETAKE_GOAL, session(), box.registry(), descriptions(), ctx.tool_turn, LIVE_BUDGET)
+    state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), ctx.tool_turn, LIVE_BUDGET)
     print_trace(state)
     print_summary(state)
     print(f"звернень студента до і після: {before} → {requests_count(store)}")
 
 
-# --- П2. Межі циклу ---------------------------------------------------------------------------
+# --- p6.2. Межі циклу ---------------------------------------------------------------------------
 
 def p6_state(ctx) -> None:
     """Явний стан після кожного кроку: лічильники, очікувана дія, статус."""
     box, _ = agent_box(ctx)
-    tools, llm, budget = box.registry(), retake_script(), Budget()
-    state = new_state(RETAKE_GOAL)
+    tools, llm, budget = box.registry(), topic_script(), Budget()
+    state = new_state(TOPIC_GOAL)
     rows = []
 
     def snapshot(after: str) -> None:
@@ -247,7 +247,7 @@ def p6_state(ctx) -> None:
 
 
 def p6_budget(ctx) -> None:
-    """Той самий «безмежний» сценарій, що в П1, з бюджетом кроків, token і часу → budget_exhausted."""
+    """Той самий «безмежний» сценарій, що в p6.1.runaway, з бюджетом кроків, token і часу → budget_exhausted."""
     rows = []
     for label, budget, ticking in [
         ("max_steps=4", Budget(max_steps=4), None),
@@ -258,9 +258,9 @@ def p6_budget(ctx) -> None:
         before = requests_count(store)
         llm = runaway_script(vary=True)
         if ticking is None:
-            state = run_agent(RETAKE_GOAL, session(), box.registry(), descriptions(), llm, budget)
+            state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), llm, budget)
         else:
-            state = run_agent(RETAKE_GOAL, session(), box.registry(), descriptions(), ticking.wrap(llm),
+            state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), ticking.wrap(llm),
                               budget, clock=ticking)
         rows.append({"бюджет": label, "викликів моделі": state.steps, "інструментів": state.tool_calls,
                      "token": state.tokens, "стан": state.status, "причина": state.reason,
@@ -272,7 +272,7 @@ def p6_repeat(ctx) -> None:
     """Виявлення повторів: той самий пошук з тим самим результатом → stuck; повтор читання після unknown — ні."""
     heading("Модель щоразу просить той самий пошук")
     box, _ = agent_box(ctx)
-    state = run_agent(RETAKE_GOAL, session(), box.registry(), descriptions(), runaway_script(vary=False))
+    state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), runaway_script(vary=False))
     print_trace(state)
     print_summary(state)
 
@@ -304,7 +304,7 @@ def p6_write_stop(ctx) -> None:
     """Зупинка перед записом: create_request лише готує дію → awaiting_confirmation, записів не додано."""
     box, store = agent_box(ctx)
     before = requests_count(store)
-    state = run_agent(RETAKE_GOAL, session(), box.registry(), descriptions(), retake_script())
+    state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), topic_script())
     print_summary(state)
     print(f"звернень студента до і після: {before} → {requests_count(store)}")
     for action in box.pending.items.values():
@@ -324,7 +324,7 @@ def p6_mcp(ctx) -> None:
         tools = box.registry()
         if source == "сервер MCP":
             tools["search_rules"] = mcp_search_handler(build_server(ctx.rules, "student"))   # у тому самому процесі
-        state = run_agent(RETAKE_GOAL, session(), tools, descriptions(), retake_script())
+        state = run_agent(TOPIC_GOAL, session(), tools, descriptions(), topic_script())
         search_results[source] = [m["output"] for m in state.messages
                                   if m.get("type") == "function_call_output" and m.get("call_id") == "c2"]
         rows.append({"search_rules виконує": source, "кінцевий стан": state.status,
@@ -340,7 +340,7 @@ def p6_live_full(ctx) -> None:
         return
     box, store = agent_box(ctx)
     before = requests_count(store)
-    state = run_agent(RETAKE_GOAL, session(), box.registry(), descriptions(), ctx.tool_turn, LIVE_BUDGET)
+    state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), ctx.tool_turn, LIVE_BUDGET)
     print_trace(state)
     print_summary(state)
     print(f"звернень студента до і після: {before} → {requests_count(store)}")

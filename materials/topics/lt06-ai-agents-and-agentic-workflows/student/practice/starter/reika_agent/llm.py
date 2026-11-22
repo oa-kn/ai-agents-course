@@ -57,13 +57,13 @@ def make_llm(provider: str = "openrouter") -> LLM:
         if not key:
             raise RuntimeError("Немає OPENROUTER_API_KEY у файлі .env (див. README.md, крок 4)")
         client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=key)
-        model = "dots-studio/dots-3-note-preview:free"   # безкоштовна, з підтримкою tools; перед запуском перевірте
+        model = "apodex/apodex-1.1-mini:free"   # безкоштовна, з підтримкою tools; перед запуском перевірте
     elif provider == "openai":
         key = os.getenv("OPENAI_API_KEY")
         if not key:
             raise RuntimeError("Немає OPENAI_API_KEY у файлі .env (див. README.md, крок 4)")
         client = OpenAI(base_url="https://api.openai.com/v1", api_key=key)
-        model = "gpt-5.4-mini"                            # платна
+        model = "gpt-6.1-terra"                            # платна
     else:
         raise ValueError(f"Невідомий провайдер: {provider}")
 

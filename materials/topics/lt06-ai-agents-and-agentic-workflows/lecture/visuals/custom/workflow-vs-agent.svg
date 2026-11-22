@@ -1,61 +1,61 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1080" viewBox="0 0 1800 1080" role="img" aria-labelledby="title desc">
 <title id="title">Той самий запит: фіксована послідовність кроків і агент</title>
 <desc id="desc">Ліворуч фіксований workflow: запит студента, переглянути звернення, знайти правило, підготувати звернення, модель пише відповідь; порядок задає код, один виклик моделі. Праворуч агент: запит студента, модель обирає крок, застосунок перевіряє й виконує, результат повертається моделі, доки не настане кінцевий стан; порядок обирає модель, кілька викликів. Унизу сходи складності: один виклик, ланцюжок промптів, маршрутизація, оркестратор і виконавці, агент.</desc>
-<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect width="1800" height="1080" fill="#f8fbff"/>
-<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">«Допоможи подати звернення на перескладання»</text>
-<text x="40" y="130" font-family="Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#172033">Фіксована послідовність кроків (workflow)</text>
-<rect x="40" y="160" width="640" height="80" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="360.0" y="209" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Запит студента</text>
-<rect x="40" y="290" width="640" height="80" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
-<text x="360.0" y="339" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">1. list_my_requests</text>
-<rect x="40" y="420" width="640" height="80" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
-<text x="360.0" y="469" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">2. search_rules</text>
-<rect x="40" y="550" width="640" height="80" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
-<text x="360.0" y="599" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">3. create_request → pending</text>
-<rect x="40" y="680" width="640" height="80" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="360.0" y="729" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Модель пише відповідь</text>
-<polyline points="360.0,240 360.0,290" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="360.0,370 360.0,420" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="360.0,500 360.0,550" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="360.0,630 360.0,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="40" y="810" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">порядок задає код · 1 виклик моделі</text>
-<text x="960" y="130" font-family="Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#172033">Агент</text>
-<rect x="960" y="160" width="760" height="80" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="1340.0" y="209" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Запит студента</text>
-<rect x="960" y="310" width="760" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="1340.0" y="355" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Модель обирає наступний крок</text>
-<text x="1340.0" y="393" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">виклик або текст</text>
-<rect x="960" y="500" width="760" height="110" fill="#172033" stroke="#172033" stroke-width="3"/>
-<text x="1340.0" y="545" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Застосунок перевіряє й виконує</text>
-<text x="1340.0" y="583" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">результат — у контекст</text>
-<rect x="960" y="680" width="760" height="80" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
-<text x="1340.0" y="729" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#14532d">Кінцевий стан</text>
-<polyline points="1340.0,240 1340.0,310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="1240,420 1240,500" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1255" y="470" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">виклик</text>
-<polyline points="1440,500 1440,420" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1455" y="470" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">результат</text>
-<polyline points="1720,365 1760,365 1760,720 1720,720" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="1765" y="296" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="end" fill="#334155">текст</text>
-<polyline points="1340.0,610 1340.0,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<text x="960" y="810" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">порядок обирає модель · кілька викликів моделі</text>
-<text x="40" y="900" font-family="Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#172033">Сходи складності</text>
-<rect x="40" y="930" width="300" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="190.0" y="975" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Один виклик</text>
-<text x="190.0" y="1013" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">моделі</text>
-<rect x="390" y="930" width="300" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="540.0" y="975" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Ланцюжок</text>
-<text x="540.0" y="1013" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">промптів</text>
-<rect x="740" y="930" width="300" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="890.0" y="994" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Маршрутизація</text>
-<rect x="1090" y="930" width="300" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-<text x="1240.0" y="975" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Оркестратор</text>
-<text x="1240.0" y="1013" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">і виконавці</text>
-<rect x="1440" y="930" width="300" height="110" fill="#172033" stroke="#172033" stroke-width="3"/>
-<text x="1590.0" y="994" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Агент</text>
-<polyline points="340,985.0 390,985.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="690,985.0 740,985.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="1040,985.0 1090,985.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
-<polyline points="1390,985.0 1440,985.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6168"/></marker></defs>
+<rect width="1800" height="1080" fill="#FBFAF7"/>
+<text x="40" y="60" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#1F2428">«Допоможи подати звернення на зміну теми»</text>
+<text x="40" y="130" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2428">Фіксована послідовність кроків (workflow)</text>
+<rect x="40" y="160" width="640" height="80" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="360.0" y="209" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Запит студента</text>
+<rect x="40" y="290" width="640" height="80" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="2.1" rx="8"/>
+<text x="360.0" y="339" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">1. list_my_requests</text>
+<rect x="40" y="420" width="640" height="80" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="2.1" rx="8"/>
+<text x="360.0" y="469" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">2. search_rules</text>
+<rect x="40" y="550" width="640" height="80" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="2.1" rx="8"/>
+<text x="360.0" y="599" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">3. create_request → pending</text>
+<rect x="40" y="680" width="640" height="80" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="360.0" y="729" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Модель пише відповідь</text>
+<polyline points="360.0,240 360.0,290" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="360.0,370 360.0,420" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="360.0,500 360.0,550" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="360.0,630 360.0,680" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="40" y="810" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#5B6168">порядок задає код · 1 виклик моделі</text>
+<text x="960" y="130" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2428">Агент</text>
+<rect x="960" y="160" width="760" height="80" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="1340.0" y="209" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Запит студента</text>
+<rect x="960" y="310" width="760" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="1340.0" y="355" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Модель обирає наступний крок</text>
+<text x="1340.0" y="393" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">виклик або текст</text>
+<rect x="960" y="500" width="760" height="110" fill="#0E6B6E" stroke="#0E6B6E" stroke-width="2.1" rx="8"/>
+<text x="1340.0" y="545" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Застосунок перевіряє й виконує</text>
+<text x="1340.0" y="583" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#FFFFFF">результат — у контекст</text>
+<rect x="960" y="680" width="760" height="80" fill="#E6F3ED" stroke="#60B68D" stroke-width="2.1" rx="8"/>
+<text x="1340.0" y="729" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#207B56">Кінцевий стан</text>
+<polyline points="1340.0,240 1340.0,310" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="1240,420 1240,500" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="1255" y="470" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#5B6168">виклик</text>
+<polyline points="1440,500 1440,420" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="1455" y="470" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#5B6168">результат</text>
+<polyline points="1720,365 1760,365 1760,720 1720,720" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="1765" y="296" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="end" fill="#5B6168">текст</text>
+<polyline points="1340.0,610 1340.0,680" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="960" y="810" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#5B6168">порядок обирає модель · кілька викликів моделі</text>
+<text x="40" y="900" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2428">Сходи складності</text>
+<rect x="40" y="930" width="300" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="190.0" y="975" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Один виклик</text>
+<text x="190.0" y="1013" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">моделі</text>
+<rect x="390" y="930" width="300" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="540.0" y="975" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Ланцюжок</text>
+<text x="540.0" y="1013" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">промптів</text>
+<rect x="740" y="930" width="300" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="890.0" y="994" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Маршрутизація</text>
+<rect x="1090" y="930" width="300" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="1240.0" y="975" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Оркестратор</text>
+<text x="1240.0" y="1013" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">і виконавці</text>
+<rect x="1440" y="930" width="300" height="110" fill="#0E6B6E" stroke="#0E6B6E" stroke-width="2.1" rx="8"/>
+<text x="1590.0" y="994" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Агент</text>
+<polyline points="340,985.0 390,985.0" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="690,985.0 740,985.0" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="1040,985.0 1090,985.0" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="1390,985.0 1440,985.0" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
 </svg>

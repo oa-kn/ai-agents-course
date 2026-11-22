@@ -2,7 +2,7 @@
 
 Обидва провайдери викликаються через Responses API (`client.responses.create`): OpenAI радить його
 для нових застосунків, а OpenRouter приймає той самий формат за адресою https://openrouter.ai/api/v1/responses.
-Провайдера й модель обирають у файлі .env, код змінювати не треба (LECTURE_PRACTICE_GUIDE.md, крок 5):
+Провайдера й модель обирають у файлі .env, код змінювати не треба (LECTURE_PRACTICE_GUIDE.md, розділ 0.3):
 
     LLM_PROVIDER=openrouter              # або openai
     OPENROUTER_MODEL=...                 # необов'язково; типове значення — DEFAULT_OPENROUTER_MODEL нижче
@@ -88,7 +88,7 @@ def route() -> Route:
     load_env()
     provider = (_env("LLM_PROVIDER") or DEFAULT_PROVIDER).lower()
     if provider not in PROVIDERS:
-        raise ValueError(f"Невідомий LLM_PROVIDER={provider!r}: допустимі значення openrouter або openai (LECTURE_PRACTICE_GUIDE.md, крок 5)")
+        raise ValueError(f"Невідомий LLM_PROVIDER={provider!r}: допустимі значення openrouter або openai (LECTURE_PRACTICE_GUIDE.md, розділ 0.3)")
     base_url, model_var, default_model, key_name = PROVIDERS[provider]
     effort = (_env("OPENAI_REASONING_EFFORT") or DEFAULT_OPENAI_REASONING_EFFORT).lower() if provider == "openai" else None
     return Route(provider, base_url, _env(model_var) or default_model, key_name, effort)
@@ -101,7 +101,7 @@ def _client(base_url: str, key_name: str):
     key = _env(key_name)
     if not key or key.lower().startswith(("впишіть", "your-", "your_", "<")):
         raise MissingAPIKeyError(
-            f"Немає {key_name} у файлі .env. Створіть його за зразком .env.example (див. LECTURE_PRACTICE_GUIDE.md, крок 5)."
+            f"Немає {key_name} у файлі .env. Створіть його за зразком .env.example (див. LECTURE_PRACTICE_GUIDE.md, розділ 0.1)."
         )
     return OpenAI(base_url=base_url, api_key=key)
 

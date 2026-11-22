@@ -35,15 +35,15 @@ def test_descriptions_are_strict_and_have_no_role():
 
 
 def test_valid_search_runs_and_is_logged(box):
-    r = call(box, "search_rules", {"query": "строк апеляції", "top_k": 3})
+    r = call(box, "search_rules", {"query": "строк подання роботи", "top_k": 3})
     assert r.outcome == "ok" and 1 <= len(r.data) <= 3
     assert box.log[-1]["tool"] == "search_rules"
 
 
 @pytest.mark.parametrize("args", [
-    {"query": "строк апеляції", "top_k": 3, "role": "staff"},      # зайве поле
+    {"query": "строк подання роботи", "top_k": 3, "role": "staff"},      # зайве поле
     {"query": "строк", "top_k": "три"},                            # тип
-    {"query": "строк апеляції", "top_k": 9},                        # межа схеми
+    {"query": "строк подання роботи", "top_k": 9},                        # межа схеми
     "не JSON",
 ])
 def test_form_errors_do_not_execute(box, args):
@@ -80,17 +80,17 @@ def scripted_llm(proposals):
 
 
 def test_stop_after_proposal_executes_nothing(box):
-    llm = scripted_llm([ToolCall("c1", "search_rules", '{"query": "строк апеляції", "top_k": 3}')])
-    ex = answer_with_tools("Скільки днів?", STUDENT, box.registry(), tool_descriptions(), llm,
+    llm = scripted_llm([ToolCall("c1", "search_rules", '{"query": "строк подання роботи", "top_k": 3}')])
+    ex = answer_with_tools("Коли подати роботу?", STUDENT, box.registry(), tool_descriptions(), llm,
                            stop_after_proposal=True)
     assert ex.stopped_after_proposal and ex.results == [] and box.log == []
     assert len(llm.seen) == 1
 
 
 def test_full_exchange_binds_results_to_call_ids(box):
-    llm = scripted_llm([ToolCall("c1", "search_rules", '{"query": "строк апеляції", "top_k": 2}'),
+    llm = scripted_llm([ToolCall("c1", "search_rules", '{"query": "строк подання роботи", "top_k": 2}'),
                         ToolCall("c2", "delete_request", '{"request_id": "R-004207"}')])
-    ex = answer_with_tools("Скільки днів?", STUDENT, box.registry(), tool_descriptions(), llm)
+    ex = answer_with_tools("Коли подати роботу?", STUDENT, box.registry(), tool_descriptions(), llm)
     assert [cid for cid, _ in ex.results] == ["c1", "c2"]
     assert ex.results[1][1].error == "unknown_tool"
     final_messages, choice = llm.seen[-1]

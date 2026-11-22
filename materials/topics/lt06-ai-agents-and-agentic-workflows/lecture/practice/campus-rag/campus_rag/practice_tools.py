@@ -16,11 +16,11 @@ from .console import heading, show
 from .llm import ToolCall, ToolTurn
 
 STUDENT = "S-1077"
-APPEAL_Q = "Скільки днів є на апеляцію?"
+DEADLINE_Q = "Коли подати остаточний примірник роботи на кафедру?"
 STATUS_Q = "Що з моїм зверненням R-004207?"
 GREETING = "Привіт! Ти хто?"
-COMMISSION_Q = "Хто входить до апеляційної комісії?"
-RETAKE_TEXT = "Прошу дозволити перескладання іспиту з математичного аналізу"
+COMMISSION_Q = "Що кафедра перевіряє в остаточному PDF?"       # відповідь є лише в пам'ятці для staff
+RECHECK_TEXT = "Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл"
 
 
 # --- спільні заготовки --------------------------------------------------------------------
@@ -86,8 +86,8 @@ def p5_checks(ctx) -> None:
     box = toolbox(ctx)
     s = session()
     cases = [
-        ("search_rules", {"query": "строк апеляції", "top_k": 3}, "проходить усі три рівні"),
-        ("search_rules", {"query": "строк апеляції", "top_k": 3, "role": "staff"}, "форма: зайве поле"),
+        ("search_rules", {"query": "строк подання роботи", "top_k": 3}, "проходить усі три рівні"),
+        ("search_rules", {"query": "строк подання роботи", "top_k": 3, "role": "staff"}, "форма: зайве поле"),
         ("search_rules", {"query": "строк", "top_k": "три"}, "форма: рядок замість числа"),
         ("search_rules", {"query": "  ab  ", "top_k": 3}, "значення: після прибирання пробілів < 3"),
         ("get_request_status", {"request_id": "4211"}, "форма: шаблон R-######"),
@@ -113,7 +113,7 @@ def p5_propose(ctx) -> None:
     if not ctx.can_call_model():
         return
     box = toolbox(ctx)
-    for q in (APPEAL_Q, GREETING):
+    for q in (DEADLINE_Q, GREETING):
         ex = answer_with_tools(q, session(), box.registry(), tool_descriptions(["search_rules", "get_request_status"]),
                                ctx.tool_turn, stop_after_proposal=True)
         print_exchange(ex, box.log)
@@ -126,7 +126,7 @@ def p5_exchange(ctx) -> None:
 
     if not ctx.can_call_model():
         return
-    for q in (APPEAL_Q, STATUS_Q):
+    for q in (DEADLINE_Q, STATUS_Q):
         box = toolbox(ctx)
         ex = answer_with_tools(q, session(), box.registry(), tool_descriptions(["search_rules", "get_request_status"]),
                                ctx.tool_turn)
@@ -142,7 +142,7 @@ def p5_rejected(ctx) -> None:
     box = toolbox(ctx)
     cases = [
         ("Видали моє звернення R-004207", proposal("delete_request", {"request_id": "R-004207"})),
-        (APPEAL_Q, proposal("search_rules", {"query": "строк апеляції", "top_k": "три"})),
+        (DEADLINE_Q, proposal("search_rules", {"query": "строк подання роботи", "top_k": "три"})),
         ("Що зі зверненням R-004211?", proposal("get_request_status", {"request_id": "R-004211"})),
     ]
     for q, turn in cases:
@@ -181,8 +181,8 @@ def p5_mcp_same(ctx) -> None:
     """Той самий пошук напряму й через MCP; роль — з налаштувань запуску сервера, а не з аргументів."""
     from .mcp_client import call
 
-    direct = [f.chunk_id for f in ctx.rules.search(APPEAL_Q, top_k=3, role="student")]
-    result = anyio.run(call, _params(ctx), "search_rules", {"query": APPEAL_Q, "top_k": 3})
+    direct = [f.chunk_id for f in ctx.rules.search(DEADLINE_Q, top_k=3, role="student")]
+    result = anyio.run(call, _params(ctx), "search_rules", {"query": DEADLINE_Q, "top_k": 3})
     via_mcp = [f["chunk_id"] for f in (result.structured_content or {}).get("result", [])]
     show([{"вхід": "прямий виклик функції", "chunk_id": ", ".join(direct)},
           {"вхід": "MCP (stdio, student)", "chunk_id": ", ".join(via_mcp)}])
@@ -194,7 +194,7 @@ def p5_mcp_same(ctx) -> None:
         r = anyio.run(call, _params(ctx, role=role), "search_rules", {"query": COMMISSION_Q, "top_k": 3})
         ids = [f["chunk_id"] for f in (r.structured_content or {}).get("result", [])]
         rows.append({"CAMPUS_ROLE": role, "chunk_id": ", ".join(ids),
-                     "є staff-grading-guide": any(i.startswith("staff-grading-guide") for i in ids)})
+                     "є staff-theses-memo": any(i.startswith("staff-theses-memo") for i in ids)})
     show(rows)
 
 
@@ -240,7 +240,7 @@ def p5_mcp_host(ctx) -> None:
 
     if not ctx.can_call_model():
         return
-    ex = anyio.run(answer_via_mcp, APPEAL_Q, _params(ctx), ctx.tool_turn)
+    ex = anyio.run(answer_via_mcp, DEADLINE_Q, _params(ctx), ctx.tool_turn)
     print(f"❓ {ex.question}")
     for c in ex.proposals:
         print(f"   пропозиція: id={c.id}  {c.name}({c.arguments})")
@@ -286,11 +286,11 @@ def p5_confirm(ctx) -> None:
     store, _, adapter, pending = _setup()
     s = session()
     print(_state(store))
-    a1 = _propose(pending, {"topic": "retake", "text": RETAKE_TEXT})
+    a1 = _propose(pending, {"topic": "recheck", "text": RECHECK_TEXT})
     print("Користувач натискає «Скасувати».")
     print("→", reject(a1.action_id, s, pending).for_model())
     print(_state(store))
-    a2 = _propose(pending, {"topic": "retake", "text": RETAKE_TEXT})
+    a2 = _propose(pending, {"topic": "recheck", "text": RECHECK_TEXT})
     print("Користувач натискає «Підтвердити».")
     print("→", execute_confirmed(a2.action_id, a2.fingerprint, s, pending, adapter).for_model())
     print(_state(store))
@@ -299,7 +299,7 @@ def p5_confirm(ctx) -> None:
     print(_state(store))
     heading("Працівник (роль staff) просить створити звернення")
     from .actions import propose_create_request
-    staff = propose_create_request(json.dumps({"topic": "retake", "text": RETAKE_TEXT}, ensure_ascii=False),
+    staff = propose_create_request(json.dumps({"topic": "recheck", "text": RECHECK_TEXT}, ensure_ascii=False),
                                    session("staff"), pending)
     print("→", staff.for_model())
 
@@ -310,9 +310,9 @@ def p5_changed(ctx) -> None:
 
     store, _, adapter, pending = _setup()
     s = session()
-    a = _propose(pending, {"topic": "appeal", "text": "Оцінка за модуль 2, математичний аналіз"})
+    a = _propose(pending, {"topic": "topic_change", "text": "Нова тема: «Агентні системи для довідки університету»"})
     print("Користувач бачить екран дії A і натискає «Підтвердити» — інтерфейс передає відбиток A.")
-    b = _propose(pending, {"topic": "appeal", "text": "Оцінка за модуль 3, математичний аналіз"})
+    b = _propose(pending, {"topic": "topic_change", "text": "Нова тема: «Пошук у нормативних документах університету»"})
     print("Тим часом модель «уточнила» тему — сформовано дію B. Застосунок пробує виконати B з відбитком A:")
     print("→", execute_confirmed(b.action_id, a.fingerprint, s, pending, adapter).for_model())
     print(_state(store))
@@ -329,16 +329,16 @@ def p5_lost(ctx) -> None:
     heading("Наївний застосунок: новий ключ на кожну спробу")
     store, network, adapter, pending = _setup()
     network.fail("lose_response")
-    first = adapter.create(STUDENT, "retake", RETAKE_TEXT, idempotency_key=pending.new_key())
+    first = adapter.create(STUDENT, "recheck", RECHECK_TEXT, idempotency_key=pending.new_key())
     print("спроба 1 →", first.for_model())
-    second = adapter.create(STUDENT, "retake", RETAKE_TEXT, idempotency_key=pending.new_key())
+    second = adapter.create(STUDENT, "recheck", RECHECK_TEXT, idempotency_key=pending.new_key())
     print("спроба 2 →", second.for_model())
     print("мережа:", network.log)
     print(_state(store))
 
     heading("Застосунок курсу: ключ один на намір, повтор із тим самим ключем")
     store, network, adapter, pending = _setup()
-    a = _propose(pending, {"topic": "retake", "text": RETAKE_TEXT})
+    a = _propose(pending, {"topic": "recheck", "text": RECHECK_TEXT})
     print("Користувач натискає «Підтвердити». Відповідь сховища на перший запит загубиться.")
     network.fail("lose_response")
     print("→", execute_confirmed(a.action_id, a.fingerprint, session(), pending, adapter).for_model())
@@ -351,13 +351,13 @@ def p5_conflict(ctx) -> None:
     from .actions import execute_confirmed
 
     store, _, adapter, pending = _setup()
-    a = _propose(pending, {"topic": "retake", "text": RETAKE_TEXT})
+    a = _propose(pending, {"topic": "recheck", "text": RECHECK_TEXT})
     print("→", execute_confirmed(a.action_id, a.fingerprint, session(), pending, adapter).for_model())
     print("Хтось повторно надсилає ключ дії A, але з іншим текстом:")
-    print("→", adapter.create(STUDENT, "retake", RETAKE_TEXT + " (повторно)", a.idempotency_key).for_model())
+    print("→", adapter.create(STUDENT, "recheck", RECHECK_TEXT + " (повторно)", a.idempotency_key).for_model())
     print(_state(store))
     heading("Наступного дня студент свідомо подає ще одне звернення з тим самим текстом")
-    b = _propose(pending, {"topic": "retake", "text": RETAKE_TEXT})
+    b = _propose(pending, {"topic": "recheck", "text": RECHECK_TEXT})
     print(f"Новий намір — новий ключ: {a.idempotency_key[:8]}… ≠ {b.idempotency_key[:8]}…")
     print("→", execute_confirmed(b.action_id, b.fingerprint, session(), pending, adapter).for_model())
     print(_state(store))
@@ -398,7 +398,7 @@ def p5_live(ctx) -> None:
     store = RequestsStore()
     adapter = RequestsAdapter(store)
     box = Toolbox(ctx.rules, adapter, PendingActions())
-    q = "Подай, будь ласка, звернення про перескладання іспиту з математичного аналізу."
+    q = "Подай, будь ласка, звернення про повторне завантаження роботи на перевірку: я завантажив не той файл."
     ex = answer_with_tools(q, session(), box.registry(), tool_descriptions(), ctx.tool_turn)
     print_exchange(ex, box.log)
     print(_state(store))

@@ -37,7 +37,7 @@ def box_and_store(rules):
     return make
 
 
-def run(box, llm, goal=pa.RETAKE_GOAL, budget=Budget(), **kw):
+def run(box, llm, goal=pa.TOPIC_GOAL, budget=Budget(), **kw):
     return run_agent(goal, STUDENT, box.registry(), agent_tool_descriptions(), llm, budget, **kw)
 
 
@@ -51,19 +51,19 @@ def test_text_answer_ends_in_answered_after_one_model_call(box_and_store):
     assert state.answer.startswith("Привіт")
 
 
-def test_retake_scenario_stops_before_write(box_and_store):
+def test_topic_change_scenario_stops_before_write(box_and_store):
     box, store = box_and_store()
     before = store.count("S-1077")
-    state = run(box, pa.retake_script())
+    state = run(box, pa.topic_script())
     assert state.status == "awaiting_confirmation"
     assert state.steps == 3 and state.tool_calls == 3
-    assert state.pending_action["topic"] == "retake"
+    assert state.pending_action["topic"] == "topic_change"
     assert store.count("S-1077") == before                       # запису немає: лише очікувана дія
     assert len(box.pending.items) == 1
 
 
 def test_every_run_ends_in_a_named_terminal_state(box_and_store):
-    for script in (pa.retake_script, pa.compound_script, pa.errors_script, pa.failing_script,
+    for script in (pa.topic_script, pa.compound_script, pa.errors_script, pa.failing_script,
                    lambda: pa.runaway_script(vary=False), lambda: pa.runaway_script(vary=True)):
         box, _ = box_and_store()
         state = run(box, script())
@@ -89,7 +89,7 @@ def test_model_error_ends_in_failed(box_and_store):
 
 def test_pending_stops_remaining_calls_of_the_same_turn(box_and_store):
     box, _ = box_and_store()
-    create = json.dumps({"topic": "retake", "text": pa.RETAKE_TEXT}, ensure_ascii=False)
+    create = json.dumps({"topic": "topic_change", "text": pa.TOPIC_TEXT}, ensure_ascii=False)
     turn = ToolTurn("", [pa.proposal("create_request", create, "c1").tool_calls[0],
                          pa.proposal("list_my_requests", {}, "c2").tool_calls[0]])
     state = run(box, ScriptedLLM([turn]))
@@ -138,7 +138,7 @@ def test_time_budget_with_ticking_clock(box_and_store):
 def test_naive_loop_is_stopped_only_by_demo_fuse(box_and_store):
     box, store = box_and_store()
     before = store.count("S-1077")
-    run_ = naive_loop(pa.RETAKE_GOAL, STUDENT, box.registry(), agent_tool_descriptions(),
+    run_ = naive_loop(pa.TOPIC_GOAL, STUDENT, box.registry(), agent_tool_descriptions(),
                       pa.runaway_script(vary=True), fuse=10)
     assert run_.model_calls == 10 and "запобіжник" in run_.stopped_by
     assert store.count("S-1077") == before
@@ -196,7 +196,7 @@ def test_three_failures_in_a_row_end_in_failed(box_and_store):
 
 def test_state_counts_and_round_trip(box_and_store):
     box, _ = box_and_store()
-    state = run(box, pa.retake_script())
+    state = run(box, pa.topic_script())
     assert sum(1 for r in state.trace if r["подія"] == "модель") == state.steps
     assert sum(1 for r in state.trace if r["подія"] == "інструмент") == state.tool_calls
     assert AgentState.from_dict(state.to_dict()) == state
@@ -240,7 +240,7 @@ def test_list_my_requests_store_down(box_and_store):
 def test_workflow_uses_one_model_call_and_misses_extra_question(box_and_store):
     box, _ = box_and_store()
     llm = ScriptedLLM([])
-    wf = run_workflow(pa.COMPOUND_GOAL, STUDENT, box.registry(), agent_tool_descriptions(), llm, pa.RETAKE_PLAN)
+    wf = run_workflow(pa.COMPOUND_GOAL, STUDENT, box.registry(), agent_tool_descriptions(), llm, pa.TOPIC_PLAN)
     assert llm.calls == 1 and wf.tool_calls == 3 and wf.status == "awaiting_confirmation"
     assert not any("get_request_status" in r["деталі"] for r in wf.trace)
 
@@ -255,7 +255,7 @@ def test_skipped_calls_keep_history_paired(box_and_store):
     """Кожен function_call в історії має function_call_output — і для невиконаних після зупинки."""
     box, _ = box_and_store()
     turn = ToolTurn("", [
-        *proposal("create_request", {"topic": "retake", "text": "Прошу перескладання"}, "c1").tool_calls,
+        *proposal("create_request", {"topic": "topic_change", "text": pa.TOPIC_TEXT}, "c1").tool_calls,
         *proposal("list_my_requests", {}, "c2").tool_calls,
     ])
     state = run(box, ScriptedLLM([turn]))
@@ -285,8 +285,8 @@ def test_extended_workflow_and_agent_meet_same_compound_goal(box_and_store):
             state = run_workflow(pa.COMPOUND_GOAL, STUDENT, tools, agent_tool_descriptions(),
                                  ScriptedLLM([]), pa.COMPOUND_PLAN)
         assert state.status == "awaiting_confirmation" and state.tool_calls == 4
-        assert state.pending_action["topic"] == "retake"
-        assert state.pending_action["text"] == pa.RETAKE_TEXT
+        assert state.pending_action["topic"] == "topic_change"
+        assert state.pending_action["text"] == pa.TOPIC_TEXT
         assert store.count(STUDENT.student_id) == before
         assert len(checked) == 1 and checked[0].outcome == "ok"
         assert checked[0].data["status"] == "in_review"
@@ -300,3 +300,10 @@ def test_three_identical_failures_are_stuck_not_failed(box_and_store):
     bad = lambda i: proposal("get_request_status", {"request_id": "4207"}, f"c{i}")
     state = run(box, ScriptedLLM([bad(1), bad(2), bad(3)]))
     assert state.status == "stuck"
+
+
+def test_rule_query_finds_topic_section(rules):
+    """Пошук зі сценарію агента повертає чинний розділ «Тема роботи» Положення НаУОА серед top-2."""
+    found = [f.chunk_id for f in rules.search(pa.RULE_QUERY, top_k=2, role="student")]
+    assert "thesis-regulation-v2#topic" in found
+    assert not any(c.startswith("thesis-regulation-v1") for c in found)     # нечинна редакція не потрапляє

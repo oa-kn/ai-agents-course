@@ -1,4 +1,4 @@
-"""Діагностика середовища: `python -m campus_rag.check` (SETUP.md, крок 7).
+"""Діагностика середовища: `python -m campus_rag.check` (LECTURE_PRACTICE_GUIDE.md, розділ 0.2).
 
 Перевіряє по черзі: Python і бібліотеки → дані курсу → моделі в кеші → індекс → ключ моделі
 генерації → сервер MCP на заглушках (тема 5) → цикл агента на записаній відповіді (тема 6). Нічого не завантажує й не викликає платних API.
@@ -64,10 +64,10 @@ def check_python(r: Report) -> None:
         r.line(OK, found)
     elif (v.major, v.minor) == COURSE_PYTHON[:2]:
         r.line(WARN, f"{found} — версія курсу 3.14.7",
-               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (SETUP.md, кроки 2–3)")
+               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (LECTURE_PRACTICE_GUIDE.md, розділ 0.1)")
     else:
         r.line(FAIL, f"{found} — версія курсу 3.14.7",
-               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (SETUP.md, кроки 1–3)")
+               "Видаліть .venv і створіть знову: uv venv --python 3.14.7 .venv (LECTURE_PRACTICE_GUIDE.md, розділ 0.1)")
     if sys.prefix == sys.base_prefix:
         r.line(WARN, "запущено не з віртуального середовища .venv",
                "Запускайте .venv\\Scripts\\python -m campus_rag.check (Windows) або .venv/bin/python -m campus_rag.check")
@@ -82,7 +82,7 @@ def check_python(r: Report) -> None:
             r.line(OK, f"{dist} {ver} — {purpose}")
         except Exception as err:                       # ImportError або збій під час імпорту
             r.line(FAIL, f"{dist} — {purpose}: {type(err).__name__}",
-                   "uv pip install -r requirements.txt -c constraints.txt (SETUP.md, крок 3)")
+                   "uv pip install -r requirements.txt -c constraints.txt (LECTURE_PRACTICE_GUIDE.md, розділ 0.1)")
 
 
 def check_data(r: Report) -> None:
@@ -119,8 +119,8 @@ def check_models(r: Report) -> None:
     if found:
         r.line(OK, f"{EMBEDDING_MODEL} — {found}")
     else:
-        r.line(FAIL, f"{EMBEDDING_MODEL} не завантажена", "python -m campus_rag.download (SETUP.md, крок 4)")
-    r.line(OK, f"HF_TOKEN {'задано (значення не показується)' if os.getenv('HF_TOKEN') else 'не задано — необов’язково, лише вищі ліміти Hugging Face (SETUP.md, крок 4)'}")
+        r.line(FAIL, f"{EMBEDDING_MODEL} не завантажена", "python -m campus_rag.download (LECTURE_PRACTICE_GUIDE.md, розділ 0.1)")
+    r.line(OK, f"HF_TOKEN {'задано (значення не показується)' if os.getenv('HF_TOKEN') else 'не задано — необов’язково, лише вищі ліміти Hugging Face (LECTURE_PRACTICE_GUIDE.md, розділ 0.1)'}")
     rerank = _cached(RERANKER_MODEL) or _cached(LIGHT_RERANKER_MODEL)
     if rerank:
         r.line(OK, f"модель повторного ранжування — {rerank}")
@@ -128,7 +128,7 @@ def check_models(r: Report) -> None:
         r.line(OK, "повторне ранжування вимкнено (CAMPUS_NO_RERANK=1): полегшений режим, без v4")
     else:
         r.line(WARN, "модель повторного ранжування не завантажена",
-               "python -m campus_rag.download (SETUP.md, крок 4) або CAMPUS_NO_RERANK=1 у .env (розділ 9)")
+               "python -m campus_rag.download (LECTURE_PRACTICE_GUIDE.md, розділ 0.1) або CAMPUS_NO_RERANK=1 у .env (LECTURE_PRACTICE_GUIDE.md, розділ 0.4)")
 
 
 def check_index(r: Report) -> None:
@@ -154,6 +154,13 @@ def check_index(r: Report) -> None:
     except Exception as err:
         r.line(WARN, f"колекцію не вдалося відкрити: {type(err).__name__}",
                "Папку data/qdrant може тримати інший процес (зошит або сервіс): закрийте його й повторіть")
+    from .source_chat import index_root
+    kn3 = index_root() / "kn-3-demo" / "campus_meta.json"
+    if kn3.exists():
+        r.line(OK, f"індекс практики КН-3 для вебчату — {kn3.parent}")
+    else:
+        r.line(WARN, "індекс практики КН-3 для вебчату ще не побудовано",
+               "python -m campus_rag.index --source kn-3-demo (LECTURE_PRACTICE_GUIDE.md, розділ 1)")
 
 
 def check_llm(r: Report, live: bool) -> None:
@@ -161,7 +168,7 @@ def check_llm(r: Report, live: bool) -> None:
     from . import llm
     env_file = find_env_file()
     r.line(OK if env_file else WARN, f".env: {env_file or 'не знайдено'}",
-           "" if env_file else "Скопіюйте .env.example у .env і вставте ключ (LECTURE_PRACTICE_GUIDE.md, крок 5)")
+           "" if env_file else "Скопіюйте .env.example у .env і вставте ключ (LECTURE_PRACTICE_GUIDE.md, розділ 0.1)")
     try:
         route = llm.route()
     except ValueError as err:
@@ -181,7 +188,7 @@ def check_llm(r: Report, live: bool) -> None:
                        f"token: {result.prompt_tokens} вхід / {result.completion_tokens} вихід)")
         except Exception as err:
             r.line(FAIL, f"живий запит не вдався: {type(err).__name__}: {str(err)[:160]}",
-                   "Перевірте ключ і чи доступна безкоштовна модель (LECTURE_PRACTICE_GUIDE.md, крок 5; «Типові помилки»)")
+                   "Перевірте ключ і чи доступна безкоштовна модель (LECTURE_PRACTICE_GUIDE.md, розділ 0.3; «Типові помилки»)")
             return
         check_tools_model(r)
 
@@ -191,18 +198,18 @@ def check_tools_model(r: Report) -> None:
     from . import llm
     from .tools import tool_descriptions
     try:
-        turn = llm.chat_tools([{"role": "user", "content": "Скільки днів є на апеляцію? Скористайся пошуком."}],
+        turn = llm.chat_tools([{"role": "user", "content": "Коли подати остаточний примірник роботи на кафедру? Скористайся пошуком."}],
                               tool_descriptions(["search_rules"]), retries=0)
     except Exception as err:
         r.line(FAIL, f"запит з tools ({llm.model_name()}): {type(err).__name__}: {str(err)[:160]}",
-               "Модель має підтримувати tools у Responses API (LECTURE_PRACTICE_GUIDE.md, крок 5)")
+               "Модель має підтримувати tools у Responses API (LECTURE_PRACTICE_GUIDE.md, розділ 0.3)")
         return
     if turn.tool_calls:
         c = turn.tool_calls[0]
         r.line(OK, f"запит з tools: пропозиція {c.name}({c.arguments}) за {turn.seconds:.1f} с")
     else:
         r.line(WARN, f"модель {llm.model_name()} відповіла текстом без пропозиції виклику",
-               "Для практики теми 5 оберіть модель із підтримкою tools (LECTURE_PRACTICE_GUIDE.md, крок 5)")
+               "Для практики теми 5 оберіть модель із підтримкою tools (LECTURE_PRACTICE_GUIDE.md, розділ 0.3)")
 
 
 def check_mcp(r: Report) -> None:
@@ -230,7 +237,7 @@ def check_agent_loop(r: Report) -> None:
         r.line(OK, f"цикл виконано: кінцевий стан {state.status}; кроків: {state.steps}")
     except Exception as err:
         r.line(FAIL, f"цикл агента не виконався: {type(err).__name__}: {str(err)[:160]}",
-               "uv pip install -r requirements.txt -c constraints.txt (SETUP.md, крок 3)")
+               "uv pip install -r requirements.txt -c constraints.txt (LECTURE_PRACTICE_GUIDE.md, розділ 0.1)")
 
 
 def main() -> int:

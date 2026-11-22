@@ -1,7 +1,8 @@
 """Розділи 3.4–3.7, 3.11–3.12: BM25, векторний пошук, сховище Qdrant, фільтри, RRF
 і життєвий цикл індексу (стабільні ідентифікатори, оновлення, видалення, переіндексація).
 
-Запуск `python -m campus_rag.index` будує індекс у data/qdrant і друкує, що вийшло.
+Запуск `python -m campus_rag.index` будує індекс у data/qdrant і друкує, що вийшло;
+`python -m campus_rag.index --source kn-3-demo` — індекс набору для вебчату в data/source-index.
 """
 
 from __future__ import annotations
@@ -305,8 +306,23 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Побудова локального індексу «Кампусу».")
     parser.add_argument("--university", type=Path, metavar="ROOT",
                         help="Папка для нового індексу загальноуніверситетських матеріалів.")
+    parser.add_argument("--source", choices=("kn-3-demo", "mup-2", "university"),
+                        help="Набір для вебчату: індекс у data/source-index/<набір> або в CAMPUS_SOURCE_INDEX_ROOT.")
     args = parser.parse_args()
     load_env()
+    if args.source:
+        from .source_chat import index_root, source_documents
+
+        if os.getenv("QDRANT_URL"):
+            parser.error("Індекс набору будується лише локально: приберіть QDRANT_URL з .env.")
+        target = index_root() / args.source
+        chunks = load_chunks("headings", docs_dir=source_documents(args.source))
+        if not chunks:
+            parser.error(f"Немає текстів набору в {source_documents(args.source)}.")
+        index = CampusIndex(chunks, get_embedder("e5"), path=target)
+        index.close()
+        print(f"Індекс набору «{args.source}» у {target}: {len(chunks)} фрагментів.")
+        return
     if args.university:
         from .source_chat import source_documents
 
@@ -322,7 +338,7 @@ def main() -> None:
     print(f"Фрагментів: {len(chunks)}. Рахую вектори моделлю…")
     index = CampusIndex(chunks, get_embedder("e5"))
     print(f"Індекс у {QDRANT_PATH}: {len(chunks)} фрагментів, вектор {index.P.shape[1]} вимірів.")
-    for cid, score in index.vector_search("Скільки днів є на апеляцію?", "student", date.today(), k=3):
+    for cid, score in index.vector_search("Коли подати остаточний примірник роботи на кафедру?", "student", date.today(), k=3):
         print(f"  {score:.3f}  {cid}")
     index.close()
 

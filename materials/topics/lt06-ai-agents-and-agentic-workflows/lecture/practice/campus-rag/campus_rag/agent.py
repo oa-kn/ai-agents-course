@@ -31,7 +31,7 @@ TERMINAL_STATES = ("answered", "awaiting_confirmation", "budget_exhausted", "stu
 AGENT_SYSTEM = (
     "Ти — агент довідки «Кампус» для студентів. Ти можеш викликати інструменти кілька разів поспіль, "
     "щоб виконати прохання студента. Перед поданням нового звернення перевір власні звернення студента "
-    "(list_my_requests) і правило в довіднику (search_rules). Звернення не створюється одразу: "
+    "(list_my_requests) і правило в документах НаУОА (search_rules). Звернення не створюється одразу: "
     "create_request лише готує дію, яку студент має підтвердити в інтерфейсі. Ніколи не стверджуй, що дію "
     "виконано, якщо результат інструмента цього не підтверджує. Не повторюй виклик із тими самими "
     "аргументами, якщо вже отримав результат. Коли відповідь готова, відповідай текстом без виклику."
@@ -225,13 +225,25 @@ def tool_step(state: AgentState, tools: dict[str, Handler], session: Session, bu
 
 def run_agent(goal: str, session: Session, tools: dict[str, Handler], descriptions: list[dict], llm: LLM,
               budget: Budget = Budget(), clock: Clock = time.monotonic,
-              history: list[dict] | None = None) -> AgentState:
+              history: list[dict] | None = None, *, system: str = AGENT_SYSTEM,
+              on_event: Callable[[dict], None] | None = None) -> AgentState:
     """Обмежений цикл агента: виконується, доки не настане один із п'яти кінцевих станів."""
-    state = new_state(goal, clock, history=history)
+    state = new_state(goal, clock, system=system, history=history)
+    emitted = 0
+
+    def publish_events() -> None:
+        nonlocal emitted
+        if on_event is not None:
+            for event in state.trace[emitted:]:
+                on_event(event)
+            emitted = len(state.trace)
+
     while not state.done:
         model_step(state, llm, descriptions, budget, clock)
+        publish_events()
         if not state.done:
             tool_step(state, tools, session, budget)
+            publish_events()
     return state
 
 

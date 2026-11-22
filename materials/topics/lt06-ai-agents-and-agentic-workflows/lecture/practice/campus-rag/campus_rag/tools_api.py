@@ -2,8 +2,7 @@
 
 Ендпоінти підключає `api.py`, тож вони працюють у тому самому сервісі, що й `/ask` теми 4:
     python -m uvicorn campus_rag.api:app --port 8601
-Запити лекційної практики — requests/p5-1-tools.http, p5-2-mcp.http, p5-3-actions.http (VS Code, REST Client)
-і колекція Postman; той самий перелік — на сторінці http://127.0.0.1:8601/docs. Ті самі етапи з графічним
+Окремий запит можна надіслати зі сторінки Swagger http://127.0.0.1:8601/docs. Ті самі етапи з графічним
 слідом показує технічний чат /ui, версія v10 (chat_tools.py); він бере стан і функції звідси.
 
 Обмін із моделлю — `/tools/chat` і `/tools/chat/replay`: адресу `/chat` займає технічний чат теми 4.
@@ -169,7 +168,7 @@ class ToolCallBody(BaseModel):
     arguments: dict[str, Any] | str = Field(
         description="Аргументи так, як їх повертає модель: об'єкт або рядок JSON (рядок дозволяє показати "
                     "неправильний JSON)",
-        examples=[{"query": "строк апеляції", "top_k": 3}])
+        examples=[{"query": "строк подання роботи", "top_k": 3}])
 
 
 @router.post("/tools/{name}/call", tags=[T1],
@@ -186,7 +185,7 @@ def tools_call(body: ToolCallBody, name: str = Path(examples=["search_rules"]), 
 
 
 class ChatBody(BaseModel):
-    question: str = Field(examples=["Скільки днів є на апеляцію?"])
+    question: str = Field(examples=["Коли подати остаточний примірник роботи на кафедру?"])
     tools: list[Literal["search_rules", "get_request_status", "create_request"]] = Field(
         default_factory=lambda: list(TOOLS_READ), description="Які інструменти показати моделі в цьому виклику")
     tool_choice: Literal["auto", "required", "none"] = "auto"
@@ -242,6 +241,8 @@ def _run(fn, *args):
     Запити /mcp/* виконуються по черзі: два одночасні сервери з моделями пошуку не вмістяться в 8 ГБ."""
     factory = getattr(asyncio, "ProactorEventLoop", None) if sys.platform == "win32" else None
     with _mcp_lock:
+        from .mcp_session import close_connections
+        close_connections()  # діагностика не тримає ще одну копію моделей поруч із чат-з'єднанням
         return asyncio.run(fn(*args), loop_factory=factory)
 
 
@@ -271,7 +272,7 @@ def mcp_server(role: str = Query("student", pattern="^(student|staff)$", descrip
 
 
 class McpCallBody(BaseModel):
-    arguments: dict[str, Any] = Field(examples=[{"query": "Скільки днів є на апеляцію?", "top_k": 3}])
+    arguments: dict[str, Any] = Field(examples=[{"query": "Коли подати остаточний примірник роботи на кафедру?", "top_k": 3}])
     role: Literal["student", "staff"] = "student"
 
 
@@ -292,7 +293,7 @@ def mcp_call(body: McpCallBody, name: str = Path(examples=["search_rules"])) -> 
 
 
 class CompareBody(BaseModel):
-    query: str = Field("Скільки днів є на апеляцію?", examples=["Хто входить до апеляційної комісії?"])
+    query: str = Field("Коли подати остаточний примірник роботи на кафедру?", examples=["Що кафедра перевіряє в остаточному PDF?"])
     role: Literal["student", "staff"] = "student"
     top_k: int = Field(3, ge=1, le=5)
 
@@ -311,7 +312,7 @@ def mcp_compare(body: CompareBody) -> dict:
 
 
 @router.get("/mcp/resources/{doc_id}", tags=[T2], summary="Resource сервера: campus://docs/{doc_id}")
-def mcp_resource(doc_id: str = Path(examples=["retake-rule"]), role: str = Query("student", pattern="^(student|staff)$", description="Роль, з якою host запускає сервер")) -> dict:
+def mcp_resource(doc_id: str = Path(examples=["repeat-defense"]), role: str = Query("student", pattern="^(student|staff)$", description="Роль, з якою host запускає сервер")) -> dict:
     from .mcp_client import read_or_error
     uri = f"campus://docs/{doc_id}"
     try:
@@ -324,7 +325,7 @@ def mcp_resource(doc_id: str = Path(examples=["retake-rule"]), role: str = Query
 
 
 class PromptBody(BaseModel):
-    topic: str = Field("перескладання", examples=["апеляція"])
+    topic: str = Field("повторне завантаження на перевірку", examples=["зміна теми кваліфікаційної роботи"])
 
 
 @router.post("/mcp/prompts/ask_about_rule", tags=[T2], summary="Prompt сервера: шаблон, який обирає користувач "
@@ -339,7 +340,7 @@ def mcp_prompt(body: PromptBody) -> dict:
 
 
 class McpChatBody(BaseModel):
-    question: str = Field(examples=["Скільки днів є на апеляцію?"])
+    question: str = Field(examples=["Коли подати остаточний примірник роботи на кафедру?"])
     role: Literal["student", "staff"] = "student"
 
 
@@ -395,8 +396,8 @@ def requests_one(request_id: str = Path(examples=["R-004207"]), s=Depends(sessio
 
 
 class CreateBody(BaseModel):
-    topic: Literal["appeal", "retake", "certificate"] = "retake"
-    text: str = Field("Прошу дозволити перескладання іспиту з математичного аналізу", min_length=10, max_length=1000)
+    topic: Literal["topic_change", "recheck", "certificate"] = "recheck"
+    text: str = Field("Прошу відкрити повторне завантаження роботи в Moodle: я завантажив не той файл", min_length=10, max_length=1000)
 
 
 @router.post("/requests", tags=[T3], status_code=201,

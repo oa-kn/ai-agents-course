@@ -212,44 +212,23 @@
 <h2 id="settings-title">Конфігурація запиту</h2>
 <div class="config" id="config">
 <label>Роль <select id="role" disabled></select></label>
-<label>Версія конвеєра <select id="version" disabled></select></label>
-<p class="version-note">v9 — пам’ять і RAG (тема 4); v10 — інструменти, MCP і підтвердження дій (тема 5).</p>
-<label class="v10-only">Інструменти надає <select id="tool-source" disabled></select></label>
-<label class="v10-only">Студент сесії <select id="student" disabled></select></label>
-<div class="date-field"><label>Сьогодні <input type="date" id="today" disabled required></label><button type="button" id="eval-date" disabled>Дата еталону</button></div>
+<label>Студент сесії <select id="student" disabled></select></label>
 <div>Сесія: <span id="session" class="mono session"></span></div><button type="button" id="new-session" disabled>Нова сесія</button>
 <span id="model" class="muted"></span>
 </div>
 <details id="source-prompts" hidden><summary>Промпти</summary><div id="source-prompt-list"></div></details>
-<fieldset class="faults" id="faults"><legend>Заплановані збої</legend></fieldset>
+<details><summary>Контрольований показ</summary><label>Сценарій <select id="demo"><option value="">Жива розмова</option><option value="repeat">Марний повтор</option><option value="budget">Вичерпаний бюджет</option></select></label></details>
 <div class="dialog-actions"><button type="button" id="cancel-config">Скасувати</button><button type="submit" id="apply-config" class="primary">OK</button></div>
 </form>
 </dialog>
 <main>
 <section class="chat" id="chat" aria-labelledby="chat-title">
 <div class="chat-head"><h2 id="chat-title">Розмова</h2><button id="theme" aria-pressed="true">Світла тема</button></div>
-<div id="messages" class="messages" aria-live="polite"><p class="muted" id="welcome">Запитайте про правила кампусу.</p></div>
+<div id="messages" class="messages" aria-live="polite"><p class="muted" id="welcome">Запитайте про документи до захисту практики КН-3.</p></div>
 <form id="form" class="composer">
-<label id="demo-control" hidden>Режим <select id="demo-operation" disabled>
-<option value="">Розмова з моделлю</option>
-<option value="reset">Початковий стан (скинути демодані)</option>
-<option value="contracts">Контракти інструментів</option>
-<option value="call">Ручний виклик</option>
-<option value="replay">Replay пропозицій</option>
-<option value="mcp_list">MCP: tools/list</option>
-<option value="mcp_compare">MCP: порівняти з прямим пошуком</option>
-<option value="mcp_call">MCP: tools/call</option>
-<option value="mcp_resource">MCP: resources/read</option>
-<option value="mcp_prompt">MCP: prompts/get</option>
-<option value="filesystem">Готовий Filesystem MCP</option>
-<option value="naive_retry">Наївний повтор з новим ключем</option>
-<option value="key_conflict">Той самий ключ — інший текст</option>
-</select></label>
-<label id="demo-name-control" hidden><span id="demo-name-label">Назва інструмента</span><input id="demo-name" maxlength="200" disabled></label>
 <label id="message-label" for="message">Ваше питання</label>
-<textarea id="message" placeholder="Скільки днів є на апеляцію?" required maxlength="2000" disabled></textarea>
+<textarea id="message" placeholder="Які документи потрібні до захисту практики КН-3?" required maxlength="2000" disabled></textarea>
 <button id="send" disabled>Надіслати</button>
-<label id="web-search-tag" style="display:none;grid-column:1/-1"><input id="web-search" type="checkbox"> Пошук на сайтах НаУОА</label>
 </form>
 </section>
 <section class="trace" aria-label="Діаграма й логи">
@@ -272,48 +251,32 @@ const statuses={answered:'✓ answered',no_answer:'✕ no_answer',clarify:'ⓘ c
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json=v=>JSON.stringify(v,null,2);
 let applied=null,pendingSession=false;
-let cfg,sessionId,turns=[],events=[],busy=false,points=new Map(),edges=[],nodeStates=new Map(),previousNode=null,animationEpoch=0,pipeKey='v9';
-function takeWebSearch(){
-    const checkbox=$('web-search');
-    const enabled=Boolean(cfg?.source_scope&&checkbox.checked);
-    checkbox.checked=false;
-    return enabled;
-}
-function keyOf(c){return cfg?.source_scope&&c.version!=='v10'?'sources':c.version==='v10'?(c.tool_source==='mcp'?'v10-mcp':'v10'):'v9';}
-function pipe(){return cfg.pipelines?.[pipeKey]??cfg.pipeline;}
-function readDraft(){const version=$('version').value;return {role:$('role').value,version,today:$('today').value,tool_source:$('tool-source').value||'direct',student:$('student').value||'S-1077',faults:[...$('faults').querySelectorAll('.fault:not([hidden]) input:checked')].map(el=>el.value)};}
-function faultFits(fault,version){return fault.versions.includes(version)||(version==='v10'&&fault.versions.includes('action'));}
-function syncDraft(){const version=$('version').value;for(const el of document.querySelectorAll('.v10-only'))el.hidden=version!=='v10';for(const label of $('faults').querySelectorAll('.fault')){label.hidden=!faultFits(cfg.faults.find(f=>f.id===label.dataset.fault),version);}}
-function restoreDraft(){if(!applied)return;$('role').value=applied.role;$('version').value=applied.version;$('today').value=applied.today;$('tool-source').value=applied.tool_source;$('student').value=applied.student;for(const input of $('faults').querySelectorAll('input'))input.checked=applied.faults.includes(input.value);syncDraft();pendingSession=false;$('session').textContent=sessionId;}
-function syncComposer(){
-    const enabled=applied?.version==='v10', operation=enabled?$('demo-operation').value:'';
-    const named=['call','mcp_call','mcp_resource'].includes(operation);
-    const argumentsNeeded=['call','replay','mcp_compare','mcp_call','mcp_prompt'].includes(operation);
-    $('demo-control').hidden=!enabled;
-    $('demo-name-control').hidden=!named;
-    $('demo-name').required=named;
-    $('demo-name-label').textContent=operation==='mcp_resource'?'ID документа':'Назва інструмента';
-    $('message').hidden=$('message-label').hidden=!!operation&&!argumentsNeeded;
-    $('message').required=!operation;
-    $('message').maxLength=operation?6000:2000;
-    $('message').placeholder=operation?(operation==='replay'?'[{"call_id":"call_a","name":"…","arguments":{}}]':'{}'):'Скільки днів є на апеляцію?';
-    $('message-label').textContent=operation?'JSON-аргументи':'Ваше питання';
-}
-function updateBrief(){syncComposer();if(cfg?.source_scope)$('web-search-tag').style.display=applied.version==='v10'?'none':'inline-flex';const faults=applied.faults.length?'збоїв: '+applied.faults.length:'без збоїв';const v10=applied.version==='v10'?' · '+(applied.tool_source==='mcp'?'MCP':'direct')+' · '+applied.student:'';const brief=applied.role+' · '+applied.version+v10+' · '+applied.today+' · '+faults;$('role-badge').textContent=applied.role;$('config-brief').textContent=applied.version+v10+' · '+applied.today+' · '+faults;$('config-brief').title=brief+' · '+sessionId+' · '+$('model').textContent;$('graph-context').textContent=brief;$('graph-context').title=brief;}
+let cfg,sessionId,turns=[],events=[],busy=false,points=new Map(),edges=[],nodeStates=new Map(),previousNode=null,animationEpoch=0;
+function pipe(){return cfg.pipeline;}
+function readDraft(){return {role:$('role').value,student:$('student').value,demo:$('demo').value||null};}
+function restoreDraft(){if(!applied)return;$('role').value=applied.role;$('student').value=applied.student;$('demo').value=applied.demo??'';pendingSession=false;$('session').textContent=sessionId;}
+function updateBrief(){const brief=cfg.version+' · '+cfg.source_scope+(applied.demo?' · контрольований показ':'');$('role-badge').textContent=applied.role;$('config-brief').textContent=brief;$('graph-context').textContent=brief;}
+function headers(){return {'Content-Type':'application/json','X-Demo-Role':applied.role,'X-Demo-Student':applied.student};}
 $('edit-config').addEventListener('click',()=>{restoreDraft();$('settings').showModal();});
 $('cancel-config').addEventListener('click',()=>{restoreDraft();$('settings').close();});
 $('settings').addEventListener('cancel',()=>restoreDraft());
-$('version').addEventListener('change',syncDraft);
-$('settings-form').addEventListener('submit',e=>{e.preventDefault();if(busy)return;const next=readDraft(),changed=json(next)!==json(applied);applied=next;pipeKey=keyOf(applied);if(pendingSession){useSession(newId());turns=[];$('messages').replaceChildren();turnOptions();}if(changed||pendingSession){resetTrace();$('turns').selectedIndex=-1;notice('Налаштування застосовано · надішліть питання');}updateBrief();pendingSession=false;$('settings').close();});
+$('settings-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(busy)return;
+    const next=readDraft(),newConversation=pendingSession||next.role!==applied.role||next.student!==applied.student;
+    applied=next;
+    if(newConversation){useSession(newId());turns=[];$('messages').replaceChildren();turnOptions();}
+    resetTrace();updateBrief();pendingSession=false;$('settings').close();
+});
 let graphResize;
 new ResizeObserver(()=>{clearTimeout(graphResize);graphResize=setTimeout(()=>{if(!cfg)return;drawPipeline();previousNode=null;for(const event of events)updateNode(event,false);},80);}).observe($('pipeline').parentElement);
 function stored(key,value){try{if(value!==undefined){localStorage.setItem(key,value);return value;}return localStorage.getItem(key);}catch{return null;}}
 function newId(){return 's-'+(globalThis.crypto?.randomUUID?.()??Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));}
-function useSession(id){sessionId=id;$('session').textContent=id;stored('campus-session',id);}
+function useSession(id){sessionId=id;$('session').textContent=id;stored('campus-v11-session',id);}
 function notice(text){$('connection').textContent=text;}
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error('Сервіс повернув HTTP '+r.status);return r.json();}
 function options(select,items){select.replaceChildren(...items.map(item=>{const o=document.createElement('option');o.value=item.id??item;o.textContent=item.label??item;return o;}));}
-function lock(value){busy=value;for(const el of document.querySelectorAll('#config input,#config select,#config button,#faults input,#send,#message,#demo-operation,#demo-name,#turns,#edit-config,.action-box button:not([data-done])'))el.disabled=value;if(cfg&&cfg.versions.length===1)$('version').disabled=true;}
+function lock(value){busy=value;for(const el of document.querySelectorAll('#settings select,#config button,#send,#message,#turns,#edit-config'))el.disabled=value;}
 function textBlock(title,value){return '<details><summary>'+esc(title)+'</summary><pre>'+esc(typeof value==='string'?value:json(value))+'</pre></details>';}
 function dataView(data){const visible={};let folded='';for(const [key,value] of Object.entries(data??{})){if(key==='prompt'||key==='raw')folded+=textBlock(key==='prompt'?'Prompt · повний текст':'Сирий вихід моделі',value);else visible[key]=value;}return (Object.keys(visible).length?'<pre class="json-code"><code>'+esc(json(visible))+'</code></pre>':'')+folded||'<span class="muted">—</span>';}
 function card(event){const d=document.createElement('details');d.className='card '+(symbols[event.kind]?event.kind:'process');d.id='event-'+event.seq;d.title=event.summary;d.innerHTML='<summary><span class="meta"><b>'+esc(event.seq)+'. '+esc(event.component)+'</b><span>'+esc(symbols[event.kind]??'ⓘ')+' '+esc(event.title)+'</span><span>'+esc(event.duration_ms==null?'':event.duration_ms+' мс')+'</span><span aria-hidden="true">▾</span></span><span class="summary">'+esc(event.summary)+'</span></summary><div class="body"><h3>Вхід</h3>'+dataView(event.input)+'<h3>Вихід</h3>'+dataView(event.output)+'</div>';return d;}
@@ -342,23 +305,10 @@ function nodeElement(id){return [...$('pipeline').querySelectorAll('[data-node]'
 function pulseEdge(from,to){const edge=edges.find(e=>e.from===from&&e.to===to);if(!edge||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const svg=$('pipeline'),existing=svg.querySelector('.runner');existing?.remove();svg.insertAdjacentHTML('beforeend','<circle class="runner" r="4"/>');const dot=svg.querySelector('.runner'),path=[...svg.querySelectorAll('.edge')].find(p=>p.getAttribute('d')===edge.d),length=path.getTotalLength(),epoch=animationEpoch;let start;function frame(t){if(epoch!==animationEpoch){dot.remove();return;}start??=t;const fraction=Math.min((t-start)/450,1),p=path.getPointAtLength(length*fraction);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);if(fraction<1)requestAnimationFrame(frame);else dot.remove();}requestAnimationFrame(frame);}
 function updateNode(e,animate){const n=pipe().find(n=>n.stages.includes(e.stage));if(n){if(animate&&previousNode!==n.id){const incoming=edges.filter(edge=>edge.to===n.id&&nodeStates.has(edge.from));const edge=incoming.find(edge=>edge.from===previousNode)??incoming.at(-1);if(edge)pulseEdge(edge.from,n.id);}for(const el of $('pipeline').querySelectorAll('.active'))el.classList.remove('active');nodeStates.set(n.id,e.kind);const el=nodeElement(n.id);el.setAttribute('class','node '+e.kind+(animate?' active':''));el.querySelector('.mark').textContent=symbols[e.kind]??'ⓘ';previousNode=n.id;}if(e.stage==='final'){for(const [id] of points){const el=nodeElement(id);el.classList.remove('active');if(!nodeStates.has(id)){el.classList.add('skipped');el.setAttribute('aria-label',points.get(id).node.label+' · пропущено');}}}}
 function addEvent(e,animate=true){events.push(e);events.sort((a,b)=>a.seq-b.seq);const opened=new Set([...$('cards').querySelectorAll('.card[open]')].map(el=>el.id));$('cards').replaceChildren(...events.map(card));for(const id of opened){const el=$(id);if(el)el.open=true;}$('count').textContent=events.length+' етапів';updateNode(e,animate);}
-function showTrace(turn){pipeKey=turn?.pipeline??(turn?keyOf(turn.config??{}):(applied?keyOf(applied):'v9'));resetTrace();for(const e of turn?.trace??[])addEvent(e,false);const request=turn?.trace?.find(e=>e.stage==='request');if(request){const i=request.input,faults=request.output?.faults?.length??0;const head=i.action_id?'дія '+i.action_id+' · '+i.student_id:i.version==='v10'?'v10 · '+(i.tool_source==='mcp'?'MCP':'direct')+' · '+i.student_id:i.version+' · '+i.today;const context=i.role+' · '+head+' · '+(faults?'збоїв: '+faults:'без збоїв');$('graph-context').textContent=context;$('graph-context').title=context;}else if(applied)updateBrief();}
-function addMessage(role,answer,result){$('welcome')?.remove();const box=document.createElement('article');box.className='message '+(role==='user'?'user':'assistant');const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'Ви':'Довідка';box.append(who);const p=document.createElement('p');const text=typeof answer==='string'?answer:answer.answer;if(role==='user')p.textContent=text;else p.innerHTML=markdown(text);box.append(p);if(role!=='user'){const status=document.createElement('div');status.className='status';status.textContent=statuses[result?.status??answer.status]??'ⓘ '+(answer.status??'');box.append(status);if(answer.tools?.length){const ul=document.createElement('ul');ul.className='tools';for(const t of answer.tools){const li=document.createElement('li');li.textContent='Інструмент · '+t.name+' → '+t.outcome+(t.error?' ('+t.error+')':'');ul.append(li);}box.append(ul);}for(const action of answer.actions??[])box.append(actionBox(action));
-for(const source of [...(result?.web_sources??[]),...(result?.documents??[])]){
-    const row=document.createElement('div');
-    const link=document.createElement('a');
-    link.href=source.url;
-    link.textContent=source.title;
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    if(source.url.startsWith('/chat/documents/'))link.download='';
-    row.append(link);
-    box.append(row);
-}for(const citation of answer.citations??[]){const d=document.createElement('details'),s=document.createElement('summary');const rows=(result?.trace??events).flatMap(e=>[...(e.output?.candidates??[]),...(e.output?.fragments??[]),...(e.output?.top??[])]);const row=rows.find(r=>r.chunk_id===citation.chunk_id);s.textContent='Джерело · '+(row?.title??citation.chunk_id.split('#')[0]);const id=document.createElement('code');id.textContent=citation.chunk_id;d.append(id);d.open=false;const q=document.createElement('blockquote');q.textContent=citation.quote;d.append(s,q);box.append(d);}}$('messages').append(box);requestAnimationFrame(()=>{$('messages').scrollTop=$('messages').scrollHeight;});}
+function showTrace(turn){resetTrace();for(const e of turn?.trace??[])addEvent(e,false);if(applied)updateBrief();}
+function addMessage(role,answer,result){$('welcome')?.remove();const box=document.createElement('article');box.className='message '+(role==='user'?'user':'assistant');const who=document.createElement('div');who.className='who';who.textContent=role==='user'?'Ви':'Довідка';box.append(who);const p=document.createElement('p');const text=typeof answer==='string'?answer:answer.answer;if(role==='user')p.textContent=text;else p.innerHTML=markdown(text);box.append(p);if(role!=='user'){const status=document.createElement('div');status.className='status';status.textContent=statuses[result?.status??answer.status]??'ⓘ '+(answer.status??'');box.append(status);for(const citation of answer.citations??[]){const d=document.createElement('details'),s=document.createElement('summary');const rows=(result?.trace??events).flatMap(e=>[...(e.output?.candidates??[]),...(e.output?.fragments??[]),...(e.output?.top??[])]);const row=rows.find(r=>r.chunk_id===citation.chunk_id);s.textContent='Джерело · '+(row?.title??citation.chunk_id.split('#')[0]);const id=document.createElement('code');id.textContent=citation.chunk_id;d.append(id);d.open=false;const q=document.createElement('blockquote');q.textContent=citation.quote;d.append(s,q);box.append(d);}}$('messages').append(box);requestAnimationFrame(()=>{$('messages').scrollTop=$('messages').scrollHeight;});}
 /* Тема 5: моделі відповідають із Markdown; показуємо жирний, код і цитату, решту — як текст (спершу екранування). */
 function markdown(text){return esc(text).split('\n').map(line=>line.startsWith('&gt; ')?'<q class="md-quote">'+line.slice(5)+'</q>':line).join('\n').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+)`/g,'<code>$1</code>');}
-function actionBox(action){const box=document.createElement('div');box.className='action-box';box.dataset.action=action.action_id;const title=document.createElement('b');title.textContent='Створити звернення? · '+action.action_id;const dl=document.createElement('dl');for(const [k,v] of [['тема',action.topic],['текст',action.text],['відбиток',action.fingerprint.slice(0,12)+'…'],['діє до',action.expires_at]]){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd);}const buttons=document.createElement('div');buttons.className='buttons';for(const [decision,label] of [['confirm','Підтвердити'],['reject','Скасувати']]){const b=document.createElement('button');b.type='button';b.textContent=label;if(decision==='confirm')b.className='primary';b.addEventListener('click',()=>decide(action,decision,box));buttons.append(b);}box.append(title,dl,buttons);return box;}
-async function decide(action,decision,box){if(busy)return;const label=decision==='confirm'?'Підтвердити':'Скасувати';addMessage('user','«'+label+'» '+action.action_id);pipeKey='action';resetTrace();lock(true);const endExecution=showExecution();notice('ⓘ Виконання дії…');try{const r=await fetch('/chat/actions/'+encodeURIComponent(action.action_id),{method:'POST',headers:{'Content-Type':'application/json','X-Demo-Role':applied.role,'X-Demo-Student':applied.student},body:json({session_id:sessionId,decision,fingerprint:action.fingerprint,faults:applied.faults})});if(!r.ok)throw new Error('HTTP '+r.status);const result=await r.json();for(const e of result.trace)addEvent(e,true);endExecution();addMessage('assistant',result.answer,result);turns.push({...result,message:'«'+label+'» '+action.action_id});turnOptions();const done=document.createElement('div');done.className='done';done.textContent='Останнє натискання: «'+label+'» → '+result.status+(result.my_requests?' · мої звернення: '+result.my_requests.join(', '):'');box.querySelector('.done')?.remove();box.append(done);notice('✓ Дію оброблено · '+result.status);}catch(error){endExecution();clientError(error);}finally{lock(false);}}
 function showExecution(){
     const indicator=document.createElement('article');
     indicator.className='message assistant';
@@ -385,45 +335,62 @@ function showExecution(){
 }
 function turnOptions(){const select=$('turns');select.replaceChildren(...turns.map((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+t.message;return o;}));select.value=String(turns.length-1);}
 function clientError(error){const message='Не вдалося завершити запит. '+error.message;addMessage('assistant',{answer:message,citations:[],status:'error'},{status:'error'});addEvent({seq:(events.at(-1)?.seq??0)+1,stage:'client.error',component:'З’єднання',kind:'fail',title:'Помилка мережі або сервісу',summary:message,input:{},output:{recovery:'Перевірте доступність сервісу; можна надіслати наступний запит.'}});notice('✕ '+message);}
-function complete(result,message){addMessage('assistant',result.answer,result);turns.push({...result,message,trace:[...events],pipeline:result.pipeline??pipeKey});turnOptions();$('message').value='';notice('✓ Запит завершено · викликів моделі: '+result.model_calls);}
-async function send(message,manual=null){pipeKey=manual?'manual':cfg?.source_scope&&applied.version!=='v10'&&/^\/агент\s+\S/i.test(message)?'agent':keyOf(applied);resetTrace();addMessage('user',message);lock(true);const endExecution=showExecution();notice(applied.version==='v10'&&applied.tool_source==='mcp'?'ⓘ Виконання запиту… сервер MCP стартує 25–60 с':'ⓘ Виконання запиту…');let answered=false;try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json','X-Demo-Role':applied.role,'X-Demo-Student':applied.student},body:json({session_id:sessionId,message,web_search:takeWebSearch(),manual,config:{version:applied.version,tool_source:applied.tool_source,today:applied.today,faults:applied.faults}})});if(!r.ok)throw new Error('HTTP '+r.status);if(!r.body)throw new Error('Браузер не підтримує потік відповіді.');const reader=r.body.getReader(),decoder=new TextDecoder();let buffer='';function consume(frame){let name='message',data=[];for(const line of frame.split('\n')){if(line.startsWith('event:'))name=line.slice(6).trim();if(line.startsWith('data:'))data.push(line.slice(5).trimStart());}if(!data.length)return;const payload=JSON.parse(data.join('\n'));if(name==='trace')addEvent(payload);else if(name==='answer'){endExecution();complete(payload,message);answered=true;}else if(name==='error')throw new Error(payload.detail??'Помилка сервісу');}
+function complete(result,message){addMessage('assistant',result.answer,result);turns.push({...result,message,trace:[...events],pipeline:result.pipeline});turnOptions();$('message').value='';notice('✓ Запит завершено · викликів моделі: '+result.model_calls);}
+async function send(message){
+    resetTrace();addMessage('user',message);lock(true);
+    const endExecution=showExecution();notice('ⓘ Виконання запиту…');
+    let answered=false;
+    try{
+        const r=await fetch('/chat',{method:'POST',headers:headers(),body:json({session_id:sessionId,message,demo:applied.demo})});
+        if(!r.ok){const error=await r.json();throw new Error(error.detail??'HTTP '+r.status);}
+        if(!r.body)throw new Error('Браузер не підтримує потік відповіді.');
+        const reader=r.body.getReader(),decoder=new TextDecoder();
+        let buffer='';
+        function consume(frame){
+            let name='message',data=[];
+            for(const line of frame.split('\n')){
+                if(line.startsWith('event:'))name=line.slice(6).trim();
+                if(line.startsWith('data:'))data.push(line.slice(5).trimStart());
+            }
+            if(!data.length)return;
+            const payload=JSON.parse(data.join('\n'));
+            if(name==='trace')addEvent(payload);
+            else if(name==='answer'){endExecution();complete(payload,message);answered=true;}
+            else if(name==='error')throw new Error(payload.detail??'Помилка сервісу');
+        }
 try{while(true){const {done,value}=await reader.read();buffer=(buffer+decoder.decode(value??new Uint8Array(),{stream:!done})).replace(/\r\n/g,'\n');let split;while((split=buffer.indexOf('\n\n'))!==-1){consume(buffer.slice(0,split));buffer=buffer.slice(split+2);}if(done){if(buffer.trim())consume(buffer);break;}}}finally{await reader.cancel();}if(!answered)throw new Error('Потік обірвався без підсумкової відповіді.');}catch(error){endExecution();clientError(error);}finally{lock(false);$('message').focus({preventScroll:true});}}
-$('demo-operation').addEventListener('change',()=>{
-    $('message').value='';
-    $('demo-name').value='';
-    syncComposer();
-});
 $('form').addEventListener('submit',e=>{
     e.preventDefault();
-    if(busy||!applied?.today)return;
-    const operation=applied.version==='v10'?$('demo-operation').value:'';
     const message=$('message').value.trim();
-    if(!operation){if(message)send(message);return;}
-    const name=$('demo-name-control').hidden?'':$('demo-name').value.trim();
-    const label=$('demo-operation').selectedOptions[0].textContent;
-    send(name?label+' · '+name:label,{operation,name,arguments:$('message').hidden?'{}':message||'{}'});
+    if(!busy&&applied&&message)send(message);
 });
 $('theme').addEventListener('click',()=>{const light=$('chat').classList.toggle('light');$('theme').textContent=light?'Темна тема':'Світла тема';$('theme').setAttribute('aria-pressed',String(!light));stored('campus-theme',light?'light':'dark');});
 $('turns').addEventListener('change',()=>showTrace(turns[Number($('turns').value)]));
-$('eval-date').addEventListener('click',()=>{$('today').value=cfg.eval_today;});
 $('new-session').addEventListener('click',()=>{pendingSession=true;$('session').textContent='Нова сесія після OK';});
-async function init(){lock(true);$('retry').hidden=true;try{cfg=await getJSON('/chat/config');if(cfg.source_scope){
-    $('web-search-tag').style.display='inline-flex';
-    $('today').closest('label').style.display='none';
-    $('eval-date').style.display='none';
-    document.querySelector('.version-note').textContent=cfg.source_scope+'. Джерела НаУОА — пошук через MCP запускає код. Інструменти — модель пропонує виклик, а застосунок перевіряє й виконує.';
-    $('source-prompts').hidden=false;
-    $('source-prompt-list').replaceChildren();
-    for(const prompt of cfg.prompts){
-        const item=document.createElement('details');
-        const title=document.createElement('summary');
-        const text=document.createElement('pre');
-        title.textContent=prompt.title;
-        text.textContent=prompt.text;
-        item.append(title,text);
-        $('source-prompt-list').append(item);
-    }
-}options($('role'),cfg.roles);options($('version'),cfg.versions);options($('tool-source'),cfg.tool_sources??[{id:'direct',label:'застосунок'}]);options($('student'),cfg.students??['S-1077']);$('today').value=cfg.today;$('model').textContent=(cfg.provider??'Провайдер не налаштовано')+' · '+(cfg.model??'Модель не налаштовано');$('faults').querySelectorAll('label').forEach(el=>el.remove());for(const fault of cfg.faults){fault.versions??=['v9'];const label=document.createElement('label'),input=document.createElement('input');label.className='fault';label.dataset.fault=fault.id;input.type='checkbox';input.value=fault.id;label.title=fault.label;label.append(input,document.createTextNode(fault.short??fault.label));$('faults').append(label);}syncDraft();pipeKey='v9';drawPipeline();useSession(stored('campus-session')||newId());const history=await getJSON('/chat/'+encodeURIComponent(sessionId));turns=history.turns??[];if(history.messages?.length){$('messages').replaceChildren();for(const m of history.messages){const turn=turns.find(t=>t.answer?.answer===m.content);addMessage(m.role,turn?.answer??m.content,turn);}}if(history.summary){const d=document.createElement('details');d.innerHTML='<summary>Підсумок пам’яті</summary><p></p>';d.querySelector('p').textContent=history.summary;$('messages').prepend(d);}applied=readDraft();pipeKey=keyOf(applied);updateBrief();turnOptions();showTrace(turns.at(-1));notice(cfg.key_configured===false?'Ключ моделі не задано: відкрийте інструкцію підготовки та налаштуйте ключ обраного провайдера.':'✓ Підключено');lock(false);}catch(error){notice('✕ '+error.message+' · Перевірте сервіс і повторіть підключення.');$('retry').hidden=false;}}
+async function init(){
+    lock(true);$('retry').hidden=true;
+    try{
+        cfg=await getJSON('/chat/config');
+        options($('role'),cfg.roles);options($('student'),cfg.students);
+        $('model').textContent=(cfg.provider??'Провайдер не налаштовано')+' · '+(cfg.model??'Модель не налаштовано');
+        applied=readDraft();
+        useSession(stored('campus-v11-session')||newId());
+        const response=await fetch('/chat/'+encodeURIComponent(sessionId),{headers:headers()});
+        if(!response.ok)throw new Error('Не вдалося відновити розмову');
+        const history=await response.json();
+        turns=history.turns??[];
+        if(history.messages?.length){
+            $('messages').replaceChildren();
+            for(const m of history.messages){
+                const turn=turns.find(t=>t.answer?.answer===m.content);
+                addMessage(m.role,turn?.answer??m.content,turn);
+            }
+        }
+        updateBrief();turnOptions();showTrace(turns.at(-1));
+        notice(!cfg.index_configured?'Під’єднайте індекс КН-3.':cfg.key_configured?'✓ Підключено':'Налаштуйте ключ для живої розмови.');
+        lock(false);
+    }catch(error){notice('✕ '+error.message);$('retry').hidden=false;}
+}
 $('retry').addEventListener('click',init);
 if(stored('campus-theme')==='light')$('theme').click();
 new ResizeObserver(entries=>document.documentElement.style.setProperty('--header-height',entries[0].target.getBoundingClientRect().height+'px')).observe(document.querySelector('header'));
