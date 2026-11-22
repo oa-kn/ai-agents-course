@@ -1,1 +1,127 @@
-<!doctype html><title>Абонемент</title>
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Абонемент — робоче місце бібліотекаря</title>
+<style>
+  :root { --ink:#1f2a24; --paper:#f6f1e7; --card:#fffdf8; --line:#d8cfbd; --accent:#2f5d50; --warn:#9a3b2e; --muted:#6f6a5f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 Georgia, "Times New Roman", serif; color:var(--ink); background:var(--paper); }
+  header { display:flex; gap:16px; align-items:center; padding:12px 20px; border-bottom:2px solid var(--ink); background:#efe7d6; }
+  header h1 { font-size:20px; margin:0; letter-spacing:.5px; }
+  header .stamp { font:12px monospace; border:1px solid var(--ink); padding:2px 6px; transform:rotate(-2deg); }
+  header label { font-size:13px; color:var(--muted); }
+  header input, header select { font:inherit; padding:3px 6px; border:1px solid var(--line); background:var(--card); }
+  main { display:grid; grid-template-columns: 1.3fr 1fr; gap:16px; padding:16px 20px; }
+  section { background:var(--card); border:1px solid var(--line); padding:12px 14px; }
+  h2 { font-size:15px; text-transform:uppercase; letter-spacing:1px; margin:0 0 8px; border-bottom:1px dashed var(--line); padding-bottom:4px; }
+  #chat { height:430px; overflow:auto; border:1px solid var(--line); padding:8px; background:#fbf8f1; }
+  .msg { margin:6px 0; padding:6px 9px; max-width:92%; }
+  .me { margin-left:auto; background:#e3eee8; border-left:3px solid var(--accent); }
+  .bot { background:#fff; border-left:3px solid var(--ink); }
+  .cite { font-size:13px; color:var(--accent); margin-top:4px; }
+  .cite q { font-style:italic; }
+  details { font:12px monospace; color:var(--muted); margin-top:4px; }
+  .row { display:flex; gap:6px; margin-top:8px; }
+  .row input, .row select, textarea { flex:1; font:inherit; padding:6px; border:1px solid var(--line); }
+  button { font:inherit; padding:6px 12px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
+  button.ghost { background:transparent; color:var(--ink); }
+  button.danger { background:var(--warn); border-color:var(--warn); }
+  .slip { border:2px dashed var(--accent); padding:8px; margin:8px 0; background:#f2f8f4; }
+  .slip table td { padding:1px 8px 1px 0; }
+  table.loans { width:100%; border-collapse:collapse; font-size:13px; }
+  table.loans th, table.loans td { border-bottom:1px solid var(--line); text-align:left; padding:3px 4px; }
+  .overdue { color:var(--warn); font-weight:bold; }
+  .status { font:12px monospace; padding:1px 5px; border:1px solid currentColor; }
+  .muted { color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📚 Абонемент</h1><span class="stamp">ЛР 2 · навчальний</span>
+  <label>Користувач <input id="user" value="lib-olena" size="10"></label>
+  <label>Роль <select id="role"><option>librarian</option><option>reader</option></select></label>
+  <span class="muted" id="status"></span>
+</header>
+<main>
+  <section>
+    <h2>Помічник</h2>
+    <div id="chat"></div>
+    <div id="slips"></div>
+    <div class="row"><input id="msg" placeholder="Напр.: На скільки днів видається художня книга?"><button onclick="send()">Надіслати</button></div>
+    <p class="muted">Сесія передається заголовками X-Demo-User / X-Demo-Role — навчальна заміна автентифікації.</p>
+  </section>
+  <div>
+    <section>
+      <h2>Видачі</h2>
+      <table class="loans"><thead><tr><th>№</th><th>Читач</th><th>Книга</th><th>Повернути до</th><th>Правило</th></tr></thead><tbody id="loans"></tbody></table>
+      <div class="row">
+        <input id="f_reader" placeholder="R-1234" size="7"><input id="f_title" placeholder="Назва книги">
+        <select id="f_cat"><option value="fiction">художня</option><option value="scientific">наукова</option><option value="textbook">навчальна</option><option value="high_demand">дефіцитна навч.</option></select>
+        <button class="ghost" onclick="manual()">Видати</button>
+      </div>
+      <div class="muted" id="manualMsg"></div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Довідка з цитатами</h2>
+      <div class="row"><input id="q" placeholder="Питання про правила"><select id="mode"><option>hybrid+rerank</option><option>hybrid</option><option>vector</option><option>keyword</option></select><button onclick="ask()">Запитати</button></div>
+      <div id="answer"></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const H = () => ({"Content-Type":"application/json","X-Demo-User":$("user").value,"X-Demo-Role":$("role").value});
+async function api(path, opts={}) { const r = await fetch(path, {...opts, headers:H()}); return {ok:r.ok, status:r.status, body: await r.json().catch(()=>({}))}; }
+function cites(list){ return (list||[]).map(c=>`<div class="cite">[${esc(c.chunk_id)}] <q>${esc(c.quote)}</q></div>`).join(""); }
+function bubble(cls, html){ const d=document.createElement("div"); d.className="msg "+cls; d.innerHTML=html; $("chat").appendChild(d); $("chat").scrollTop=1e9; }
+
+async function send(){
+  const m=$("msg").value.trim(); if(!m) return; $("msg").value=""; bubble("me", esc(m));
+  const r = await api("/assistant",{method:"POST", body:JSON.stringify({message:m})});
+  const b=r.body;
+  const trace = `<details><summary>слід: ${(b.trace||[]).length} подій · status ${esc(b.status)}</summary><pre>${esc(JSON.stringify({proposals:b.proposals, results:b.results, trace:b.trace}, null, 1))}</pre></details>`;
+  bubble("bot", esc(b.answer) + cites(b.citations) + trace);
+  (b.pending||[]).forEach(slip);
+}
+function slip(p){
+  const rec=p.record, d=document.createElement("div"); d.className="slip"; d.id="slip-"+p.action_id;
+  d.innerHTML = `<b>Очікує підтвердження ${esc(p.action_id)}</b> <span class="muted">до ${esc(p.expires_at.slice(11,16))} UTC</span>
+   <table><tr><td>Читач</td><td><b>${esc(rec.reader_id)}</b></td></tr><tr><td>Книга</td><td><b>${esc(rec.title)}</b></td></tr><tr><td>Категорія</td><td>${esc(rec.category)}</td></tr></table>
+   <div class="row"><button onclick="confirmA('${p.action_id}','${p.fingerprint}')">Підтвердити ці поля</button><button class="danger" onclick="cancelA('${p.action_id}')">Скасувати</button></div><div class="muted" id="res-${p.action_id}"></div>`;
+  $("slips").appendChild(d);
+}
+async function confirmA(id, fp){
+  const r = await api(`/actions/${id}/confirm`,{method:"POST", body:JSON.stringify({fingerprint:fp})});
+  $("res-"+id).innerHTML = r.ok ? `✔ ${esc(r.body.loan.loan_id)} · повернути до ${esc(r.body.loan.due_on)} · replayed=${r.body.replayed}` : `✖ ${esc(r.body.detail?.code)}: ${esc(r.body.detail?.message)}`;
+  loans();
+}
+async function cancelA(id){ const r = await api(`/actions/${id}/cancel`,{method:"POST"}); $("res-"+id).textContent = r.ok ? "скасовано" : r.body.detail?.code; }
+async function loans(){
+  const r = await api("/loans"); const today=new Date().toISOString().slice(0,10);
+  $("loans").innerHTML = r.body.loans.map(l=>`<tr><td>${esc(l.loan_id)}</td><td>${esc(l.reader_id)}</td><td>${esc(l.title)}</td><td class="${l.due_on<today?'overdue':''}">${esc(l.due_on)}</td><td class="muted">${esc(l.rule_chunk_id)}</td></tr>`).join("");
+}
+async function manual(){
+  const body={reader_id:$("f_reader").value.trim(), title:$("f_title").value, category:$("f_cat").value};
+  const r = await api("/loans",{method:"POST", body:JSON.stringify(body)});
+  $("manualMsg").textContent = r.ok ? `Видано ${r.body.loan_id}, повернути до ${r.body.due_on} (${r.body.rule_chunk_id})` : `Відмова: ${r.body.detail?.code || JSON.stringify(r.body.detail)}`;
+  loans();
+}
+async function ask(){
+  const r = await api("/ask",{method:"POST", body:JSON.stringify({question:$("q").value, mode:$("mode").value})}); const b=r.body;
+  const frags = (b.fragments||[]).map(f=>`<div class="cite">[${esc(f.chunk_id)}] ${esc(f.text)}</div>`).join("");
+  $("answer").innerHTML = `<p><span class="status">${esc(b.status)} · ${esc(b.reason)}</span> <span class="muted">${esc(b.retrieval)}</span></p><p>${esc(b.answer)}</p>${cites(b.citations)}${frags}<p class="muted">retrieved: ${esc((b.retrieved||[]).join(", "))}</p>`;
+}
+async function history(){
+  $("chat").innerHTML=""; const r = await api("/assistant/history");
+  (r.body.messages||[]).forEach(m=>bubble(m.role==="user"?"me":"bot", esc(m.content)));
+}
+$("msg").addEventListener("keydown", e=>{ if(e.key==="Enter") send(); });
+$("user").addEventListener("change", history); $("role").addEventListener("change", history);
+api("/status").then(r=>$("status").textContent=`LLM: ${r.body.llm} · ${r.body.embedder||"без E5"} · ${r.body.reranker||"без reranker"}`);
+loans(); history();
+</script>
+</body>
+</html>
