@@ -1,0 +1,12 @@
+{
+  "document_id": "loan-policy",
+  "version": "2026",
+  "valid_from": "2026-09-01",
+  "values": {
+    "textbook_term": "семестр",
+    "high_demand_days": 10,
+    "fiction_science_days": 15,
+    "renewal_allowed": true,
+    "periodicals_days": 15
+  }
+}

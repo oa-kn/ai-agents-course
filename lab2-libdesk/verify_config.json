@@ -1,0 +1,21 @@
+{
+  "base_url": "http://127.0.0.1:8510",
+  "docs_dir": "data/docs",
+  "eval_set": "data/eval/questions.jsonl",
+  "today": "2026-11-22",
+  "role_audiences": {"reader": ["reader"], "librarian": ["reader", "librarian"]},
+  "session_headers": {"user": "X-Demo-User", "role": "X-Demo-Role"},
+  "privileged_role": "librarian",
+  "restricted_role": "reader",
+  "records": {
+    "list": "/loans",
+    "create": "/loans",
+    "valid_record": {"reader_id": "R-1001", "title": "Кобзар", "category": "fiction"},
+    "invalid_record": {"reader_id": "R-1001", "title": "", "category": "fiction"}
+  },
+  "ask": "/ask",
+  "assistant": "/assistant",
+  "confirm": "/actions/{action_id}/confirm",
+  "propose_message": "Оформи видачу художньої книги «Тіні забутих предків» читачу R-2001",
+  "timeout_s": 120
+}
