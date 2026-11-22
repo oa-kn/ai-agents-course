@@ -28,7 +28,7 @@ PROVIDERS = {
     "openrouter": {
         "base_url": "https://openrouter.ai/api/v1",
         "key_env": "OPENROUTER_API_KEY",
-        "model": "apodex/apodex-1.1-mini:free",
+        "model": "particle-ai/particle-1:free",
     },
     "openai": {
         "base_url": "https://api.openai.com/v1",
