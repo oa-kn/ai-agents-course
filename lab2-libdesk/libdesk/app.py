@@ -161,7 +161,7 @@ def build_services(args) -> Services:
     from .scripted import ScriptedLLM
     from .search_service import build_search_service
 
-    load_dotenv(config.ROOT / ".env")
+    config.load_env()
     search, notes = build_search_service(load_models=not args.no_models)
     if args.llm == "scripted":
         llm = ScriptedLLM()

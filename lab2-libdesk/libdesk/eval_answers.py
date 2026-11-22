@@ -26,7 +26,7 @@ def main() -> None:
     p.add_argument("--llm", choices=["live", "scripted"], default="live")
     p.add_argument("--mode", default=config.DEFAULT_MODE)
     args = p.parse_args()
-    load_dotenv(config.ROOT / ".env")
+    config.load_env()
 
     if args.llm == "scripted":
         from .scripted import ScriptedLLM

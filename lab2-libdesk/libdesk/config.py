@@ -49,3 +49,13 @@ EXTERNAL_TIMEOUT_S = 10.0    # обмін із MCP зовнішнього сер
 FS_PACKAGE = "@modelcontextprotocol/server-filesystem"
 FS_PACKAGE_VERSION = "2.1.0"
 OPENLIBRARY_URL = "https://openlibrary.org"
+
+
+def load_env() -> None:
+    """Ключі з .env: спершу папка сервісу, потім корінь fork курсу (найближчий .env угору по дереву)."""
+    from dotenv import load_dotenv
+
+    for folder in (ROOT, *ROOT.parents):
+        if (folder / ".env").is_file():
+            load_dotenv(folder / ".env", override=True)
+            return

@@ -53,7 +53,7 @@ npm ci                        # готовий Filesystem MCP @modelcontextproto
 uv run python -c "from sentence_transformers import SentenceTransformer, CrossEncoder; SentenceTransformer('intfloat/multilingual-e5-small'); CrossEncoder('cross-encoder/mmarco-mMiniLMv2-L12-H384-v1')"
 ```
 
-**`.env`** лежить у корені репозиторію й **не** потрапляє в Git (`.gitignore`). У ньому лише ключ:
+**`.env`** лежить у папці сервісу або в корені fork курсу (береться найближчий угору) й **не** потрапляє в Git (`.gitignore`). У ньому лише ключ:
 
 ```
 OPENROUTER_API_KEY=sk-or-...

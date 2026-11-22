@@ -2,7 +2,7 @@
 name = "libdesk"
 version = "0.1.0"
 description = "Абонемент: сервіс видач бібліотеки з довідкою з цитатами й помічником з інструментами (ЛР 2)"
-requires-python = ">=3.14"
+requires-python = ">=3.14"  # курс фіксує 3.14.7 (.python-version)
 dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
