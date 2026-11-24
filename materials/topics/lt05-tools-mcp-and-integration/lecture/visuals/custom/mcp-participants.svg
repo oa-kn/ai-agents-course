@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-labelledby="title desc">
+<title id="title">Учасники MCP: host, client, server</title>
+<desc id="desc">Host — асистент деканату — містить логіку застосунку з викликами моделі і два клієнти. Client A підтримує одне з'єднання з локальним сервером «Кампус» через stdio, сервер викликає функцію пошуку правил. Client B підтримує з'єднання з віддаленим сервером розкладу через HTTP, сервер викликає API розкладу. Обмін іде повідомленнями JSON-RPC.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="720" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Host створює по одному client для кожного server</text>
+<rect x="40" y="100" width="720" height="470" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+<text x="80" y="140" font-family="Arial,Liberation Sans,sans-serif" font-size="28" font-weight="bold" text-anchor="start" fill="#172033">Host: асистент деканату</text>
+<rect x="80" y="160" width="640" height="100" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="400.0" y="204" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Застосунок і модель</text>
+<text x="400.0" y="242" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">вирішують, що викликати</text>
+<rect x="80" y="300" width="640" height="100" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="400.0" y="344" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Client A</text>
+<text x="400.0" y="382" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">одне з'єднання з «Кампусом»</text>
+<rect x="80" y="440" width="640" height="100" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="400.0" y="484" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Client B</text>
+<text x="400.0" y="522" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">одне з'єднання з розкладом</text>
+<rect x="880" y="300" width="400" height="100" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1080.0" y="344" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Server «Кампус»</text>
+<text x="1080.0" y="382" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">локальний, stdio</text>
+<rect x="880" y="440" width="400" height="100" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1080.0" y="484" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Server розкладу</text>
+<text x="1080.0" y="522" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">віддалений, HTTP</text>
+<rect x="1320" y="300" width="240" height="100" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="1440.0" y="344" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Пошук</text>
+<text x="1440.0" y="382" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">правил</text>
+<rect x="1320" y="440" width="240" height="100" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="1440.0" y="484" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">API</text>
+<text x="1440.0" y="522" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">розкладу</text>
+<polyline points="720,350 880,350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="800" y="334" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">JSON-RPC</text>
+<polyline points="720,490 880,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="800" y="474" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">JSON-RPC</text>
+<polyline points="1280,350 1320,350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1280,490 1320,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="630" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Модель не є учасником протоколу: host сам вирішує, що передати моделі й що виконати.</text>
+<text x="40" y="675" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Предметна логіка лишається за сервером; протокол переносить лише запити й результати.</text>
+</svg>

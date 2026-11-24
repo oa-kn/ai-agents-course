@@ -1,0 +1,10 @@
+.env
+data/qdrant/
+data/source-index/
+data/models/
+data/memory.sqlite
+data/results/
+__pycache__/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" role="img" aria-labelledby="title desc">
+<title id="title">Анатомія контексту одного виклику</title>
+<desc id="desc">П&#x27;ять складників — інструкція, запит, вибрані дані, історія, результати інструментів — разом утворюють контекст одного виклику моделі. Кожен складник займає частину одного бюджету token, і кожен token має ціну, затримку й вплив на точність.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="640" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Контекст — усе, що модель бачить у цьому виклику</text>
+<rect x="40" y="110" width="270" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="175.0" y="156.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Інструкція</text>
+<text x="175.0" y="191.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">роль і правила</text>
+<rect x="340" y="110" width="270" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="475.0" y="156.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Запит</text>
+<text x="475.0" y="191.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">питання зараз</text>
+<rect x="640" y="110" width="270" height="110" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="775.0" y="156.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Вибрані дані</text>
+<text x="775.0" y="191.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">фрагменти</text>
+<rect x="940" y="110" width="270" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="1075.0" y="156.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Історія</text>
+<text x="1075.0" y="191.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">минулі репліки</text>
+<rect x="1240" y="110" width="270" height="110" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="1375.0" y="156.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Інструменти</text>
+<text x="1375.0" y="191.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">їхні результати</text>
+<rect x="560" y="320" width="480" height="100" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="800.0" y="379.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Виклик моделі</text>
+<polyline points="175,270 1375,270" fill="none" stroke="#475569" stroke-width="2"/>
+<polyline points="175.0,220 175,270" fill="none" stroke="#475569" stroke-width="2"/>
+<polyline points="475.0,220 475,270" fill="none" stroke="#475569" stroke-width="2"/>
+<polyline points="775.0,220 775,270" fill="none" stroke="#475569" stroke-width="2"/>
+<polyline points="1075.0,220 1075,270" fill="none" stroke="#475569" stroke-width="2"/>
+<polyline points="1375.0,220 1375,270" fill="none" stroke="#475569" stroke-width="2"/>
+<polyline points="800,270 800,320" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="490" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">Бюджет token одного виклику (ілюстрація пропорцій)</text>
+<rect x="40" y="515" width="260" height="80" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="170.0" y="564.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">інструкція</text>
+<rect x="300" y="515" width="200" height="80" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="400.0" y="564.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">запит</text>
+<rect x="500" y="515" width="420" height="80" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="710.0" y="564.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">дані</text>
+<rect x="920" y="515" width="300" height="80" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="1070.0" y="564.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">історія</text>
+<rect x="1220" y="515" width="340" height="80" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1390.0" y="564.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">місце для відповіді</text>
+</svg>

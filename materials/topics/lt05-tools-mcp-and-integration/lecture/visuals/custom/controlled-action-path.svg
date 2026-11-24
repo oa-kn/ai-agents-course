@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-labelledby="title desc">
+<title id="title">Шлях дії, що змінює стан</title>
+<desc id="desc">Модель пропонує створити звернення. Застосунок виконує три перевірки й формує очікувану дію з точними аргументами та ключем ідемпотентності. Користувач бачить точні аргументи. Якщо він відмовляє, дію не виконано. Якщо погоджується, застосунок виконує дію з ключем. Якщо результат невідомий, застосунок повторює запит із тим самим ключем і отримує той самий запис без дубля.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="720" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Зміна стану: перевірка, підтвердження, захист від повтору</text>
+<rect x="40" y="110" width="440" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="260.0" y="156" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">1. Пропозиція</text>
+<text x="260.0" y="194" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">створити звернення</text>
+<rect x="560" y="110" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="780.0" y="156" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">2. Три перевірки</text>
+<text x="780.0" y="194" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">форма, значення, право</text>
+<rect x="1080" y="110" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="1300.0" y="156" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">3. Очікувана дія</text>
+<text x="1300.0" y="194" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">аргументи і ключ</text>
+<polyline points="480,165 560,165" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1000,165 1080,165" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1080" y="300" width="440" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1300.0" y="346" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">4. Користувач</text>
+<text x="1300.0" y="384" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">бачить точні аргументи</text>
+<polyline points="1300,220 1300,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="560" y="300" width="440" height="110" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="780.0" y="346" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">5. Виконання</text>
+<text x="780.0" y="384" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">з тим самим ключем</text>
+<polyline points="1080,355 1000,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1040" y="340" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">так</text>
+<rect x="1080" y="490" width="440" height="110" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1300.0" y="536" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відмова</text>
+<text x="1300.0" y="574" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">дію не виконано</text>
+<polyline points="1300,410 1300,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1314" y="458" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">ні</text>
+<rect x="560" y="490" width="440" height="110" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="780.0" y="536" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">6. Невідомо?</text>
+<text x="780.0" y="574" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">повтор з тим самим ключем</text>
+<polyline points="780,410 780,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="490" width="440" height="110" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="260.0" y="536" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">7. Той самий запис</text>
+<text x="260.0" y="574" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">без дубліката</text>
+<polyline points="560,545 480,545" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="650" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Підтвердження стосується точних аргументів: змінені аргументи потребують нового підтвердження.</text>
+<text x="40" y="695" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Ключ створюється разом з очікуваною дією і не змінюється під час повторів.</text>
+</svg>

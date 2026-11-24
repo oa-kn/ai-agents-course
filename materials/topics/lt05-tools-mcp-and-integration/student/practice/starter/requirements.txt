@@ -1,0 +1,14 @@
+# Практична «Лапка». Встановлення: README.md, крок 2 (uv pip install -r requirements.txt -c constraints.txt).
+# Моделей векторних представлень і PyTorch тут немає: встановлення легке.
+openai>=1.40             # один клієнт і Responses API для OpenRouter і OpenAI
+httpx>=0.27
+pydantic>=2.7
+python-dotenv>=1.0
+anyio>=4.0
+mcp>=2.3,<3              # MCP Python SDK 2.x: MCPServer, Client
+fastapi>=0.110           # сервіс «Лапка» зі Swagger (/docs), порт 8502
+uvicorn>=0.29
+pytest>=8.0
+-e .
+
+httpx2>=2.16,<3  # Streamable HTTP transport у MCP SDK 2.3

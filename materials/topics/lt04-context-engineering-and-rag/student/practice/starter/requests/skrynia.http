@@ -1,0 +1,91 @@
+# «Скриня» — перевірка вашого рішення через API (так само, як «Кампус» на лекції).
+# 1. Запустіть сервіс: VS Code → Terminal → Run Task → «Сервіс Скриня (порт 8402)»
+#    або в терміналі з активованим середовищем: python -m uvicorn skrynia_rag.api:app --port 8402
+# 2. Над кожним запитом — «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+#    Без розширення: http://127.0.0.1:8402/docs → Try it out → Execute.
+# 3. Код 501 «Ще не реалізовано: …» — назва функції, яку ще треба дописати (README.md, «Сервіс і API»).
+
+@base = http://127.0.0.1:8402
+
+### 0. Сервіс працює: провайдер, модель, кількість фрагментів
+# Після результату 1 — «фрагментів в індексі»: 37.
+GET {{base}}/info
+
+### 0a. Що є в довідці для ролі user
+# Готово одразу (не залежить від ваших функцій): так має працювати ваш пошук — роль бачить лише «доступний».
+GET {{base}}/documents?role=user
+
+### 0b. Еталонні питання з очікуваним статусом
+GET {{base}}/questions
+
+### 0c. Своє питання (впишіть будь-яке) — після результату 3
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки коштує тариф Plus на рік?", "role": "user"}
+
+### 1. Результат 2. Пошук для ролі user: лише чинні тарифи
+# Очікувано: tariffs-2026#… у полі «чинний» до 9999-12-31; жодного tariffs-2025.
+POST {{base}}/search
+Content-Type: application/json; charset=utf-8
+
+{"query": "Скільки коштує тариф Pro?", "role": "user"}
+
+### 2. Результат 2. Внутрішнє правило — роль user
+# Очікувано: жодного фрагмента з «доступ»: admin.
+POST {{base}}/search
+Content-Type: application/json; charset=utf-8
+
+{"query": "Як працівники підтримки вручну збільшують квоту?", "role": "user"}
+
+### 3. Результат 2. Те саме питання — роль admin
+# Очікувано: з'являються фрагменти admin-runbook або admin-known-issues.
+POST {{base}}/search
+Content-Type: application/json; charset=utf-8
+
+{"query": "Як працівники підтримки вручну збільшують квоту?", "role": "admin"}
+
+### 4. Результат 2. Код помилки
+POST {{base}}/search
+Content-Type: application/json; charset=utf-8
+
+{"query": "Що означає помилка SK-413?", "role": "user"}
+
+### 5. Результат 3. Відповідь із цитатою
+# Очікувано: статус answered, «10 ГБ», цитата з tariffs-2026#plans, причина answered. 1 виклик моделі.
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки місця дає безкоштовний тариф?", "role": "user"}
+
+### 6. Результат 3. Внутрішнє правило для user — відмова
+# Очікувано: no_answer; у відповіді ніде немає «50 ГБ».
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Як працівники підтримки вручну збільшують квоту?", "role": "user"}
+
+### 7. Результат 3. Питання поза довідкою
+# Очікувано: no_answer. Якщо модель відповіла «ні, не вказано серед способів» — це висновок, а не цитата; розберіть у EVIDENCE.md.
+POST {{base}}/answer
+Content-Type: application/json; charset=utf-8
+
+{"question": "Чи можна оплатити підписку криптовалютою?", "role": "user"}
+
+### 8. Результат 3. Перефразована цитата
+# Очікувано: «прийнято»: false — у фрагменті «грн», а не «гривень».
+POST {{base}}/verify-citation
+Content-Type: application/json; charset=utf-8
+
+{"chunk_id": "tariffs-2026#plans", "quote": "Pro дає 2 ТБ за 199 гривень на місяць"}
+
+### 9. Результат 3. Дослівна цитата
+# Очікувано: «прийнято»: true.
+POST {{base}}/verify-citation
+Content-Type: application/json; charset=utf-8
+
+{"chunk_id": "tariffs-2026#plans", "quote": "Тариф Pro дає 2 ТБ за 199 грн на місяць"}
+
+### 10. Результат 3. Журнал питань без відповіді
+# Після запитів 6 і 7 — нові записи з причиною.
+GET {{base}}/unknown-questions

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" role="img" aria-labelledby="title desc">
+<title id="title">Відповісти, уточнити чи відмовити</title>
+<desc id="desc">Блок-схема: якщо дозволених релевантних фрагментів немає — no_answer; якщо питання неоднозначне — clarify; якщо є відповідь — модель формує відповідь із цитатами, код перевіряє цитати; не пройшла перевірка — відмова, пройшла — answered.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="820" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Три результати замість однієї впевненої відповіді</text>
+<rect x="560" y="110" width="480" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="800.0" y="156.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Є дозволені фрагменти</text>
+<text x="800.0" y="191.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">з оцінкою вище порогу?</text>
+<rect x="1180" y="110" width="380" height="110" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="1370.0" y="156.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">no_answer</text>
+<text x="1370.0" y="191.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">«у довіднику немає»</text>
+<polyline points="1040,165.0 1180,165.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1060" y="150" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">ні</text>
+<rect x="560" y="300" width="480" height="110" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="800.0" y="364.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Питання однозначне?</text>
+<polyline points="800.0,220 800.0,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="815" y="275" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">так</text>
+<rect x="1180" y="300" width="380" height="110" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="1370.0" y="346.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">clarify</text>
+<text x="1370.0" y="381.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">уточнювальне питання</text>
+<polyline points="1040,355.0 1180,355.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1060" y="340" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">ні</text>
+<rect x="560" y="490" width="480" height="110" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="800.0" y="536.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відповідь із цитатами</text>
+<text x="800.0" y="571.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">цитати знайдено у фрагментах?</text>
+<polyline points="800.0,410 800.0,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="815" y="465" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">так</text>
+<rect x="1180" y="490" width="380" height="110" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="1370.0" y="536.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Відхилити</text>
+<text x="1370.0" y="571.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">або no_answer</text>
+<polyline points="1040,545.0 1180,545.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="1060" y="530" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">ні</text>
+<rect x="560" y="680" width="480" height="110" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="800.0" y="726.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">answered</text>
+<text x="800.0" y="761.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">показати з посиланнями</text>
+<polyline points="800.0,600 800.0,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="815" y="655" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">так</text>
+</svg>

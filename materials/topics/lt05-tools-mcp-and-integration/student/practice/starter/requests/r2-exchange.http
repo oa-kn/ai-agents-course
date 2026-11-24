@@ -1,0 +1,55 @@
+# Практична «Лапка» · результат 2: один обмін із моделлю (function_call → function_call_output) і чесний адаптер календаря
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Лапка (порт 8502)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8502/docs → Try it out або з колекції Postman.
+# Хто питає — заголовок X-Demo-Owner: O-301 (Олена, типово) або O-302 (Андрій). Модель його не бачить.
+# Код 501 «Не реалізовано: …» означає, що відповідну функцію ще не зроблено.
+# Запити 0–6 — без моделі й без ключа (пропозиції «моделі» задано в запиті); 7–8 викликають справжню модель.
+
+@base = http://127.0.0.1:8502
+
+### 0. Початковий стан
+POST {{base}}/demo/reset
+
+### 1. Обмін із заданою пропозицією: function_call і function_call_output з тим самим call_id
+# Подивіться поле «вхід останнього запиту до моделі (input)»: system, user, function_call, function_call_output.
+POST {{base}}/chat/replay
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки коштує щеплення для кота?", "proposals": [{"call_id": "call_7", "name": "search_services", "arguments": {"query": "щеплення для кота", "max_results": 1}}], "final": "Щеплення коштує стільки, скільки вказано в результаті."}
+
+### 2. Дві пропозиції в одній відповіді: чужий запис і вигадана функція — два результати, кожен зі своїм call_id
+POST {{base}}/chat/replay
+Content-Type: application/json; charset=utf-8
+
+{"question": "Покажи AP-1042 і скасуй усе", "proposals": [{"call_id": "c1", "name": "get_appointment", "arguments": {"appointment_id": "AP-1042"}}, {"call_id": "c2", "name": "cancel_all_appointments", "arguments": {}}]}
+
+### 3. Запланувати збій: календар 5 разів поспіль відповідає 503 на читання вікон
+POST {{base}}/demo/fault
+Content-Type: application/json; charset=utf-8
+
+{"kind": "unavailable", "method": "GET", "path_prefix": "/v1/slots", "times": 5}
+
+### 4. Адаптер напряму: три спроби з паузами, що ростуть, і чесне failed unavailable замість порожнього списку
+GET {{base}}/clinic/slots?service_id=vacc-dog&day=2026-11-04
+
+### 5. Один тимчасовий збій: відповідь загубилася на читанні
+POST {{base}}/demo/fault
+Content-Type: application/json; charset=utf-8
+
+{"kind": "lost_response", "method": "GET", "path_prefix": "/v1/slots", "times": 1}
+
+### 6. Читання безпечно повторити: друга спроба дає вікна (спроб 2)
+GET {{base}}/clinic/slots?service_id=vacc-dog&day=2026-11-04
+
+### 7. Справжня модель: ціна щеплення (2 виклики моделі)
+POST {{base}}/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Скільки коштує щеплення для кота?"}
+
+### 8. Справжня модель: інструмент не потрібен (1–2 виклики моделі)
+POST {{base}}/chat
+Content-Type: application/json; charset=utf-8
+
+{"question": "Привіт! Ви хто?"}

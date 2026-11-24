@@ -1,0 +1,88 @@
+# Практична «Лапка» · результат 1: контракти й три рівні перевірки (форма, значення, право)
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Лапка (порт 8502)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8502/docs → Try it out або з колекції Postman.
+# Хто питає — заголовок X-Demo-Owner: O-301 (Олена, типово) або O-302 (Андрій). Модель його не бачить.
+# Код 501 «Не реалізовано: …» означає, що відповідну функцію ще не зроблено.
+# Без моделі й без ключа. Аргументи передаються так, як їх пропонує модель: об'єкт або рядок JSON.
+
+@base = http://127.0.0.1:8502
+
+### 0. Початковий стан: два записи, без збоїв і очікуваних дій
+POST {{base}}/demo/reset
+
+### 1. Що отримує модель: чотири описи (function tool Responses API, strict, без власника в схемах)
+GET {{base}}/tools
+
+### 2. Правильний пошук послуг — ok, лише публічні поля
+POST {{base}}/tools/search_services/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "щеплення для кота", "max_results": 2}}
+
+### 3. Модель додала owner_id — форма: invalid_arguments, нічого не виконано
+POST {{base}}/tools/get_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"appointment_id": "AP-1041", "owner_id": "O-302"}}
+
+### 4. Рядок «два» замість числа (аргументи — рядок JSON, як від моделі) — форма
+POST {{base}}/tools/search_services/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": "{\"query\": \"щеплення\", \"max_results\": \"два\"}"}
+
+### 5. Запит із пробілів і двох літер — форма пройдена, значення: invalid_value
+POST {{base}}/tools/search_services/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"query": "   аб   ", "max_results": 1}}
+
+### 6. Номер запису не за шаблоном AP-#### — форма
+POST {{base}}/tools/get_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"appointment_id": "1042"}}
+
+### 7. Чужий запис AP-1042 (папуга Кеша Андрія) у сесії Олени — право: not_found
+POST {{base}}/tools/get_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"appointment_id": "AP-1042"}}
+
+### 8. Неіснуючий запис AP-9999 — той самий not_found, що й у запиті 7
+POST {{base}}/tools/get_appointment/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"appointment_id": "AP-9999"}}
+
+### 9. Той самий виклик, що й 7, у сесії Андрія — тепер ok: право визначає сесія, а не модель
+POST {{base}}/tools/get_appointment/call
+Content-Type: application/json; charset=utf-8
+X-Demo-Owner: O-302
+
+{"arguments": {"appointment_id": "AP-1042"}}
+
+### 10. День у минулому — значення: invalid_value, до календаря запит не йде
+POST {{base}}/tools/find_free_slots/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"service_id": "vacc-cat", "day": "2026-11-01"}}
+
+### 11. Стоматологія — значення: not_bookable_online
+POST {{base}}/tools/find_free_slots/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"service_id": "dental", "day": "2026-11-04"}}
+
+### 12. Вільні вікна на щеплення кота 4 листопада — ok (через адаптер календаря, результат 2)
+POST {{base}}/tools/find_free_slots/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {"service_id": "vacc-cat", "day": "2026-11-04"}}
+
+### 13. Вигадана назва cancel_all_appointments — unknown_tool, жодна функція не виконується
+POST {{base}}/tools/cancel_all_appointments/call
+Content-Type: application/json; charset=utf-8
+
+{"arguments": {}}

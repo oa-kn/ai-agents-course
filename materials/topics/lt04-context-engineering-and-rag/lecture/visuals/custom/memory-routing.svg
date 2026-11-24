@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-labelledby="title desc">
+<title id="title">Куди йде кожен елемент даних розмови</title>
+<desc id="desc">Ім&#x27;я користувача і поточні репліки — короткочасна пам&#x27;ять у межах session_id; стійкі вподобання — довготривала пам&#x27;ять із пошуком; чинне правило — корпус документів, а не пам&#x27;ять; випадково надісланий пароль не зберігається. Дві сесії ізольовані за session_id.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="720" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Пам&#x27;ять — це рішення коду про кожен елемент даних</text>
+<rect x="40" y="120" width="440" height="100" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="260.0" y="179.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">Ім&#x27;я в цій розмові</text>
+<rect x="40" y="250" width="440" height="100" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="260.0" y="309.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">Попередня відповідь бота</text>
+<rect x="40" y="380" width="440" height="100" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="260.0" y="439.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">Чинне правило апеляції</text>
+<rect x="40" y="510" width="440" height="100" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="260.0" y="569.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">Надісланий пароль</text>
+<rect x="640" y="120" width="440" height="150" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<text x="860.0" y="169.0" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Короткочасна</text>
+<text x="860.0" y="204.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">вікно + підсумок</text>
+<text x="860.0" y="239.2" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">SQLite за session_id</text>
+<rect x="640" y="380" width="440" height="100" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="860.0" y="421.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Корпус документів</text>
+<text x="860.0" y="456.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">пошук, не пам&#x27;ять</text>
+<rect x="640" y="510" width="440" height="100" fill="#fff5f5" stroke="#dc2626" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="860.0" y="551.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Не зберігати</text>
+<text x="860.0" y="586.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">видалити з журналу</text>
+<polyline points="480,170.0 560,170 560,170 640,170" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="480,300.0 560,300 560,230 640,230" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="480,430.0 640,430.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="480,560.0 640,560.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1180" y="120" width="380" height="110" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<text x="1370.0" y="166.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">session_id = A</text>
+<text x="1370.0" y="201.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">Оля, апеляція</text>
+<rect x="1180" y="300" width="380" height="110" fill="#ffedd5" stroke="#c2410c" stroke-width="3"/>
+<text x="1370.0" y="346.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">session_id = B</text>
+<text x="1370.0" y="381.7" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">нічого не знає про A</text>
+<text x="1180" y="470" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#172033">Ключ сесії ізолює історії:</text>
+<text x="1180" y="510" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">спільний словник без ключа</text>
+<text x="1180" y="550" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">— витік між користувачами.</text>
+</svg>

@@ -1,0 +1,13 @@
+@base = http://127.0.0.1:8502
+
+### Зовнішній MCP: конфігурація без ключа
+GET {{base}}/files/config
+
+### Зовнішній MCP: фактичні інструменти готового сервера
+GET {{base}}/files/tools
+
+### Зовнішній MCP: порівняти дві редакції документів
+POST {{base}}/files/compare
+
+### Зовнішній MCP: звірити новий прайс із каталогом
+POST {{base}}/files/catalog-compare

@@ -1,0 +1,10 @@
+{
+  "document_id": "thesis-policy",
+  "version": "2026",
+  "values": {
+    "review_days": 3,
+    "library_days": 7,
+    "submission_days": 8,
+    "submission_channel": "паперовий примірник і PDF із КЕП через Moodle"
+  }
+}

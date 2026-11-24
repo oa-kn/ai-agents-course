@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<title id="title">Три шари оцінювання RAG</title>
+<desc id="desc">Пошук оцінюється метриками hit@3 і MRR на еталонних фрагментах; обґрунтованість — часткою тверджень, підтриманих цитатами; відповідь — правильністю статусу й змісту. Кожен шар має свою причину збою.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="520" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Оцінюємо кожен шар окремо, щоб знайти, де саме збій</text>
+<rect x="40" y="120" width="480" height="200" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="280.0" y="194.0" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">1. Пошук</text>
+<text x="280.0" y="229.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">hit@3, MRR</text>
+<text x="280.0" y="264.2" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">потрібний фрагмент знайдено?</text>
+<rect x="560" y="120" width="480" height="200" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="800.0" y="194.0" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">2. Обґрунтованість</text>
+<text x="800.0" y="229.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">точність і повнота посилань</text>
+<text x="800.0" y="264.2" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">твердження підтримане?</text>
+<rect x="1080" y="120" width="480" height="200" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1320.0" y="194.0" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">3. Відповідь</text>
+<text x="1320.0" y="229.1" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">статус і зміст</text>
+<text x="1320.0" y="264.2" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">збігається з еталоном?</text>
+<polyline points="520,220.0 560,220.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1040,220.0 1080,220.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="400" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Погана відповідь при хорошому пошуку — проблема генерації; при поганому — пошуку.</text>
+<text x="40" y="450" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Модель-оцінювач для шарів 2–3 — дорадчий сигнал, а не доказ.</text>
+</svg>

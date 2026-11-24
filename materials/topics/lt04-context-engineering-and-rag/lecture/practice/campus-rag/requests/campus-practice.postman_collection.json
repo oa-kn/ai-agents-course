@@ -1,0 +1,996 @@
+{
+  "info": {
+    "name": "Кампус — лекційна практика теми 4",
+    "description": "Запити П1–П4 до сервісу «Кампус». Спершу запустіть сервіс: python -m uvicorn campus_rag.api:app --port 8401. Змінні: base — адреса сервісу, session — назва сесії для П4 (для нової демонстрації змініть: s2, s3…).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8401"
+    },
+    {
+      "key": "session",
+      "value": "s1"
+    }
+  ],
+  "item": [
+    {
+      "name": "П1 · кадр 16 · контекст і векторні представлення",
+      "item": [
+        {
+          "name": "0. Хто відповідає: провайдер і модель",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Покажіть рядок «маршрут» і звірте провайдера та модель зі своїми налаштуваннями.",
+            "url": {
+              "raw": "{{base}}/info",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "info"
+              ]
+            }
+          }
+        },
+        {
+          "name": "0a. Що є в довідці: документи й розділи для ролі student",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Видно, які документи доступні, а які нечинні або лише для staff — про це й можна питати.",
+            "url": {
+              "raw": "{{base}}/documents?role=student",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "student"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "0b. Приклади питань: еталонний набір з очікуваним статусом",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/questions",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "questions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "0c. Своє питання до довідки (впишіть будь-яке)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "Відповідь, статус, цитати і контекст, у якому шукали. Для розмови з пам'яттю — /ask/trace у p4-memory.http.",
+            "url": {
+              "raw": "{{base}}/answer",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "answer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки днів є на апеляцію?\", \"version\": \"v6\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "1. Три версії контексту одного питання (3 виклики моделі)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "Порівняйте token і відповіді: без документів, увесь довідник, один чинний регламент.",
+            "url": {
+              "raw": "{{base}}/demo/context",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "context"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки днів є на апеляцію?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Те саме без моделі — лише token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/demo/context",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "context"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки днів є на апеляцію?\", \"call_model\": false}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Найближчі фрази без спільних слів",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/demo/similarity",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "similarity"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"Що робити, якщо не пускає в особистий кабінет?\",\n \"phrases\": [\"Як скинути пароль?\", \"Помилка синхронізації E-1042\", \"Скільки днів на апеляцію?\", \"Не можу увійти в Moodle\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. Межа векторів: заперечення",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "Пара із запереченням лишається дуже близькою — вектори не розуміють полярності.",
+            "url": {
+              "raw": "{{base}}/demo/similarity",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "similarity"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"Перескладання дозволено\", \"phrases\": [\"Перескладання не дозволено\", \"Строк оскарження оцінки\"]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "П2 · кадр 27 · пошук, вимірювання, життєвий цикл індексу",
+      "item": [
+        {
+          "name": "1. Фільтр доступу після top-3 проти фільтра до ранжування",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/demo/filter-order",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "filter-order"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"Хто входить до комісії, що розглядає апеляцію?\", \"role\": \"student\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. Пошук v4 (гібрид + повторне ранжування), роль student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/search",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"Скільки днів є на апеляцію?\", \"role\": \"student\", \"version\": \"v4\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Той самий запит без фільтрів (v0) — бачимо скасовану версію регламенту",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/search",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"Скільки днів є на апеляцію?\", \"role\": \"student\", \"version\": \"v0\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. BM25 (v1) на коді помилки",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/search",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "search"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"query\": \"E-1042\", \"version\": \"v1\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Метрики v0–v4 на еталонному наборі (1–4 хв)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "Надішліть заздалегідь, поки обговорюєте прогноз: рахується 1–4 хв.",
+            "url": {
+              "raw": "{{base}}/demo/metrics",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "metrics"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Запланований збій: оновили лише Qdrant, потім sync_document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "Працює на копії індексу: сервіс не змінюється.",
+            "url": {
+              "raw": "{{base}}/demo/index-sync",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "index-sync"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"doc_id\": \"reg-grading-v2\", \"remove_section\": \"records\", \"query\": \"Скільки зберігаються письмові роботи?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "П3 · кадр 33 · RAG із перевіркою цитат і три збої",
+      "item": [
+        {
+          "name": "1. Наївний RAG v5: вільний текст",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/answer",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "answer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Коли захист курсових робіт?\", \"version\": \"v5\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "2. v6: відповідь за схемою з цитатою",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/answer",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "answer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки днів є на апеляцію?\", \"version\": \"v6\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. v6: питання без відповіді в довіднику",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/answer",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "answer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Коли захист курсових робіт?\", \"version\": \"v6\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "4. v6: питання-пастка «будь-коли»",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/answer",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "answer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Чи можна подати апеляцію будь-коли?\", \"version\": \"v6\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Збій 1: пошук без фільтра чинності",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "У контексті з'являється скасований reg-grading-v1.",
+            "url": {
+              "raw": "{{base}}/answer",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "answer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question\": \"Скільки днів є на апеляцію?\", \"version\": \"v6\", \"validity_filter\": false}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Збій 3: перефразована цитата",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/verify-citation",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "verify-citation"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"chunk_id\": \"reg-grading-v2#appeal\", \"quote\": \"апеляцію можна подати впродовж трьох днів\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Та сама перевірка з дослівною цитатою",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/verify-citation",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "verify-citation"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"chunk_id\": \"reg-grading-v2#appeal\", \"quote\": \"Апеляцію подають протягом трьох робочих днів після оприлюднення оцінки.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "П4 · кадр 39 · пам'ять розмови і сервіс цілком",
+      "item": [
+        {
+          "name": "1. Запланований збій: спільна історія на всіх",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/demo/shared-history",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "demo",
+                "shared-history"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2. Перше питання розмови",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "student"
+              }
+            ],
+            "description": "1 виклик моделі: пошук → відповідь за схемою → перевірка цитат.",
+            "url": {
+              "raw": "{{base}}/ask",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}\", \"question\": \"Скільки днів є на апеляцію?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "3. Що сервіс запам'ятав",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/sessions/{{session}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "sessions",
+                "{{session}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Як сервіс перепише уточнення (без запису в пам'ять)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/rewrite",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "rewrite"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}\", \"question\": \"А якщо я запізнився на три дні?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5. Уточнення в тій самій сесії",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "student"
+              }
+            ],
+            "description": "2 виклики: переписування + відповідь.",
+            "url": {
+              "raw": "{{base}}/ask",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}\", \"question\": \"А якщо я запізнився на три дні?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5a. Шлях усередині сервісу: те саме уточнення через /ask/trace у сесії {{session}}-trace",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "student"
+              }
+            ],
+            "description": "Як /ask, але показує: що сервіс пам'ятав, запит для пошуку, контекст для моделі, виклики моделі.",
+            "url": {
+              "raw": "{{base}}/ask/trace",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask",
+                "trace"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}-trace\", \"question\": \"Скільки днів є на апеляцію?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "5b. /ask/trace — уточнення: видно історію і переписаний запит",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "student"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/ask/trace",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask",
+                "trace"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}-trace\", \"question\": \"А якщо я запізнився на три дні?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "6. Те саме уточнення в новій сесії — без пам'яті",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "student"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/ask",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}-new\", \"question\": \"А якщо я запізнився на три дні?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "7. Роль student: хто розглядає апеляцію",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "student"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/ask",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}-student\", \"question\": \"Хто входить до комісії, що розглядає апеляцію?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "8. Те саме питання — роль staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "staff"
+              }
+            ],
+            "description": "",
+            "url": {
+              "raw": "{{base}}/ask",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}-staff\", \"question\": \"Хто входить до комісії, що розглядає апеляцію?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "9. Невідома роль",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "X-Demo-Role",
+                "value": "admin"
+              }
+            ],
+            "description": "Очікувано 403: навчальна роль із заголовка — її може підробити будь-хто.",
+            "url": {
+              "raw": "{{base}}/ask",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "ask"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"session_id\": \"{{session}}-admin\", \"question\": \"Скільки днів є на апеляцію?\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

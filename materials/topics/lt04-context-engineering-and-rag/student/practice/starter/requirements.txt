@@ -1,0 +1,11 @@
+# Практична «Скриня». Встановлення: README.md, крок 2 (uv pip install -r requirements.txt -c constraints.txt).
+numpy>=1.26
+sentence-transformers>=4.1
+openai>=1.40
+pydantic>=2.7
+python-dotenv>=1.0
+pytest>=8.0
+fastapi>=0.115     # сервіс з API: skrynia_rag/api.py, Swagger на /docs
+uvicorn>=0.30
+httpx>=0.27        # TestClient у tests/test_api.py
+-e .

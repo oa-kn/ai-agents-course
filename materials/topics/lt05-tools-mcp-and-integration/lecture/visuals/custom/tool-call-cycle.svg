@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+<title id="title">Цикл виклику інструмента: хто пропонує і хто виконує</title>
+<desc id="desc">1. Застосунок надсилає моделі запит і реєстр інструментів. 2. Модель повертає пропозицію виклику з назвою, аргументами та ідентифікатором. 3. Застосунок перевіряє й виконує функцію. 4. Застосунок повертає моделі результат із тим самим ідентифікатором. 5. Модель пише відповідь. 6. Застосунок показує відповідь користувачу. Функцію виконує лише застосунок.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="700" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Модель пропонує виклик, застосунок його виконує</text>
+<rect x="40" y="110" width="440" height="120" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="260.0" y="162" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">1. Застосунок</text>
+<text x="260.0" y="202" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">запит і реєстр</text>
+<rect x="560" y="110" width="440" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="780.0" y="162" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">2. Модель</text>
+<text x="780.0" y="202" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">пропонує виклик</text>
+<rect x="1080" y="110" width="440" height="120" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="1300.0" y="162" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">3. Застосунок</text>
+<text x="1300.0" y="202" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">перевіряє й виконує</text>
+<polyline points="480,170 560,170" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1000,170 1080,170" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="320" width="440" height="120" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="260.0" y="372" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">4. Застосунок</text>
+<text x="260.0" y="412" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">результат з тим id</text>
+<rect x="560" y="320" width="440" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="780.0" y="372" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">5. Модель</text>
+<text x="780.0" y="412" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">пише відповідь</text>
+<rect x="1080" y="320" width="440" height="120" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="1300.0" y="372" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">6. Застосунок</text>
+<text x="1300.0" y="412" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">показує відповідь</text>
+<polyline points="480,380 560,380" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1000,380 1080,380" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1300,230 1300,275 260,275 260,320" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="500" width="60" height="40" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="116" y="530" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Модель: повертає лише текст і структуровані пропозиції</text>
+<rect x="40" y="560" width="60" height="40" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="116" y="590" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Застосунок: передає дані, перевіряє, показує</text>
+<rect x="40" y="620" width="60" height="40" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="116" y="650" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Єдине місце, де виконується код функції</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="980" viewBox="0 0 1800 980" role="img" aria-labelledby="title desc">
+<title id="title">Той самий цикл: рядки ручного циклу і граф LangGraph</title>
+<desc id="desc">Ліворуч рядки ручного циклу: створити стан, поки не завершено, крок моделі, якщо не завершено — крок інструментів, повернути стан. Праворуч граф: START, вузол model, вузол tools, END; умовний перехід після model веде до tools або END, після tools — до model або END. Унизу: recursion_limit — запобіжник бібліотеки, бюджет у стані — наш кінцевий стан budget_exhausted.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6168"/></marker></defs>
+<rect width="1800" height="980" fill="#FBFAF7"/>
+<text x="40" y="60" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#1F2428">Рядок ручного циклу → вузол або перехід графа</text>
+<text x="40" y="120" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2428">Ручний цикл</text>
+<rect x="40" y="150" width="620" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="350.0" y="202" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">state = new_state(goal)</text>
+<rect x="40" y="270" width="620" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="350.0" y="322" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">while not state.done:</text>
+<rect x="40" y="390" width="620" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="350.0" y="442" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">model_step(...)</text>
+<rect x="40" y="510" width="620" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="350.0" y="562" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">if not done: tool_step(...)</text>
+<rect x="40" y="630" width="620" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="350.0" y="682" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">return state</text>
+<text x="1000" y="120" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2428">Граф LangGraph</text>
+<rect x="1000" y="150" width="300" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="1150.0" y="202" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">START</text>
+<rect x="1000" y="390" width="300" height="86" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="2.1" rx="8"/>
+<text x="1150.0" y="442" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">model</text>
+<rect x="1460" y="390" width="300" height="86" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="2.1" rx="8"/>
+<text x="1610.0" y="442" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">tools</text>
+<rect x="1230" y="630" width="300" height="86" fill="#0E6B6E" stroke="#0E6B6E" stroke-width="2.1" rx="8"/>
+<text x="1380.0" y="682" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#FFFFFF">END</text>
+<polyline points="1150.0,236 1150.0,390" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="1300,410 1460,410" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="1380" y="395" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">running</text>
+<polyline points="1460,456 1300,456" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="1380" y="500" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">running</text>
+<polyline points="1150.0,476 1150,650 1230,650" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="1140" y="615" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="end" fill="#5B6168">кінець</text>
+<polyline points="1610.0,476 1610,650 1530,650" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="1620" y="615" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#5B6168">кінець</text>
+<polyline points="660,193.0 1000,193" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="660,433.0 1000,433" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="660,553.0 1700,553 1700,476" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="660,673.0 1230,693" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<rect x="40" y="820" width="820" height="110" fill="#F6E2DE" stroke="#C44A31" stroke-width="2.1" stroke-dasharray="11 7" rx="8"/>
+<text x="450.0" y="865" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#BE452C">recursion_limit — запобіжник бібліотеки</text>
+<text x="450.0" y="903" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#BE452C">GraphRecursionError, причина невідома</text>
+<rect x="940" y="820" width="820" height="110" fill="#EAEAF5" stroke="#7D7DC2" stroke-width="2.1" rx="8"/>
+<text x="1350.0" y="865" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">Бюджет у стані — наш кінцевий стан</text>
+<text x="1350.0" y="903" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">budget_exhausted із причиною</text>
+</svg>

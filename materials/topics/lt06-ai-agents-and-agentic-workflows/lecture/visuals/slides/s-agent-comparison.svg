@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-labelledby="title">
+  <title id="title">Порівняння LLM, інтеграції та агентного циклу</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#5B6168"/>
+    </marker>
+  </defs>
+  <g font-family="Inter, Arial, sans-serif" fill="#1F2428" font-size="22">
+    <text x="22" y="58" font-weight="700">LLM</text>
+    <rect x="200" y="22" width="220" height="58" rx="8" fill="#F1F2F3" stroke="#CDD2D7"/>
+    <text x="310" y="58" text-anchor="middle">Запит і контекст</text>
+    <rect x="470" y="22" width="323" height="58" rx="8" fill="#EAEAF5" stroke="#7D7DC2"/>
+    <text x="631.5" y="58" text-anchor="middle">Модель</text>
+    <rect x="844" y="22" width="326" height="58" rx="8" fill="#F1F2F3" stroke="#CDD2D7"/>
+    <text x="1007" y="58" text-anchor="middle">Пояснення</text>
+    <path d="M420 51H470 M793 51H844" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="22" y="141" font-weight="700">Інтеграція</text>
+    <rect x="200" y="105" width="220" height="58" rx="8" fill="#F1F2F3" stroke="#CDD2D7"/>
+    <text x="310" y="141" text-anchor="middle">Запит</text>
+    <rect x="470" y="105" width="323" height="58" rx="8" fill="#E3F1F0" stroke="#0E6B6E"/>
+    <text x="631.5" y="141" text-anchor="middle">Виклик за правилами коду</text>
+    <rect x="844" y="105" width="326" height="58" rx="8" fill="#F1F2F3" stroke="#CDD2D7"/>
+    <text x="1007" y="141" text-anchor="middle">Статус і відповідь</text>
+    <path d="M420 134H470 M793 134H844" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="22" y="224" font-weight="700">Агент</text>
+    <rect x="200" y="188" width="220" height="58" rx="8" fill="#F1F2F3" stroke="#CDD2D7"/>
+    <text x="310" y="224" text-anchor="middle">Мета</text>
+    <rect x="470" y="188" width="323" height="58" rx="8" fill="#EAEAF5" stroke="#7D7DC2"/>
+    <text x="631.5" y="224" text-anchor="middle">Модель обирає дію</text>
+    <rect x="844" y="188" width="326" height="58" rx="8" fill="#F1F2F3" stroke="#CDD2D7"/>
+    <text x="1007" y="224" text-anchor="middle">Інструмент повертає дані</text>
+    <path d="M420 217H470 M793 217H844" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M1007 246V309H631V246" fill="none" stroke="#5B6168" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="674" y="290" width="290" height="34" rx="6" fill="#FBFAF7"/>
+    <text x="819" y="314" text-anchor="middle" fill="#0E6B6E" font-weight="650">Результат для нового вибору</text>
+  </g>
+</svg>

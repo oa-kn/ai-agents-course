@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720" role="img" aria-labelledby="title desc">
+<title id="title">Карта теми: шість розділів і три блоки лекційної практики</title>
+<desc id="desc">Розділи йдуть по черзі: інструмент і контракт, виклик інструмента, лекційна практика 1, інтеграційна межа, архітектура MCP, власний сервер і клієнт MCP, лекційна практика 2, контрольована зміна стану, лекційна практика 3.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="720" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Від функції до контрольованої дії: шлях заняття</text>
+<rect x="40" y="110" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="260.0" y="158" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">1. Інструмент і контракт</text>
+<text x="260.0" y="196" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">що можна викликати</text>
+<rect x="560" y="110" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="780.0" y="158" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">2. Виклик інструмента</text>
+<text x="780.0" y="196" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">хто пропонує, хто виконує</text>
+<rect x="1080" y="110" width="440" height="110" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="1300.0" y="158" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">П1. Прямий виклик</text>
+<text x="1300.0" y="196" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">пошук як інструмент</text>
+<polyline points="480,165 560,165" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1000,165 1080,165" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="300" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="260.0" y="348" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">3. Інтеграційна межа</text>
+<text x="260.0" y="386" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">timeout, збій, невідомість</text>
+<rect x="560" y="300" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="780.0" y="348" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">4. Архітектура MCP</text>
+<text x="780.0" y="386" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">host, client, server</text>
+<rect x="1080" y="300" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="1300.0" y="348" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">5. Власний сервер MCP</text>
+<text x="1300.0" y="386" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">той самий пошук</text>
+<polyline points="480,355 560,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1000,355 1080,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="490" width="440" height="110" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="260.0" y="538" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">П2. MCP над пошуком</text>
+<text x="260.0" y="576" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">клієнт, сервер, виклик</text>
+<rect x="560" y="490" width="440" height="110" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="780.0" y="538" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">6. Зміна стану</text>
+<text x="780.0" y="576" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">підтвердження і повтор</text>
+<rect x="1080" y="490" width="440" height="110" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="1300.0" y="538" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">П3. Зміна стану й збої</text>
+<text x="1300.0" y="576" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">відмова, успіх, повтор</text>
+<polyline points="480,545 560,545" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1000,545 1080,545" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1300,220 1300,260 260,260 260,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1300,410 1300,450 260,450 260,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="640" width="60" height="40" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="116" y="670" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Теорія лекції</text>
+<rect x="420" y="640" width="60" height="40" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+<text x="496" y="670" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Лекційна практика на «Кампусі»</text>
+</svg>

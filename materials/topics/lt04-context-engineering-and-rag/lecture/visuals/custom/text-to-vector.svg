@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="470" viewBox="0 0 1600 470" role="img" aria-labelledby="title desc">
+<title id="title">Від тексту до вектора тексту</title>
+<desc id="desc">Текст ділиться на token, модель будує для кожного token вектор з урахуванням сусідів, потім вектори усереднюються в один вектор тексту на 384 числа.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1600" height="470" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Як модель векторних представлень отримує один вектор тексту</text>
+<rect x="40" y="130" width="280" height="130" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+<text x="180.0" y="186.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Текст</text>
+<text x="180.0" y="221.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">«Строк апеляції»</text>
+<rect x="370" y="130" width="280" height="130" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="510.0" y="186.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Token</text>
+<text x="510.0" y="221.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">Стро · к · апе…</text>
+<rect x="700" y="130" width="330" height="130" fill="#ede9fe" stroke="#7c3aed" stroke-width="3"/>
+<text x="865.0" y="186.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Вектори token</text>
+<text x="865.0" y="221.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">з огляду на сусідів</text>
+<rect x="1080" y="130" width="220" height="130" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1190.0" y="186.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Усереднення</text>
+<text x="1190.0" y="221.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">(pooling)</text>
+<rect x="1360" y="130" width="200" height="130" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="1460.0" y="186.5" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Вектор</text>
+<text x="1460.0" y="221.6" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">384 числа</text>
+<polyline points="320,195.0 370,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="650,195.0 700,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1030,195.0 1080,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1300,195.0 1360,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="340" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Поділ на token — ілюстративний: справжні межі визначає токенізатор моделі.</text>
+<text x="40" y="390" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#334155">Запит і фрагмент мають проходити через ту саму модель: інакше вектори несумісні.</text>
+</svg>

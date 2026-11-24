@@ -1,0 +1,10 @@
+{
+  "document_id": "thesis-policy",
+  "version": "2020",
+  "values": {
+    "review_days": 5,
+    "library_days": 7,
+    "submission_days": 10,
+    "submission_channel": "лише паперовий примірник"
+  }
+}

@@ -1,0 +1,41 @@
+# П2 · кадр 27 · пошук, вимірювання, життєвий цикл індексу
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8401)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8401/docs → Try it out.
+
+@base = http://127.0.0.1:8401
+
+### 1. Фільтр доступу після top-3 проти фільтра до ранжування
+POST {{base}}/demo/filter-order
+Content-Type: application/json; charset=utf-8
+
+{"query": "Хто входить до комісії, що розглядає апеляцію?", "role": "student"}
+
+### 2. Пошук v4 (гібрид + повторне ранжування), роль student
+POST {{base}}/search
+Content-Type: application/json; charset=utf-8
+
+{"query": "Скільки днів є на апеляцію?", "role": "student", "version": "v4"}
+
+### 3. Той самий запит без фільтрів (v0) — бачимо скасовану версію регламенту
+POST {{base}}/search
+Content-Type: application/json; charset=utf-8
+
+{"query": "Скільки днів є на апеляцію?", "role": "student", "version": "v0"}
+
+### 4. BM25 (v1) на коді помилки
+POST {{base}}/search
+Content-Type: application/json; charset=utf-8
+
+{"query": "E-1042", "version": "v1"}
+
+### 5. Метрики v0–v4 на еталонному наборі (1–4 хв)
+# Надішліть заздалегідь, поки обговорюєте прогноз: рахується 1–4 хв.
+GET {{base}}/demo/metrics
+
+### 6. Запланований збій: оновили лише Qdrant, потім sync_document
+# Працює на копії індексу: сервіс не змінюється.
+POST {{base}}/demo/index-sync
+Content-Type: application/json; charset=utf-8
+
+{"doc_id": "reg-grading-v2", "remove_section": "records", "query": "Скільки зберігаються письмові роботи?"}

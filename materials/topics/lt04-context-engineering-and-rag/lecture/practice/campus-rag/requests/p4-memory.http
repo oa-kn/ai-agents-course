@@ -1,0 +1,80 @@
+# П4 · кадр 39 · пам'ять розмови і сервіс цілком
+# Сервіс: VS Code → Terminal → Run Task → «Сервіс Кампус (порт 8401)»; дочекайтеся «Application startup complete».
+# Над кожним запитом — посилання «Send Request» (розширення REST Client, humao.rest-client); відповідь — праворуч.
+# Той самий запит можна надіслати зі сторінки http://127.0.0.1:8401/docs → Try it out.
+
+@base = http://127.0.0.1:8401
+@session = s1
+# Для нової демонстрації змініть @session (s2, s3 …): історія зберігається в data/memory.sqlite.
+
+### 1. Запланований збій: спільна історія на всіх
+POST {{base}}/demo/shared-history
+
+### 2. Перше питання розмови
+# 1 виклик моделі: пошук → відповідь за схемою → перевірка цитат.
+POST {{base}}/ask
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: student
+
+{"session_id": "{{session}}", "question": "Скільки днів є на апеляцію?"}
+
+### 3. Що сервіс запам'ятав
+GET {{base}}/sessions/{{session}}
+
+### 4. Як сервіс перепише уточнення (без запису в пам'ять)
+POST {{base}}/rewrite
+Content-Type: application/json; charset=utf-8
+
+{"session_id": "{{session}}", "question": "А якщо я запізнився на три дні?"}
+
+### 5. Уточнення в тій самій сесії
+# 2 виклики: переписування + відповідь.
+POST {{base}}/ask
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: student
+
+{"session_id": "{{session}}", "question": "А якщо я запізнився на три дні?"}
+
+### 5a. Шлях усередині сервісу: те саме уточнення через /ask/trace у сесії {{session}}-trace
+# Як /ask, але показує: що сервіс пам'ятав, запит для пошуку, контекст для моделі, виклики моделі.
+POST {{base}}/ask/trace
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: student
+
+{"session_id": "{{session}}-trace", "question": "Скільки днів є на апеляцію?"}
+
+### 5b. /ask/trace — уточнення: видно історію і переписаний запит
+POST {{base}}/ask/trace
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: student
+
+{"session_id": "{{session}}-trace", "question": "А якщо я запізнився на три дні?"}
+
+### 6. Те саме уточнення в новій сесії — без пам'яті
+POST {{base}}/ask
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: student
+
+{"session_id": "{{session}}-new", "question": "А якщо я запізнився на три дні?"}
+
+### 7. Роль student: хто розглядає апеляцію
+POST {{base}}/ask
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: student
+
+{"session_id": "{{session}}-student", "question": "Хто входить до комісії, що розглядає апеляцію?"}
+
+### 8. Те саме питання — роль staff
+POST {{base}}/ask
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: staff
+
+{"session_id": "{{session}}-staff", "question": "Хто входить до комісії, що розглядає апеляцію?"}
+
+### 9. Невідома роль
+# Очікувано 403: навчальна роль із заголовка — її може підробити будь-хто.
+POST {{base}}/ask
+Content-Type: application/json; charset=utf-8
+X-Demo-Role: admin
+
+{"session_id": "{{session}}-admin", "question": "Скільки днів є на апеляцію?"}

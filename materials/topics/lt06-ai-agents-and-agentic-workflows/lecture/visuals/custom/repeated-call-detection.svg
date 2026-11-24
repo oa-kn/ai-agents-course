@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="880" viewBox="0 0 1800 880" role="img" aria-labelledby="title desc">
+<title id="title">Виявлення повторних викликів за сигнатурою</title>
+<desc id="desc">Журнал із п&#x27;яти викликів: двічі get_request_status R-004207 з результатами unknown і ok, тричі search_rules з тим самим запитом і результатом ok. Сигнатура складається з назви, канонічних аргументів і відбитка результату. Два читання статусу мають різні сигнатури, тому це не повтор. Сигнатура пошуку зустрілася тричі, що більше за поріг два, тому виконання переходить у stuck.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6168"/></marker></defs>
+<rect width="1800" height="880" fill="#FBFAF7"/>
+<text x="40" y="60" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#1F2428">Сигнатура = назва + канонічні аргументи + результат</text>
+<text x="40" y="120" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2428">Журнал перебігу</text>
+<rect x="40" y="150" width="760" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="420.0" y="202" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">1. get_request_status(R-004207) → unknown</text>
+<rect x="40" y="270" width="760" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="420.0" y="322" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">2. get_request_status(R-004207) → ok</text>
+<rect x="40" y="390" width="760" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="420.0" y="442" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">3. search_rules(зміна теми) → ok</text>
+<rect x="40" y="510" width="760" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="420.0" y="562" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">4. search_rules(зміна теми) → ok</text>
+<rect x="40" y="630" width="760" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="420.0" y="682" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">5. search_rules(зміна теми) → ok</text>
+<text x="1000" y="120" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="30" font-weight="bold" text-anchor="start" fill="#1F2428">Сигнатури й лічильники</text>
+<rect x="1000" y="150" width="760" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="1380.0" y="202" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">A: статус · R-004207 · unknown → 1</text>
+<rect x="1000" y="270" width="760" height="86" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="2.1" rx="8"/>
+<text x="1380.0" y="322" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#1F2428">B: статус · R-004207 · ok → 1</text>
+<rect x="1000" y="510" width="760" height="110" fill="#F6E2DE" stroke="#C44A31" stroke-width="2.1" stroke-dasharray="11 7" rx="8"/>
+<text x="1380.0" y="555" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#BE452C">C: пошук · зміна теми · ok → 3</text>
+<text x="1380.0" y="593" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#BE452C">3 &gt; поріг 2</text>
+<rect x="1000" y="700" width="760" height="86" fill="#0E6B6E" stroke="#0E6B6E" stroke-width="2.1" rx="8"/>
+<text x="1380.0" y="752" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#FFFFFF">стан: stuck</text>
+<polyline points="800,193.0 1000,193.0" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="800,313.0 1000,313.0" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="800,433.0 900,433.0 900,565 1000,565" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="800,553.0 900,553.0 900,565 1000,565" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="800,673.0 900,673.0 900,565 1000,565" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<polyline points="1380.0,620 1380.0,700" fill="none" stroke="#5B6168" stroke-width="2.8" marker-end="url(#ah)"/>
+<text x="40" y="840" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="start" fill="#5B6168">Повтор читання після unknown має інший результат — це новий крок, а не повтор.</text>
+</svg>
