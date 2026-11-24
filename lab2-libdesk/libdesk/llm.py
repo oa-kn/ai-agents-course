@@ -40,6 +40,14 @@ def classify(exc: Exception) -> tuple[str, bool]:
     return f"unexpected_{type(exc).__name__}", False
 
 
+def retry_after(exc: Exception) -> float | None:
+    """Скільки секунд просить зачекати провайдер (заголовок Retry-After), якщо він є."""
+    try:
+        return float(exc.response.headers.get("retry-after"))
+    except Exception:
+        return None
+
+
 class LLMAdapter:
     def __init__(self, client, model: str, *, timeout_s: float = config.LLM_TIMEOUT_S,
                  max_retries: int = config.LLM_MAX_RETRIES, extra: dict | None = None,
@@ -67,8 +75,12 @@ class LLMAdapter:
                 code, transient = classify(exc)
                 if not transient or attempts > self.max_retries:
                     return LLMResult(False, error=code, attempts=attempts)
-                # пауза з випадковою складовою, щоб клієнти не повторювали одночасно
-                self.sleep(self.base_delay_s * (1 + self.rand()))
+                # пауза з випадковою складовою, щоб клієнти не повторювали одночасно;
+                # для 429 (ліміт запитів) — довша: ліміт за 1–2 секунди не скидається
+                delay = self.base_delay_s * (1 + self.rand())
+                if code == "rate_limited":
+                    delay = max(delay, min(retry_after(exc) or 6.0, 15.0)) + self.rand()
+                self.sleep(delay)
 
 
 class DisabledLLM:

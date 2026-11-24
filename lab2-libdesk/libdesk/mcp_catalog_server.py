@@ -30,7 +30,8 @@ MAX_TEXT = 200
 
 def build_server(http: httpx.Client | None = None, base_url: str | None = None) -> MCPServer:
     base = (base_url or os.environ.get("LIBDESK_CATALOG_URL") or config.OPENLIBRARY_URL).rstrip("/")
-    client = http or httpx.Client(timeout=httpx.Timeout(8.0, connect=3.0), headers={"User-Agent": USER_AGENT})
+    # внутрішні тайм-аути менші за 10 с, після яких host сам обриває обмін
+    client = http or httpx.Client(timeout=httpx.Timeout(8.5, connect=6.0), headers={"User-Agent": USER_AGENT})
     mcp = MCPServer("libdesk-catalog")
 
     @mcp.tool()
