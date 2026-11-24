@@ -186,6 +186,14 @@ def build_services(args) -> Services:
                      prefix="fs", call_timeout=10, start_timeout=30)
     catalog = StdioServer(hub, "libdesk-catalog", catalog_server_params(args.catalog_url), {"search_books"},
                           prefix="external", call_timeout=config.EXTERNAL_TIMEOUT_S, start_timeout=30)
+    def warm_up():   # запускаємо MCP-сервери правил заздалегідь, щоб перший запит не чекав на моделі
+        for role in ("librarian", "reader"):
+            try:
+                rules_server(role).list_tools()
+            except Exception as e:
+                print(f"[libdesk] MCP rules[{role}] не стартував: {e}", file=sys.stderr)
+    import threading
+    threading.Thread(target=warm_up, daemon=True).start()
     host = ToolHost(store, actions, rules_server, fs, catalog)
     return Services(search, llm, store, actions, host, Assistant(llm, host, store), notes,
                     {"filesystem": fs, "catalog": catalog})

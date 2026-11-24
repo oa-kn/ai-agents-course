@@ -4,123 +4,424 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Абонемент — робоче місце бібліотекаря</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1f2a24; --paper:#f6f1e7; --card:#fffdf8; --line:#d8cfbd; --accent:#2f5d50; --warn:#9a3b2e; --muted:#6f6a5f; }
+  :root {
+    --desk: #d9e2db;        /* зелене сукно столу абонементу */
+    --desk-deep: #c7d3ca;
+    --card: #fbfcf8;        /* картон формуляра */
+    --ink: #1d2b33;         /* синьо-чорне чорнило */
+    --ink-soft: #55656d;
+    --rule: #c9d3cc;
+    --lamp: #2e6b4f;        /* зелений абажур читальної лампи */
+    --lamp-tint: #e3efe7;
+    --stamp: #5b3fa0;       /* фіолетова штемпельна фарба */
+    --stamp-tint: #efeaf8;
+    --late: #b23a3a;        /* прострочено */
+    --amber: #a8681a;
+    --radius-panel: 14px;
+    --radius-paper: 4px;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.45 Georgia, "Times New Roman", serif; color:var(--ink); background:var(--paper); }
-  header { display:flex; gap:16px; align-items:center; padding:12px 20px; border-bottom:2px solid var(--ink); background:#efe7d6; }
-  header h1 { font-size:20px; margin:0; letter-spacing:.5px; }
-  header .stamp { font:12px monospace; border:1px solid var(--ink); padding:2px 6px; transform:rotate(-2deg); }
-  header label { font-size:13px; color:var(--muted); }
-  header input, header select { font:inherit; padding:3px 6px; border:1px solid var(--line); background:var(--card); }
-  main { display:grid; grid-template-columns: 1.3fr 1fr; gap:16px; padding:16px 20px; }
-  section { background:var(--card); border:1px solid var(--line); padding:12px 14px; }
-  h2 { font-size:15px; text-transform:uppercase; letter-spacing:1px; margin:0 0 8px; border-bottom:1px dashed var(--line); padding-bottom:4px; }
-  #chat { height:430px; overflow:auto; border:1px solid var(--line); padding:8px; background:#fbf8f1; }
-  .msg { margin:6px 0; padding:6px 9px; max-width:92%; }
-  .me { margin-left:auto; background:#e3eee8; border-left:3px solid var(--accent); }
-  .bot { background:#fff; border-left:3px solid var(--ink); }
-  .cite { font-size:13px; color:var(--accent); margin-top:4px; }
-  .cite q { font-style:italic; }
-  details { font:12px monospace; color:var(--muted); margin-top:4px; }
-  .row { display:flex; gap:6px; margin-top:8px; }
-  .row input, .row select, textarea { flex:1; font:inherit; padding:6px; border:1px solid var(--line); }
-  button { font:inherit; padding:6px 12px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); cursor:pointer; }
-  button.ghost { background:transparent; color:var(--ink); }
-  button.danger { background:var(--warn); border-color:var(--warn); }
-  .slip { border:2px dashed var(--accent); padding:8px; margin:8px 0; background:#f2f8f4; }
-  .slip table td { padding:1px 8px 1px 0; }
-  table.loans { width:100%; border-collapse:collapse; font-size:13px; }
-  table.loans th, table.loans td { border-bottom:1px solid var(--line); text-align:left; padding:3px 4px; }
-  .overdue { color:var(--warn); font-weight:bold; }
-  .status { font:12px monospace; padding:1px 5px; border:1px solid currentColor; }
-  .muted { color:var(--muted); font-size:13px; }
+  html, body { margin: 0; }
+  body {
+    font: 15px/1.55 Commissioner, system-ui, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--desk);
+  }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+
+  /* Шапка */
+  .top {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+    padding: 14px 28px; background: var(--lamp); color: #f2f7f3;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+  .brand h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+  .brand span { font-size: 13px; opacity: .8; }
+  .session { display: flex; gap: 10px; align-items: center; }
+  .session label { font-size: 13px; opacity: .85; }
+  .session input, .session select {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.12); color: #fff; min-width: 120px;
+  }
+  .session select option { color: var(--ink); }
+  .status { width: 100%; font-size: 12.5px; opacity: .75; }
+
+  /* Розкладка */
+  main {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 22px; padding: 22px 28px 40px; max-width: 1500px; margin: 0 auto;
+  }
+  .panel {
+    background: var(--card); border-radius: var(--radius-panel);
+    border: 1px solid var(--desk-deep); padding: 18px 20px;
+  }
+  .panel h2 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+  .panel .hint { margin: 0 0 14px; color: var(--ink-soft); font-size: 13.5px; }
+  .side { display: grid; gap: 22px; align-content: start; }
+
+  /* Чат */
+  #chat {
+    height: min(58vh, 620px); overflow-y: auto; padding: 6px 4px 6px 0;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .empty { margin: auto; text-align: center; color: var(--ink-soft); max-width: 40ch; }
+  .empty button { margin: 6px 4px 0; }
+  .msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; overflow-wrap: anywhere; }
+  .me { align-self: flex-end; background: var(--lamp); color: #fff; border-bottom-right-radius: 4px; }
+  .bot { align-self: flex-start; background: #fff; border: 1px solid var(--rule); border-bottom-left-radius: 4px; }
+  .bot.error { border-color: var(--late); color: var(--late); }
+  .bot .text { white-space: pre-wrap; }
+
+  /* Індикатор «думає» */
+  .thinking { display: flex; align-items: center; gap: 10px; color: var(--ink-soft); font-size: 14px; }
+  .dots { display: inline-flex; gap: 4px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--lamp); opacity: .35;
+            animation: blink 1.2s infinite ease-in-out; }
+  .dots i:nth-child(2) { animation-delay: .2s; }
+  .dots i:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+  .thinking small { display: block; font-size: 12.5px; margin-top: 2px; }
+  .caret::after { content: "▍"; color: var(--lamp); animation: caret 1s steps(1) infinite; }
+  @keyframes caret { 50% { opacity: 0; } }
+
+  /* Цитати */
+  .quote { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--lamp);
+           background: var(--lamp-tint); border-radius: 0 8px 8px 0; font-size: 14px; }
+  .quote cite { display: block; font-style: normal; font-size: 12px; color: var(--lamp); font-weight: 600; margin-bottom: 2px; }
+  .ext { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+  /* Слід роботи сервісу */
+  details.trace { margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+  details.trace summary { cursor: pointer; }
+  .steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+  .steps li { display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
+  .steps .who { font-weight: 600; color: var(--ink); }
+  .steps .bad { color: var(--late); }
+  details.trace pre { max-height: 220px; overflow: auto; background: #f2f4f1; padding: 8px; border-radius: 6px; font-size: 11.5px; }
+
+  /* Поле вводу */
+  .compose { display: flex; gap: 10px; margin-top: 14px; }
+  .compose input { flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--rule); background: #fff; }
+  .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--lamp); background: var(--lamp);
+         color: #fff; font-weight: 600; cursor: pointer; }
+  .btn:disabled { opacity: .55; cursor: progress; }
+  .btn.ghost { background: transparent; color: var(--lamp); }
+  .btn.quiet { background: transparent; color: var(--ink-soft); border-color: var(--rule); font-weight: 500; }
+  .btn.small { padding: 6px 10px; font-size: 13px; }
+  .note { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+
+  /* Формуляр очікуваної дії — головний елемент сторінки */
+  .slip {
+    position: relative; align-self: flex-start; width: min(420px, 92%);
+    background: var(--card); border: 1px solid #cfc7e3; border-radius: var(--radius-paper);
+    padding: 14px 16px 12px; box-shadow: 0 1px 0 #e6e1f2, 0 3px 0 -1px var(--card), 0 4px 0 -1px #e2dcf0;
+  }
+  .slip h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--stamp); }
+  .slip table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  .slip td { padding: 5px 0; border-bottom: 1px dashed var(--rule); }
+  .slip td:first-child { color: var(--ink-soft); width: 34%; }
+  .slip .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .slip .result { margin-top: 8px; font-size: 13px; color: var(--ink-soft); }
+  .stamp {
+    position: absolute; right: 12px; top: 10px; transform: rotate(-8deg);
+    border: 2px solid var(--stamp); color: var(--stamp); border-radius: 6px;
+    padding: 3px 8px; font-weight: 700; font-size: 12.5px; line-height: 1.2; text-align: center;
+    background: rgba(255,255,255,.6); opacity: .9;
+  }
+  .stamp.done { animation: thud .35s ease-out; }
+  .stamp.void { border-color: var(--ink-soft); color: var(--ink-soft); }
+  @keyframes thud { 0% { transform: rotate(-8deg) scale(1.8); opacity: 0; } 100% { transform: rotate(-8deg) scale(1); opacity: .9; } }
+
+  /* Видачі */
+  table.loans { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.loans th { text-align: left; font-weight: 600; font-size: 12.5px; color: var(--ink-soft);
+                   padding: 0 6px 6px; border-bottom: 2px solid var(--ink); }
+  table.loans td { padding: 9px 6px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.loans .id { color: var(--ink-soft); white-space: nowrap; }
+  table.loans .rule { font-size: 12px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .due { display: inline-block; color: var(--stamp); border: 1.5px solid currentColor; border-radius: 4px;
+         padding: 0 6px; font-weight: 600; white-space: nowrap; transform: rotate(-1.5deg); }
+  .due.late { color: var(--late); }
+  tr.fresh td { background: var(--stamp-tint); }
+  .issue { display: grid; grid-template-columns: 110px minmax(0, 1fr) 190px; gap: 8px; margin-top: 14px; }
+  .issue .btn { grid-column: 1 / -1; }
+  .issue input, .issue select { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--rule); background: #fff; min-width: 0; }
+  .feedback { margin: 8px 0 0; font-size: 13.5px; min-height: 1.4em; }
+  .feedback.ok { color: var(--lamp); }
+  .feedback.no { color: var(--late); }
+
+  /* Довідка */
+  .askrow { display: grid; grid-template-columns: 1fr 150px auto; gap: 8px; }
+  .askrow input, .askrow select { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--rule); background: #fff; min-width: 0; }
+  .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 6px; }
+  .badge { font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+  .badge.answered { background: var(--lamp-tint); color: var(--lamp); }
+  .badge.no_answer { background: #eceeed; color: var(--ink-soft); }
+  .badge.degraded { background: #f6ead8; color: var(--amber); }
+  .verdict small { color: var(--ink-soft); font-size: 12.5px; }
+  .frag { margin-top: 8px; padding: 8px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-size: 13px; white-space: pre-wrap; }
+  .found { margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); }
+
+  @media (max-width: 980px) {
+    main { grid-template-columns: 1fr; padding: 16px; }
+    .issue { grid-template-columns: 1fr; }
+    .askrow { grid-template-columns: 1fr; }
+    #chat { height: 52vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dots i, .caret::after, .stamp.done { animation: none; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>📚 Абонемент</h1><span class="stamp">ЛР 2 · навчальний</span>
-  <label>Користувач <input id="user" value="lib-olena" size="10"></label>
-  <label>Роль <select id="role"><option>librarian</option><option>reader</option></select></label>
-  <span class="muted" id="status"></span>
+<header class="top">
+  <div class="brand"><h1>Абонемент</h1><span>видача книг за чинними правилами</span></div>
+  <div class="session">
+    <label for="user">Користувач</label><input id="user" value="lib-olena" autocomplete="off">
+    <label for="role">Роль</label>
+    <select id="role"><option value="librarian">бібліотекар</option><option value="reader">читач</option></select>
+  </div>
+  <div class="status" id="status">Підключаюся до сервісу…</div>
 </header>
+
 <main>
-  <section>
-    <h2>Помічник</h2>
-    <div id="chat"></div>
-    <div id="slips"></div>
-    <div class="row"><input id="msg" placeholder="Напр.: На скільки днів видається художня книга?"><button onclick="send()">Надіслати</button></div>
-    <p class="muted">Сесія передається заголовками X-Demo-User / X-Demo-Role — навчальна заміна автентифікації.</p>
+  <section class="panel" aria-labelledby="h-chat">
+    <h2 id="h-chat">Помічник</h2>
+    <p class="hint">Питайте про правила або попросіть підготувати видачу. Видача з'явиться лише після вашого підтвердження.</p>
+    <div id="chat" aria-live="polite"></div>
+    <form class="compose" onsubmit="send(); return false;">
+      <input id="msg" placeholder="Наприклад: на скільки днів видається художня книга?" autocomplete="off" aria-label="Повідомлення помічнику">
+      <button class="btn" id="sendBtn" type="submit">Надіслати</button>
+    </form>
+    <p class="note">Сесія передається заголовками X-Demo-User і X-Demo-Role. Це навчальна заміна входу в систему.</p>
   </section>
-  <div>
-    <section>
-      <h2>Видачі</h2>
-      <table class="loans"><thead><tr><th>№</th><th>Читач</th><th>Книга</th><th>Повернути до</th><th>Правило</th></tr></thead><tbody id="loans"></tbody></table>
-      <div class="row">
-        <input id="f_reader" placeholder="R-1234" size="7"><input id="f_title" placeholder="Назва книги">
-        <select id="f_cat"><option value="fiction">художня</option><option value="scientific">наукова</option><option value="textbook">навчальна</option><option value="high_demand">дефіцитна навч.</option></select>
-        <button class="ghost" onclick="manual()">Видати</button>
-      </div>
-      <div class="muted" id="manualMsg"></div>
+
+  <div class="side">
+    <section class="panel" aria-labelledby="h-loans">
+      <h2 id="h-loans">Видачі</h2>
+      <p class="hint">Строк повернення сервіс рахує сам за чинною редакцією правил.</p>
+      <table class="loans">
+        <thead><tr><th>Видача</th><th>Читач і книга</th><th>Повернути до</th></tr></thead>
+        <tbody id="loans"></tbody>
+      </table>
+      <form class="issue" onsubmit="manual(); return false;">
+        <input id="f_reader" placeholder="R-1234" aria-label="Читацький номер">
+        <input id="f_title" placeholder="Назва книги" aria-label="Назва книги">
+        <select id="f_cat" aria-label="Категорія">
+          <option value="fiction">художня</option><option value="scientific">наукова</option>
+          <option value="textbook">навчальна</option><option value="high_demand">навчальна, дефіцитна</option>
+        </select>
+        <button class="btn ghost" type="submit">Видати вручну</button>
+      </form>
+      <p class="feedback" id="manualMsg" aria-live="polite"></p>
     </section>
-    <section style="margin-top:16px">
-      <h2>Довідка з цитатами</h2>
-      <div class="row"><input id="q" placeholder="Питання про правила"><select id="mode"><option>hybrid+rerank</option><option>hybrid</option><option>vector</option><option>keyword</option></select><button onclick="ask()">Запитати</button></div>
-      <div id="answer"></div>
+
+    <section class="panel" aria-labelledby="h-ask">
+      <h2 id="h-ask">Довідка з цитатами</h2>
+      <p class="hint">Відповідь лише з документів, які доступні вашій ролі. Кожну цитату перевіряє код.</p>
+      <form class="askrow" onsubmit="ask(); return false;">
+        <input id="q" placeholder="Питання про правила" aria-label="Питання про правила">
+        <select id="mode" aria-label="Режим пошуку">
+          <option value="hybrid+rerank">hybrid+rerank</option><option value="hybrid">hybrid</option>
+          <option value="vector">vector</option><option value="keyword">keyword</option>
+        </select>
+        <button class="btn" id="askBtn" type="submit">Запитати</button>
+      </form>
+      <div id="answer" aria-live="polite"></div>
     </section>
   </div>
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const H = () => ({"Content-Type":"application/json","X-Demo-User":$("user").value,"X-Demo-Role":$("role").value});
-async function api(path, opts={}) { const r = await fetch(path, {...opts, headers:H()}); return {ok:r.ok, status:r.status, body: await r.json().catch(()=>({}))}; }
-function cites(list){ return (list||[]).map(c=>`<div class="cite">[${esc(c.chunk_id)}] <q>${esc(c.quote)}</q></div>`).join(""); }
-function bubble(cls, html){ const d=document.createElement("div"); d.className="msg "+cls; d.innerHTML=html; $("chat").appendChild(d); $("chat").scrollTop=1e9; }
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const H = () => ({"Content-Type":"application/json","X-Demo-User":$("user").value.trim(),"X-Demo-Role":$("role").value});
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const CATEGORY = {fiction:"художня", scientific:"наукова", textbook:"навчальна", high_demand:"навчальна, дефіцитна"};
+const STATUS = {answered:"є відповідь", no_answer:"немає відповіді", degraded:"модель недоступна"};
+const REASON = {answered:"цитати перевірено", no_context:"немає доступних документів", invalid_schema:"відповідь моделі не за схемою",
+  invalid_citation:"цитата не знайшлась у документі", model_no_answer:"модель не знайшла відповіді", model_unavailable:"показано знайдені фрагменти"};
+const fmtDate = iso => iso ? iso.split("-").reverse().join(".") : "";
+let lastLoanIds = new Set();
 
-async function send(){
-  const m=$("msg").value.trim(); if(!m) return; $("msg").value=""; bubble("me", esc(m));
-  const r = await api("/assistant",{method:"POST", body:JSON.stringify({message:m})});
-  const b=r.body;
-  const trace = `<details><summary>слід: ${(b.trace||[]).length} подій · status ${esc(b.status)}</summary><pre>${esc(JSON.stringify({proposals:b.proposals, results:b.results, trace:b.trace}, null, 1))}</pre></details>`;
-  bubble("bot", esc(b.answer) + cites(b.citations) + trace);
-  (b.pending||[]).forEach(slip);
+async function api(path, opts = {}) {
+  const r = await fetch(path, {...opts, headers: H()});
+  return {ok: r.ok, status: r.status, body: await r.json().catch(() => ({}))};
 }
-function slip(p){
-  const rec=p.record, d=document.createElement("div"); d.className="slip"; d.id="slip-"+p.action_id;
-  d.innerHTML = `<b>Очікує підтвердження ${esc(p.action_id)}</b> <span class="muted">до ${esc(p.expires_at.slice(11,16))} UTC</span>
-   <table><tr><td>Читач</td><td><b>${esc(rec.reader_id)}</b></td></tr><tr><td>Книга</td><td><b>${esc(rec.title)}</b></td></tr><tr><td>Категорія</td><td>${esc(rec.category)}</td></tr></table>
-   <div class="row"><button onclick="confirmA('${p.action_id}','${p.fingerprint}')">Підтвердити ці поля</button><button class="danger" onclick="cancelA('${p.action_id}')">Скасувати</button></div><div class="muted" id="res-${p.action_id}"></div>`;
-  $("slips").appendChild(d);
+
+function addMsg(cls, html) {
+  const empty = $("chat").querySelector(".empty"); if (empty) empty.remove();
+  const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html;
+  $("chat").appendChild(d); $("chat").scrollTop = $("chat").scrollHeight; return d;
 }
-async function confirmA(id, fp){
-  const r = await api(`/actions/${id}/confirm`,{method:"POST", body:JSON.stringify({fingerprint:fp})});
-  $("res-"+id).innerHTML = r.ok ? `✔ ${esc(r.body.loan.loan_id)} · повернути до ${esc(r.body.loan.due_on)} · replayed=${r.body.replayed}` : `✖ ${esc(r.body.detail?.code)}: ${esc(r.body.detail?.message)}`;
+
+function emptyChat() {
+  $("chat").innerHTML = `<div class="empty"><p>Розмова порожня. Почніть з питання:</p>
+    <button class="btn quiet small" onclick="ex(this)">На скільки днів видається художня книга?</button>
+    <button class="btn quiet small" onclick="ex(this)">Що змінилося між редакціями правил видачі?</button></div>`;
+}
+function ex(b) { $("msg").value = b.textContent; send(); }
+
+/* «Друкує»: текст з'являється поступово, як на друкарській машинці */
+function typeInto(el, text) {
+  return new Promise(done => {
+    if (reduceMotion || !text) { el.textContent = text; return done(); }
+    el.textContent = ""; el.classList.add("caret");
+    let i = 0; const step = Math.max(1, Math.ceil(text.length / 220));
+    const t = setInterval(() => {
+      i += step; el.textContent = text.slice(0, i);
+      $("chat").scrollTop = $("chat").scrollHeight;
+      if (i >= text.length) { clearInterval(t); el.classList.remove("caret"); done(); }
+    }, 14);
+  });
+}
+
+function quotes(list) {
+  return (list || []).map(c => `<blockquote class="quote"><cite>${esc(c.chunk_id)}</cite>«${esc(c.quote)}»</blockquote>`).join("");
+}
+
+/* Слід роботи сервісу людською мовою + сирий JSON для перевірки */
+function traceHtml(b) {
+  const lines = (b.trace || []).map(t => {
+    if (t.layer === "llm") return `<li><span class="who">Модель</span><span class="${t.ok ? "" : "bad"}">запит ${t.request}${t.tool_choice === "none" ? " (лише відповідь)" : ""}: ${t.ok ? "відповіла" : "не відповіла, " + esc(t.error)}${t.attempts > 1 ? ", спроб " + t.attempts : ""}</span></li>`;
+    if (t.layer === "host") return `<li><span class="who">Сервіс</span><span class="${t.outcome === "failed" ? "bad" : ""}">${esc(t.tool)}: ${esc(t.outcome)}${t.error ? " — " + esc(t.error) : ""} (${esc(t.executor || "")})</span></li>`;
+    if (t.layer === "mcp") return `<li><span class="who">MCP</span><span class="${t.outcome === "failed" ? "bad" : ""}">${esc(t.server)} → ${esc(t.tool)}: ${esc(t.outcome)}${t.error ? " — " + esc(t.error) : ""}, ${t.ms} мс</span></li>`;
+    return "";
+  }).join("");
+  const raw = esc(JSON.stringify({proposals: b.proposals, results: b.results, trace: b.trace}, null, 1));
+  return `<details class="trace"><summary>Що робив сервіс (${(b.trace || []).length} кроків)</summary><ul class="steps">${lines}</ul>
+          <details><summary>Сирі дані</summary><pre>${raw}</pre></details></details>`;
+}
+
+async function send() {
+  const m = $("msg").value.trim(); if (!m) return;
+  $("msg").value = ""; $("sendBtn").disabled = true;
+  addMsg("me", esc(m));
+  const wait = addMsg("bot", `<div class="thinking"><span class="dots"><i></i><i></i><i></i></span>
+    <div>Помічник думає… <span class="sec">0 с</span><small class="slow" hidden>Перший запит після запуску довший: сервіс запускає пошук у правилах.</small></div></div>`);
+  const started = Date.now();
+  const timer = setInterval(() => {
+    const s = Math.round((Date.now() - started) / 1000);
+    wait.querySelector(".sec").textContent = s + " с";
+    if (s >= 15) wait.querySelector(".slow").hidden = false;
+  }, 1000);
+  let r;
+  try { r = await api("/assistant", {method: "POST", body: JSON.stringify({message: m})}); }
+  catch (e) { r = null; }
+  clearInterval(timer); wait.remove(); $("sendBtn").disabled = false;
+
+  if (!r) { addMsg("bot error", "Сервіс не відповідає. Перевірте, що в терміналі працює <code>uv run python -m libdesk.app</code>."); return; }
+  if (!r.ok) { addMsg("bot error", `Помилка ${r.status}: ${esc(JSON.stringify(r.body.detail || r.body))}`); return; }
+  const b = r.body;
+  const box = addMsg("bot" + (b.status === "degraded" ? " error" : ""), `<div class="text"></div>`);
+  await typeInto(box.querySelector(".text"), b.answer || "");
+  box.insertAdjacentHTML("beforeend", quotes(b.citations) + traceHtml(b));
+  (b.pending || []).forEach(slip);
+  $("chat").scrollTop = $("chat").scrollHeight;
+}
+
+/* Формуляр очікуваної дії: точні поля, штамп, підтвердження людиною */
+function slip(p) {
+  const r = p.record;
+  const d = document.createElement("div"); d.className = "slip"; d.id = "slip-" + p.action_id;
+  d.innerHTML = `<span class="stamp">очікує<br>підтвердження</span>
+    <h3>Формуляр видачі ${esc(p.action_id)}</h3>
+    <table><tr><td>Читач</td><td><b>${esc(r.reader_id)}</b></td></tr>
+      <tr><td>Книга</td><td><b>${esc(r.title)}</b></td></tr>
+      <tr><td>Категорія</td><td>${esc(CATEGORY[r.category] || r.category)}</td></tr>
+      <tr><td>Дійсний до</td><td>${esc(new Date(p.expires_at).toLocaleTimeString("uk-UA", {hour: "2-digit", minute: "2-digit"}))}</td></tr></table>
+    <div class="actions"><button class="btn small">Підтвердити видачу</button><button class="btn quiet small">Скасувати</button></div>
+    <div class="result" aria-live="polite"></div>`;
+  const [ok, no] = d.querySelectorAll(".actions button");
+  ok.onclick = () => confirmA(p.action_id, p.fingerprint, d);
+  no.onclick = () => cancelA(p.action_id, d);
+  $("chat").appendChild(d); $("chat").scrollTop = $("chat").scrollHeight;
+}
+
+async function confirmA(id, fp, d) {
+  const r = await api(`/actions/${id}/confirm`, {method: "POST", body: JSON.stringify({fingerprint: fp})});
+  const res = d.querySelector(".result"), stamp = d.querySelector(".stamp");
+  if (r.ok) {
+    const l = r.body.loan;
+    stamp.className = "stamp done"; void stamp.offsetWidth;
+    stamp.innerHTML = `повернути до<br>${esc(fmtDate(l.due_on))}`;
+    res.textContent = r.body.replayed
+      ? `Повторне підтвердження: це та сама видача ${l.loan_id}, нової не створено.`
+      : `Видано ${l.loan_id}. Строк за правилом ${l.rule_chunk_id}.`;
+  } else {
+    res.textContent = `Не підтверджено: ${r.body.detail?.message || r.body.detail?.code || r.status}`;
+  }
   loans();
 }
-async function cancelA(id){ const r = await api(`/actions/${id}/cancel`,{method:"POST"}); $("res-"+id).textContent = r.ok ? "скасовано" : r.body.detail?.code; }
-async function loans(){
-  const r = await api("/loans"); const today=new Date().toISOString().slice(0,10);
-  $("loans").innerHTML = r.body.loans.map(l=>`<tr><td>${esc(l.loan_id)}</td><td>${esc(l.reader_id)}</td><td>${esc(l.title)}</td><td class="${l.due_on<today?'overdue':''}">${esc(l.due_on)}</td><td class="muted">${esc(l.rule_chunk_id)}</td></tr>`).join("");
+async function cancelA(id, d) {
+  const r = await api(`/actions/${id}/cancel`, {method: "POST"});
+  if (r.ok) { const s = d.querySelector(".stamp"); s.className = "stamp void"; s.textContent = "скасовано"; }
+  d.querySelector(".result").textContent = r.ok ? "Дію скасовано, видачу не створено." : (r.body.detail?.message || "Не вдалося скасувати");
+  d.querySelectorAll(".actions button").forEach(b => b.disabled = r.ok);
 }
-async function manual(){
-  const body={reader_id:$("f_reader").value.trim(), title:$("f_title").value, category:$("f_cat").value};
-  const r = await api("/loans",{method:"POST", body:JSON.stringify(body)});
-  $("manualMsg").textContent = r.ok ? `Видано ${r.body.loan_id}, повернути до ${r.body.due_on} (${r.body.rule_chunk_id})` : `Відмова: ${r.body.detail?.code || JSON.stringify(r.body.detail)}`;
+
+async function loans() {
+  const r = await api("/loans"); const today = new Date().toISOString().slice(0, 10);
+  const list = r.body.loans || [];
+  $("loans").innerHTML = list.length ? list.map(l => `<tr class="${lastLoanIds.size && !lastLoanIds.has(l.loan_id) ? "fresh" : ""}">
+      <td class="id">${esc(l.loan_id)}</td>
+      <td><b>${esc(l.reader_id)}</b> ${esc(l.title)}<div class="rule">${esc(CATEGORY[l.category] || l.category)}, правило ${esc(l.rule_chunk_id)}</div></td>
+      <td><span class="due ${l.due_on < today ? "late" : ""}">${esc(fmtDate(l.due_on))}</span>${l.due_on < today ? '<div class="rule" style="color:var(--late)">прострочено</div>' : ""}</td></tr>`).join("")
+    : `<tr><td colspan="3" class="rule">Видач ще немає. Видайте книгу вручну або попросіть помічника.</td></tr>`;
+  lastLoanIds = new Set(list.map(l => l.loan_id));
+}
+
+async function manual() {
+  const body = {reader_id: $("f_reader").value.trim(), title: $("f_title").value, category: $("f_cat").value};
+  const r = await api("/loans", {method: "POST", body: JSON.stringify(body)});
+  const out = $("manualMsg");
+  if (r.ok) { out.className = "feedback ok"; out.textContent = `Видано ${r.body.loan_id}: повернути до ${fmtDate(r.body.due_on)} (${r.body.rule_chunk_id}).`; }
+  else {
+    out.className = "feedback no";
+    const d = r.body.detail;
+    out.textContent = Array.isArray(d) ? "Перевірте поля: номер у форматі R-1234 і непорожня назва."
+      : `Не видано: ${d?.message || d?.code || r.status}${d?.source ? " (правило " + d.source + ")" : ""}`;
+  }
   loans();
 }
-async function ask(){
-  const r = await api("/ask",{method:"POST", body:JSON.stringify({question:$("q").value, mode:$("mode").value})}); const b=r.body;
-  const frags = (b.fragments||[]).map(f=>`<div class="cite">[${esc(f.chunk_id)}] ${esc(f.text)}</div>`).join("");
-  $("answer").innerHTML = `<p><span class="status">${esc(b.status)} · ${esc(b.reason)}</span> <span class="muted">${esc(b.retrieval)}</span></p><p>${esc(b.answer)}</p>${cites(b.citations)}${frags}<p class="muted">retrieved: ${esc((b.retrieved||[]).join(", "))}</p>`;
+
+async function ask() {
+  const q = $("q").value.trim(); if (!q) return;
+  $("askBtn").disabled = true;
+  $("answer").innerHTML = `<div class="thinking" style="margin-top:14px"><span class="dots"><i></i><i></i><i></i></span>Шукаю в документах і перевіряю цитати…</div>`;
+  const r = await api("/ask", {method: "POST", body: JSON.stringify({question: q, mode: $("mode").value})}).catch(() => null);
+  $("askBtn").disabled = false;
+  if (!r || !r.ok) { $("answer").innerHTML = `<p class="feedback no">Сервіс не відповів. Перевірте термінал.</p>`; return; }
+  const b = r.body;
+  const frags = (b.fragments || []).map(f => `<div class="frag"><b>${esc(f.chunk_id)}</b>\n${esc(f.text)}</div>`).join("");
+  $("answer").innerHTML = `<div class="verdict"><span class="badge ${esc(b.status)}">${esc(STATUS[b.status] || b.status)}</span>
+      <small>${esc(REASON[b.reason] || b.reason)}; пошук: ${esc(b.retrieval)}</small></div>
+    <p class="ans"></p>${quotes(b.citations)}${frags}
+    <p class="found">Знайдено: ${esc((b.retrieved || []).join(", ") || "нічого")}</p>`;
+  await typeInto($("answer").querySelector(".ans"), b.answer || "");
 }
-async function history(){
-  $("chat").innerHTML=""; const r = await api("/assistant/history");
-  (r.body.messages||[]).forEach(m=>bubble(m.role==="user"?"me":"bot", esc(m.content)));
+
+async function history() {
+  const r = await api("/assistant/history");
+  const msgs = r.body.messages || [];
+  if (!msgs.length) return emptyChat();
+  $("chat").innerHTML = "";
+  msgs.forEach(m => addMsg(m.role === "user" ? "me" : "bot", `<div class="text">${esc(m.content)}</div>`));
+  const a = await api("/actions");
+  (a.body.actions || []).filter(x => x.state === "pending" && new Date(x.expires_at) > new Date()).forEach(slip);
 }
-$("msg").addEventListener("keydown", e=>{ if(e.key==="Enter") send(); });
-$("user").addEventListener("change", history); $("role").addEventListener("change", history);
-api("/status").then(r=>$("status").textContent=`LLM: ${r.body.llm} · ${r.body.embedder||"без E5"} · ${r.body.reranker||"без reranker"}`);
+
+$("user").addEventListener("change", history);
+$("role").addEventListener("change", history);
+api("/status").then(r => {
+  const s = r.body;
+  $("status").textContent = `Модель: ${s.llm}. Пошук: ${s.embedder || "без векторної моделі"}, ${s.reranker || "без reranker"}. Фрагментів у довідці: ${s.chunks}.`;
+}).catch(() => $("status").textContent = "Сервіс не відповідає: запустіть uv run python -m libdesk.app");
 loans(); history();
 </script>
 </body>
