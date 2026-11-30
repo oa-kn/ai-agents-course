@@ -14,7 +14,7 @@
 
 ## 1. Підготуйте інструменти
 
-Потрібні Git, Python 3.11 або новіший, `uv`, один агент для програмування (coding agent) (Codex CLI або Claude Code) і GitHub Spec Kit. Перевірте їх у PowerShell:
+Потрібні Git, Python 3.14.7 (єдина версія курсу), `uv`, один агент для програмування (coding agent) (Codex CLI або Claude Code) і GitHub Spec Kit. Перевірте їх у PowerShell:
 
 ```powershell
 git --version
@@ -100,7 +100,7 @@ notepad SDD_REVIEW_LOG.md
 
 ```text
 Створи коротку конституцію для навчального Python HTTP API «Трекер задач».
-Базовий стек: Python 3.11+, FastAPI, Pydantic v2, uv, pytest і TestClient.
+Базовий стек: Python 3.14.7, FastAPI, Pydantic v2, uv, pytest і TestClient.
 Дані зберігаються у JSON-файлі; UI, автентифікація й база даних не потрібні.
 
 Зафіксуй правила: тести працюють без мережі та API-ключів; кожна вимога має
@@ -187,7 +187,7 @@ git commit -m "02_task_tracker_specified"
 Викличте `$speckit-plan` або `/speckit.plan` і вставте обмеження:
 
 ```text
-Побудуй план для прийнятої специфікації. Використай Python 3.11+, FastAPI,
+Побудуй план для прийнятої специфікації. Використай Python 3.14.7, FastAPI,
 Pydantic v2 і uv. Маршрути: GET /tasks, POST /tasks, DELETE /tasks/{task_id}.
 Модель TaskCreate має поля title, due_date, priority і tags; збережена Task
 додає id. Для збереження використай JSON-файл data/tasks.json і зроби шлях
@@ -255,7 +255,7 @@ git commit -m "04_task_tracker_tasks"
 
 | Шлях | Що перевірити |
 |---|---|
-| `pyproject.toml` | Python `>=3.11`, FastAPI/Pydantic, uv та залежності для pytest/TestClient. |
+| `pyproject.toml` | Python `>=3.14,<3.15` (версія курсу 3.14.7), FastAPI/Pydantic, uv та залежності для pytest/TestClient. |
 | `app/main.py` | Три HTTP-маршрути й правильні коди успішної відповіді. |
 | `app/models.py` | Типи, обмеження полів і значення за замовчуванням. |
 | `app/storage.py` | Читання/запис JSON; тестам можна передати окремий шлях. |

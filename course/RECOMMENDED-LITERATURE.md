@@ -4,7 +4,7 @@
 
 ## Стабільний реєстр номерів
 
-Посилайтеся на джерела за кодом `LIT-xxx`. Ці номери не змінюються; наступне нове джерело отримає `LIT-063`.
+Посилайтеся на джерела за кодом `LIT-xxx`. Ці номери не змінюються; наступне нове джерело отримає `LIT-064`.
 
 | Код | Джерело |
 |---|---|
@@ -70,6 +70,7 @@
 | LIT-060 | Hamel Husain: “Your AI Product Needs Evals” |
 | LIT-061 | Google PAIR: “User Needs + Defining Success” |
 | LIT-062 | NIST AI 600-1: *Generative Artificial Intelligence Profile* |
+| LIT-063 | Brousseau, Sharp: *LLMs in Production* |
 
 ## Нумерація для програми дисципліни
 
@@ -132,6 +133,8 @@
 15. [AWS Prescriptive Guidance — The agent function](https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-foundations/perceive-reason-act.html) — mental model `perceive → reason → act` для пояснення межі між одноразовою LLM-функцією та агентним циклом.
 
 ## Книги
+
+- **LIT-063.** Christopher Brousseau, Matthew Sharp. [*LLMs in Production: From language models to successful products*](https://www.manning.com/books/llms-in-production). Manning, ©2025. ISBN 9781633437203. Додаткова література про інтеграцію LLM у застосунки, сервіси й експлуатацію. Повна книга комерційна; на сторінці видавця доступні уривки.
 
 1. [Tong Xiao, Jingbo Zhu — *Foundations of Large Language Models*](https://arxiv.org/abs/2501.09223) (2025) — рекомендоване поглиблене читання до теми про LLM як програмну залежність. Для курсу достатні розділи про generative models, prompting і inference; математичні деталі не є передумовою практики.
 2. Sanket Subhash Khandare — *Mastering Large Language Models: Advanced techniques, applications, cutting-edge methods, and top LLMs* (BPB Publications, 2024, ISBN 978-93-55519-658) — додаткове читання про NLP, Transformers, evaluation, ethics і LLM applications. Використовуйте лише власну легально придбану або бібліотечну копію; курс не поширює цей твір.

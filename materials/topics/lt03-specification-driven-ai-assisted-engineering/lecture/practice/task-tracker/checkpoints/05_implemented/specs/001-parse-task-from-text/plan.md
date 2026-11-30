@@ -9,7 +9,7 @@
 
 ## Technical Context
 
-**Language/Version**: Python 3.11+
+**Language/Version**: Python 3.14.7
 **Primary Dependencies**: FastAPI, Pydantic v2, `openai` SDK (OpenAI напряму або OpenRouter через OpenAI-сумісний клієнт), `tzdata` (часовий пояс на Windows)
 **Storage**: наявне in-memory сховище з JSON-файлом (`app/storage.py`), без змін
 **Testing**: `pytest` + `fastapi.testclient.TestClient`, заглушка моделі через `app.dependency_overrides`

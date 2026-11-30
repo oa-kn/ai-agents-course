@@ -56,7 +56,7 @@ constitution → specify → clarify → plan → tasks → implement → кор
 | Інструмент              | Встановлення                                                                       | Перевірка   |
 | --------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------- |
 | Git                               | [git-scm.com/downloads/win](https://git-scm.com/downloads/win)                                  | `git --version`    |
-| Python 3.11 або новіший | [python.org/downloads](https://www.python.org/downloads/)                                       | `python --version` |
+| Python 3.14.7 (єдина версія курсу, через `uv`) | [python.org/downloads](https://www.python.org/downloads/)                                       | `python --version` |
 | `uv`                            | `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 \| iex"`         | `uv --version`     |
 | VS Code                           | [code.visualstudio.com](https://code.visualstudio.com/) + розширення **Python** | —                   |
 

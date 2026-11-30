@@ -1016,7 +1016,7 @@ Dijkstra не заперечує цінність тестів — він окр
              raise ParseFailure("invalid_semantics", "due_date format") from error
 -        if due_date < today:
 -            raise ParseFailure("invalid_semantics", "due_date in the past")
-
+ 
      priority = proposal.priority or "medium"
 ```
 
