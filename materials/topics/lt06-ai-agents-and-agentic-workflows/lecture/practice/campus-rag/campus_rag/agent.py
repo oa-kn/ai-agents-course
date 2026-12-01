@@ -1,10 +1,10 @@
-"""Тема 6: обмежений агент «Кампусу» власним кодом — явний стан, бюджети, повтори, кінцеві стани.
+"""Тема 6: обмежений агент «Кампусу» власним кодом — явний стан, ліміти, повтори, кінцеві стани.
 
 Цикл агента — це обмін попередньої теми, повторений у циклі:
     поки виконання не завершено:
-        model_step  — перевірити бюджет → один виклик моделі → облік кроку й token
+        model_step  — перевірити ліміт → один виклик моделі → облік кроку й token
         tool_step   — перевірити й виконати запропоновані виклики → результати в історію → виявити повтори
-Модель лише обирає наступну дію. Рахує кроки, перевіряє бюджети, виявляє повтори й ставить кінцевий
+Модель лише обирає наступну дію. Рахує кроки, перевіряє ліміти, виявляє повтори й ставить кінцевий
 стан застосунок.
 
 `llm` — функція (messages, tools, tool_choice) → ToolTurn: у практиці llm.chat_tools, у тестах — заглушка.
@@ -38,7 +38,7 @@ AGENT_SYSTEM = (
 )
 
 
-# --- бюджет -------------------------------------------------------------------------------
+# --- ліміт -------------------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class Budget:
@@ -54,7 +54,7 @@ class Budget:
 
     @classmethod
     def unlimited(cls) -> Budget:
-        """«Без бюджету» для демонстрації збою: межі настільки великі, що не спрацьовують."""
+        """«Без ліміту» для демонстрації збою: межі настільки великі, що не спрацьовують."""
         big = 10**9
         return cls(max_steps=big, max_tool_calls=big, max_tokens=big, max_seconds=float(big),
                    max_repeats=big, max_errors=big)
@@ -111,7 +111,7 @@ def new_state(goal: str, clock: Clock = time.monotonic, system: str = AGENT_SYST
                                 {"role": "user", "content": goal}])
 
 
-# --- бюджети, token, сигнатури ---------------------------------------------------------------
+# --- ліміти, token, сигнатури ---------------------------------------------------------------
 
 def estimate_tokens(messages: list[dict]) -> int:
     """Груба оцінка, коли провайдер не повернув usage: ≈ 4 символи JSON на token."""
@@ -125,7 +125,7 @@ def turn_tokens(turn: ToolTurn, messages: list[dict]) -> int:
 
 
 def budget_stop(state: AgentState, budget: Budget, clock: Clock) -> str | None:
-    """Причина зупинки, якщо наступний виклик моделі вийшов би за бюджет; інакше None."""
+    """Причина зупинки, якщо наступний виклик моделі вийшов би за ліміт; інакше None."""
     if state.steps >= budget.max_steps:
         return f"кроків моделі {state.steps} з {budget.max_steps}"
     if state.tool_calls >= budget.max_tool_calls:
@@ -156,7 +156,7 @@ def signature(name: str, raw_args: str, result: ToolResult) -> str:
 
 def model_step(state: AgentState, llm: LLM, descriptions: list[dict], budget: Budget,
                clock: Clock = time.monotonic) -> None:
-    """Бюджет → один виклик моделі → облік. Відповідь текстом завершує виконання станом answered."""
+    """Ліміт → один виклик моделі → облік. Відповідь текстом завершує виконання станом answered."""
     if (why := budget_stop(state, budget, clock)) is not None:
         state.finish("budget_exhausted", why)
         return
@@ -186,7 +186,7 @@ def skip(state: AgentState, call: dict, why: str) -> None:
 
 
 def tool_step(state: AgentState, tools: dict[str, Handler], session: Session, budget: Budget) -> None:
-    """Кожен запропонований виклик: бюджет → перевірка й виконання застосунком → результат у історію."""
+    """Кожен запропонований виклик: ліміт → перевірка й виконання застосунком → результат у історію."""
     calls, state.proposed = state.proposed, []
     for call in calls:
         if state.done:                                          # зупинилися посеред пропозицій
@@ -194,7 +194,7 @@ def tool_step(state: AgentState, tools: dict[str, Handler], session: Session, bu
             continue
         if state.tool_calls >= budget.max_tool_calls:
             state.finish("budget_exhausted", f"викликів інструментів {state.tool_calls} з {budget.max_tool_calls}")
-            skip(state, call, "бюджет викликів інструментів вичерпано")
+            skip(state, call, "ліміт викликів інструментів вичерпано")
             continue
         handler = tools.get(call["name"])
         if handler is None:                                     # модель вигадала інструмент
@@ -262,7 +262,7 @@ class NaiveRun:
 
 def naive_loop(goal: str, session: Session, tools: dict[str, Handler], descriptions: list[dict], llm: LLM,
                fuse: int = DEMO_FUSE) -> NaiveRun:
-    """Цикл «поки модель просить інструменти» — без стану, бюджету й виявлення повторів."""
+    """Цикл «поки модель просить інструменти» — без стану, ліміту й виявлення повторів."""
     messages = [{"role": "system", "content": AGENT_SYSTEM}, {"role": "user", "content": goal}]
     turn, model_calls, tool_calls = llm(messages, descriptions, "auto"), 1, 0
     while turn.tool_calls:

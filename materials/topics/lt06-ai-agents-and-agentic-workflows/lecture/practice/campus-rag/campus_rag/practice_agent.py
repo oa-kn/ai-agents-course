@@ -3,7 +3,7 @@
 Наскрізний сценарій: студент S-1077 просить допомогти подати звернення на зміну теми кваліфікаційної роботи. Агент має
 чотири інструменти: list_my_requests, search_rules, get_request_status, create_request (лише готує дію).
 Офлайн-кроки відтворюють записані відповіді моделі (ScriptedLLM) — без мережі й ключа; кроки *.live
-викликають модель з tools лише з --live, з тими самими цілями й бюджетами, і рахують виклики.
+викликають модель з tools лише з --live, з тими самими цілями й лімітами, і рахують виклики.
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ def compound_script() -> ScriptedLLM:
 
 def runaway_script(vary: bool) -> ScriptedLLM:
     """Модель, що ніколи не відповідає текстом: щоразу просить пошук. vary=True — щоразу інші слова
-    (повтори не спрацюють, зупинить лише бюджет); vary=False — ті самі аргументи (спрацює виявлення повторів)."""
+    (повтори не спрацюють, зупинить лише ліміт); vary=False — ті самі аргументи (спрацює виявлення повторів)."""
     def next_turn(n: int) -> ToolTurn:
         query = f"{RULE_QUERY}, варіант {n}" if vary else RULE_QUERY
         return proposal("search_rules", {"query": query, "top_k": 2}, f"c{n}")
@@ -131,7 +131,7 @@ def print_summary(state: AgentState) -> None:
 
 
 class TickingClock:
-    """Годинник для бюджету часу без очікування: кожен виклик моделі «триває» seconds_per_call."""
+    """Годинник для ліміту часу без очікування: кожен виклик моделі «триває» seconds_per_call."""
 
     def __init__(self, seconds_per_call: float):
         self.now = 0.0
@@ -198,7 +198,7 @@ def p6_loop(ctx) -> None:
 
 
 def p6_runaway(ctx) -> None:
-    """Запланований збій: цикл «поки модель просить інструменти» без бюджету й без виявлення повторів."""
+    """Запланований збій: цикл «поки модель просить інструменти» без ліміту й без виявлення повторів."""
     box, store = agent_box(ctx)
     before = requests_count(store)
     run = naive_loop(TOPIC_GOAL, session(), box.registry(), descriptions(), runaway_script(vary=True))
@@ -209,7 +209,7 @@ def p6_runaway(ctx) -> None:
 
 
 def p6_live_loop(ctx) -> None:
-    """Той самий ручний цикл на моделі з tools, з бюджетом (до 6 викликів моделі)."""
+    """Той самий ручний цикл на моделі з tools, з лімітом (до 6 викликів моделі)."""
     if not ctx.can_call_model():
         return
     box, store = agent_box(ctx)
@@ -247,7 +247,7 @@ def p6_state(ctx) -> None:
 
 
 def p6_budget(ctx) -> None:
-    """Той самий «безмежний» сценарій, що в p6.1.runaway, з бюджетом кроків, token і часу → budget_exhausted."""
+    """Той самий «безмежний» сценарій, що в p6.1.runaway, з лімітом кроків, token і часу → budget_exhausted."""
     rows = []
     for label, budget, ticking in [
         ("max_steps=4", Budget(max_steps=4), None),
@@ -262,7 +262,7 @@ def p6_budget(ctx) -> None:
         else:
             state = run_agent(TOPIC_GOAL, session(), box.registry(), descriptions(), ticking.wrap(llm),
                               budget, clock=ticking)
-        rows.append({"бюджет": label, "викликів моделі": state.steps, "інструментів": state.tool_calls,
+        rows.append({"ліміт": label, "викликів моделі": state.steps, "інструментів": state.tool_calls,
                      "token": state.tokens, "стан": state.status, "причина": state.reason,
                      "нових звернень": requests_count(store) - before})
     show(rows)
@@ -335,7 +335,7 @@ def p6_mcp(ctx) -> None:
 
 
 def p6_live_full(ctx) -> None:
-    """Повний сценарій на моделі з tools із чотирма бюджетами: стан, журнал, кінцевий стан (до 6 викликів)."""
+    """Повний сценарій на моделі з tools із чотирма лімітами: стан, журнал, кінцевий стан (до 6 викликів)."""
     if not ctx.can_call_model():
         return
     box, store = agent_box(ctx)

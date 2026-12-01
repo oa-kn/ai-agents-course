@@ -552,7 +552,7 @@ def prepare_product_connection():
 
 
 def _product_mcp(question, session, llm, tracer, faults, previous):
-    # Той самий бюджет процесів, що й у додаткових /mcp/* прикладах.
+    # Той самий ліміт процесів, що й у додаткових /mcp/* прикладах.
     if "mcp_missing_server" in faults:
         return _t5()._run(_traced_mcp, question, session, llm, tracer, faults, previous)
     with _t5()._mcp_lock:

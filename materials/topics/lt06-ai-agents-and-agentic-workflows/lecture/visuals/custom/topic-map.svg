@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="660" viewBox="0 0 1600 660" role="img" aria-labelledby="title desc">
 <title id="title">Карта теми AI Agents та Agentic Workflows</title>
-<desc id="desc">Траєкторія курсу: контекст, інструменти, агент (ця тема), контроль, експлуатація. Розділи 1 «Workflow чи агент» і 2 «Цикл агента», потім лекційна практика 1; розділи 3 «Явний стан», 4 «Бюджети й кінцеві стани», 5 «Повтори й збої», потім лекційна практика 2.</desc>
+<desc id="desc">Траєкторія курсу: контекст, інструменти, агент (ця тема), контроль, експлуатація. Розділи 1 «Workflow чи агент» і 2 «Цикл агента», потім лекційна практика 1; розділи 3 «Явний стан», 4 «Ліміти й кінцеві стани», 5 «Повтори й збої», потім лекційна практика 2.</desc>
 <defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6168"/></marker></defs>
 <rect width="1600" height="660" fill="#FBFAF7"/>
 <text x="40" y="60" font-family="Inter Tight,Inter,Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#1F2428">Тема 6 у траєкторії курсу і п'ять розділів заняття</text>
@@ -31,7 +31,7 @@
 <text x="210.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">3. Явний стан</text>
 <text x="210.0" y="563" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">і журнал перебігу</text>
 <rect x="440" y="480" width="340" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
-<text x="610.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">4. Бюджети</text>
+<text x="610.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">4. Ліміти</text>
 <text x="610.0" y="563" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#5B6168">і кінцеві стани</text>
 <rect x="840" y="480" width="340" height="110" fill="#FFFFFF" stroke="#CDD2D7" stroke-width="1.9" rx="8"/>
 <text x="1010.0" y="525" font-family="Inter,Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#1F2428">5. Повтори</text>
