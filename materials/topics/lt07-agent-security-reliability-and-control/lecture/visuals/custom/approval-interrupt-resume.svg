@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+<title id="title">Підтвердження як interrupt і resume</title>
+<desc id="desc">Інструмент запису повертає pending. Вузол approval викликає interrupt: граф зупиняється, стан зберігається в контрольній точці потоку. Людина бачить точні аргументи й відбиток і натискає кнопку. Command(resume=рішення) повертає рішення у вузол; після resume вузол виконується з початку. Вузол execute перевіряє, хто погодив і чи той самий відбиток, і створює звернення з ключем ідемпотентності — рівно один запис; якщо людина відхилила дію, нічого не створено.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<rect width="1800" height="1000" fill="#f8fbff"/>
+<text x="40" y="60" font-family="Arial,Liberation Sans,sans-serif" font-size="34" font-weight="bold" text-anchor="start" fill="#172033">Граф чекає на людину, а не модель на «так»</text>
+<rect x="40" y="110" width="400" height="120" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="240.0" y="160" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">create_request</text>
+<text x="240.0" y="198" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">→ pending</text>
+<rect x="540" y="110" width="560" height="120" fill="#172033" stroke="#172033" stroke-width="3"/>
+<text x="820.0" y="160" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#ffffff">Вузол approval: interrupt</text>
+<text x="820.0" y="198" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#ffffff">стан → контрольна точка</text>
+<rect x="1200" y="110" width="560" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1480.0" y="160" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Людина бачить</text>
+<text x="1480.0" y="198" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">точні аргументи й відбиток</text>
+<rect x="1200" y="360" width="560" height="120" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+<text x="1480.0" y="410" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Command(resume=рішення)</text>
+<text x="1480.0" y="448" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">той самий thread_id</text>
+<rect x="540" y="360" width="560" height="170" fill="#e0ecff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="820.0" y="416" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#172033">Вузол execute</text>
+<text x="820.0" y="454" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">хто погодив?</text>
+<text x="820.0" y="492" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">той самий відбиток?</text>
+<rect x="40" y="360" width="400" height="120" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+<text x="240.0" y="410" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#14532d">Звернення</text>
+<text x="240.0" y="448" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#14532d">один запис із ключем</text>
+<rect x="540" y="640" width="560" height="110" fill="#ffffff" stroke="#b91c1c" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="820.0" y="685" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="#7f1d1d">Відхилено або не той</text>
+<text x="820.0" y="723" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#7f1d1d">нічого не створено</text>
+<polyline points="440,170.0 540,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1100,170.0 1200,170.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1480.0,230 1480.0,360" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="1200,420.0 1100,420" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="540,420 440,420.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="820.0,530 820.0,640" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="40" y="830" width="1720" height="100" fill="#f1f5f9" stroke="#64748b" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="900.0" y="870" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#172033">Після resume вузол approval виконується з початку: код до interrupt — двічі,</text>
+<text x="900.0" y="908" font-family="Arial,Liberation Sans,sans-serif" font-size="26" font-weight="normal" text-anchor="middle" fill="#334155">тому до interrupt — жодних побічних ефектів; запис — лише в окремому вузлі execute</text>
+</svg>

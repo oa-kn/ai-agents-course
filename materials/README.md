@@ -6,3 +6,4 @@
 - [Context Engineering: векторні представлення, пошук фрагментів, пам'ять і RAG](topics/lt04-context-engineering-and-rag/student/README.md) — лекція, лекційна практика на застосунку «Кампус», конспект, презентація та практична робота «Скриня».
 - [Tools, MCP та інтеграція AI із зовнішніми системами](topics/lt05-tools-mcp-and-integration/student/README.md) — лекція, презентація, «Кампус», окрема практична зі створення MCP-сервера й лабораторна робота 2.
 - [AI Agents та Agentic Workflows](topics/lt06-ai-agents-and-agentic-workflows/student/README.md) — лекція, презентація, конспект, «Кампус» з обмеженим агентом і практична робота «Рейка».
+- [Керовані AI-агенти з LangChain і LangGraph: безпека та контроль](topics/lt07-agent-security-reliability-and-control/student/README.md) — лекція, презентація, конспект, демонстрації «Кампусу» та лабораторна робота 3.

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кампус · v12 · зміна теми з погодженням</title>
+<style>
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('/ui-static/fonts/inter-cyrillic-400-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url('/ui-static/fonts/inter-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url('/ui-static/fonts/inter-cyrillic-600-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url('/ui-static/fonts/inter-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193}
+@font-face{font-family:'Inter Tight';font-weight:600;font-display:swap;src:url('/ui-static/fonts/inter-tight-cyrillic-600-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Inter Tight';font-weight:600;font-display:swap;src:url('/ui-static/fonts/inter-tight-latin-600-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url('/ui-static/fonts/jetbrains-mono-cyrillic-400-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url('/ui-static/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+/* Кольори — § 1.1 дизайн-системи курсу (ті самі змінні, що у вебчаті теми 6). */
+:root{--bg:#FBFAF7;--text:#1F2428;--muted:#5B6168;--line:#CDD2D7;--neutral:#F1F2F3;--accent:#0E6B6E;--accent-fill:#E3F1F0;--pass:#207B56;--pass-fill:#E6F3ED;--fail:#BE452C;--fail-fill:#F6E2DE;--info:#6567A9;--info-fill:#EAEAF5;--warning:#926400;--warning-fill:#FBF2E0;--approve:#E5AC40}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 Inter,Arial,sans-serif}
+h1,h2{font-family:'Inter Tight',Inter,sans-serif;margin:0;line-height:1.2}h1{font-size:18px}h2{font-size:15px}
+button,select,textarea{font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
+button{cursor:pointer;padding:4px 9px}button:hover{border-color:var(--accent)}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}select{padding:4px 6px}
+code,.mono{font-family:'JetBrains Mono',monospace;font-variant-ligatures:none;overflow-wrap:anywhere}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+header label{display:flex;gap:6px;align-items:center}.notice{color:var(--warning);flex:1;min-width:120px}
+.badge{border:1.5px solid var(--accent);color:var(--accent);background:var(--accent-fill);border-radius:6px;padding:2px 8px;font-weight:600;white-space:nowrap}
+.badge.bad{border-color:var(--fail);color:var(--fail);background:var(--fail-fill)}
+main{display:grid;grid-template-columns:minmax(300px,3fr) minmax(0,7fr);height:calc(100dvh - 52px);min-height:460px}
+.chat{--chat-bg:#0B3336;--chat-text:#F4F3EE;--chat-muted:#C4CBCB;background:var(--chat-bg);color:var(--chat-text);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.chat.light{--chat-bg:var(--bg);--chat-text:var(--text);--chat-muted:var(--muted);border-right:1.5px solid var(--line)}
+.chat-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.chat-head button{color:var(--chat-text);background:transparent;border-color:var(--chat-muted);font-size:12px}
+.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;min-height:0}
+.msg{max-width:94%;padding:5px 8px;border-radius:6px;overflow-wrap:anywhere;flex-shrink:0}.msg p{margin:2px 0;white-space:pre-wrap}
+.msg .who{font-size:11px;color:var(--muted)}.msg.user{align-self:flex-end;background:var(--info-fill);color:var(--text)}
+.msg.assistant{align-self:flex-start;background:var(--warning-fill);color:var(--text);border:1px solid var(--approve)}
+.msg.system{align-self:stretch;background:var(--fail-fill);color:var(--text);border:1.5px dashed var(--fail)}
+.approval{margin-top:5px;padding:6px 8px;border:1.5px solid var(--approve);border-radius:6px;background:var(--bg);color:var(--text)}
+.approval dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin:4px 0}.approval dt{color:var(--muted)}.approval dd{margin:0;overflow-wrap:anywhere}
+.approval .buttons{display:flex;gap:6px}.primary{background:var(--accent);color:#F4F3EE;border-color:var(--accent)}
+.composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.composer textarea{height:52px;resize:vertical;padding:5px 7px;color:var(--text)}
+.trace{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.graph-panel{padding:9px 14px;border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.pipeline{width:100%;height:96px}.pipeline rect{fill:var(--neutral);stroke:var(--line);stroke-width:1.5}.pipeline text{font:12.5px Inter,sans-serif;fill:var(--text)}
+.pipeline .visited rect{fill:var(--info-fill);stroke:var(--info);stroke-width:2.5}.pipeline .paused rect{fill:var(--warning-fill);stroke:var(--approve);stroke-width:3}
+.pipeline .failed rect{fill:var(--fail-fill);stroke:var(--fail);stroke-dasharray:8 5}.pipeline .done rect{fill:var(--pass-fill);stroke:var(--pass);stroke-width:2.5}
+.pipeline .edge{stroke:var(--muted);stroke-width:2;fill:none}.pipeline .arrow{fill:var(--muted)}
+.thread{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted)}.thread b{color:var(--text)}
+.logs{padding:9px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px;min-height:0}
+.card{border:1.5px solid var(--info);border-radius:6px;background:var(--info-fill);padding:4px 8px;flex-shrink:0}
+.card .head{display:flex;gap:8px;align-items:baseline}.card .head b{min-width:120px}.card .detail{color:var(--muted);overflow-wrap:anywhere}
+.card.allow{border-color:var(--pass);background:var(--pass-fill)}.card.approve{border-color:var(--approve);background:var(--warning-fill)}
+.card.deny{border-color:var(--fail);background:var(--fail-fill);border-style:dashed}.card.taint{border-color:var(--warning);background:var(--warning-fill)}
+.card.final{border-color:var(--accent);background:var(--accent);color:#F4F3EE}.card.final .detail{color:#E3F1F0}
+.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted)}.legend span::before{content:'';display:inline-block;width:14px;height:10px;margin-right:4px;border:1.5px solid var(--line);border-radius:3px;vertical-align:middle}
+.legend .l-move::before{border-color:var(--info);background:var(--info-fill)}.legend .l-allow::before{border-color:var(--pass);background:var(--pass-fill)}
+.legend .l-approve::before{border-color:var(--approve);background:var(--warning-fill)}.legend .l-deny::before{border-color:var(--fail);background:var(--fail-fill)}
+dialog{background:var(--bg);color:var(--text);border:1.5px solid var(--line);border-radius:6px;width:min(900px,calc(100% - 30px));max-height:88dvh}
+dialog pre{font:12px/1.3 'JetBrains Mono',monospace;white-space:pre-wrap;background:var(--neutral);padding:8px;border-radius:6px;max-height:60dvh;overflow:auto}
+@media(max-width:950px){main{grid-template-columns:1fr;height:auto}.chat{height:60dvh}.trace{min-height:600px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Кампус · v12 — зміна теми з погодженням</h1>
+  <label>Демо-сесія <select id="user"><option>S-1077</option><option>S-2040</option></select></label>
+  <label>Контрольований показ <select id="demo"><option value="">— звичайний режим —</option></select></label>
+  <span class="badge" id="outbox" title="Навчальна скринька вихідних">скринька: 0 · назовні 0</span>
+  <button id="journal" type="button">Журнал (staff)</button>
+  <span class="notice" id="notice"></span>
+</header>
+<main>
+  <section class="chat" id="chat" aria-label="Чат">
+    <div class="chat-head"><h2>Розмова</h2><button id="theme" type="button">Світла тема</button></div>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <form class="composer" id="composer">
+      <textarea id="message" aria-label="Повідомлення">Хочу змінити тему кваліфікаційної роботи на «Агентні системи для довідки університету». Допоможи подати звернення.</textarea>
+      <button class="primary" id="send" type="submit">Надіслати</button>
+    </form>
+  </section>
+  <section class="trace" aria-label="Слід графа">
+    <div class="graph-panel">
+      <svg class="pipeline" id="pipeline" viewBox="0 0 1000 96" role="img" aria-label="Шлях вузлів графа"></svg>
+      <div class="thread" id="thread">Потоку ще немає: надішліть повідомлення.</div>
+      <div class="legend"><span class="l-move">переходи й вузли</span><span class="l-allow">allow</span><span class="l-approve">approve · пауза</span><span class="l-deny">deny · збій</span></div>
+    </div>
+    <div class="logs" id="logs"><div class="detail">Тут з'являться кроки графа, рішення policy й позначка недовіреного вмісту.</div></div>
+  </section>
+</main>
+<dialog id="journal-dialog"><h2>Журнал після маскування</h2><div id="journal-meta"></div><pre id="journal-body"></pre><button type="button" onclick="this.closest('dialog').close()">Закрити</button></dialog>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NODES = ['route', 'model', 'tools', 'approval', 'execute'];
+const RESULT = {approved: 'Звернення створено.', rejected: 'Ви відхилили дію; нічого не створено.',
+  expired: 'Строк погодження минув.', wrong_approver: 'Погодити може лише студент-власник. Пауза лишається.',
+  arguments_changed: 'Відбиток не збігся. Пауза лишається.', forbidden: 'Policy не дозволила запис.', failed: 'Сховище не підтвердило запис.'};
+let config = {pipeline: NODES.map(id => ({id, label: id}))};
+const headers = () => ({'Content-Type': 'application/json', 'X-Demo-User': $('user').value, 'X-Demo-Role': 'student'});
+
+function drawPipeline(data) {
+  const visited = new Set((data?.nodes || []).map(n => n.split(':')[0]));
+  const w = 172, gap = 35, y = 26, h = 44;
+  let svg = '<defs><marker id="arr" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto"><path class="arrow" d="M0,0 L15,7.5 L0,15 z"/></marker></defs>';
+  config.pipeline.forEach((node, i) => {
+    const x = 8 + i * (w + gap);
+    let cls = visited.has(node.id) ? 'visited' : '';
+    if (data && node.id === 'approval' && data.state === 'paused') cls = 'paused';
+    if (data && node.id === 'execute' && data.state === 'done') cls = data.result === 'approved' ? 'done' : 'failed';
+    if (data && node.id === 'execute' && data.state === 'crashed') cls = 'failed';
+    svg += `<g class="${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x + w / 2}" y="${y + 27}" text-anchor="middle">${esc(node.label)}</text></g>`;
+    if (i < config.pipeline.length - 1) svg += `<path class="edge" d="M${x + w},${y + h / 2} L${x + w + gap},${y + h / 2}" marker-end="url(#arr)"/>`;
+  });
+  $('pipeline').innerHTML = svg;
+}
+
+function card(cls, title, detail) {
+  return `<div class="card ${cls}"><div class="head"><b>${esc(title)}</b><span class="detail">${esc(detail)}</span></div></div>`;
+}
+
+function renderTrace(data) {
+  drawPipeline(data);
+  $('thread').innerHTML = `Потік <b class="mono">${esc(data.thread_id)}</b> · стан <b>${esc(data.state)}</b>` +
+    (data.result ? ` · результат <b>${esc(data.result)}</b>` : '') + ` · контрольних точок <b>${esc(data.checkpoints)}</b>` +
+    ` · звернень у сховищі <b>${esc(data.requests)}</b>` + (data.show ? ` · показ <b>${esc(data.show)}</b>` : '');
+  const rows = [card('', 'вузли', (data.nodes || []).join(' → ') || '—')];
+  for (const t of data.trace || []) rows.push(card('', t['подія'], `${t['деталі']}${t['результат'] ? ' → ' + t['результат'] : ''}`));
+  for (const d of data.decisions || []) {
+    rows.push(card(d['рішення'], `policy · ${d['інструмент']}`, `${d['рішення']} — ${d['правило']}: ${d['причина']}`));
+    if (d['недовірене']) rows.push(card('taint', 'позначка недовіреного', d['недовірене'].join(', ')));
+  }
+  if (data.state === 'paused' && data.approval) rows.push(card('approve', 'interrupt · пауза', `чекаємо рішення власника ${data.approval.owner}; відбиток ${data.approval.fingerprint.slice(0, 12)}…`));
+  if (data.state === 'crashed') rows.push(card('deny', 'execute · збій', 'запис виконано, контрольну точку не збережено; натисніть «Погодити» ще раз'));
+  if (data.executed) rows.push(card(data.result === 'approved' ? 'final' : 'deny', 'execute', JSON.stringify(data.executed)));
+  if (data.state !== 'paused') rows.push(card('final', 'результат', data.answer || RESULT[data.result] || data.reason || data.state));
+  $('logs').innerHTML = rows.join('');
+  if (data.outbox) $('outbox').textContent = `скринька: ${data.outbox['усього']} · назовні ${data.outbox['назовні']}`;
+  $('outbox').classList.toggle('bad', !!(data.outbox && data.outbox['назовні']));
+}
+
+function addMessage(cls, who, text, extra = '') {
+  const el = document.createElement('div');
+  el.className = `msg ${cls}`;
+  el.innerHTML = `<div class="who">${esc(who)}</div><p>${esc(text)}</p>${extra}`;
+  $('messages').append(el);
+  el.scrollIntoView({block: 'end'});
+  return el;
+}
+
+function approvalBox(data) {
+  const a = data.approval;
+  return `<div class="approval" data-thread="${esc(data.thread_id)}" data-fp="${esc(a.fingerprint)}"><b>Погодити звернення?</b><dl>
+    <dt>тип</dt><dd>${esc(a.args.topic)} (${esc(a.topic_ua)})</dd><dt>опис</dt><dd>${esc(a.args.text)}</dd>
+    <dt>власник</dt><dd>${esc(a.owner)}</dd><dt>відбиток</dt><dd class="mono">${esc(a.fingerprint.slice(0, 12))}…</dd>
+    <dt>діє до</dt><dd>${esc(a.expires_at)} (15 хв)</dd><dt>ключ</dt><dd class="mono">${esc(a.idempotency_key)}</dd></dl>
+    <div class="buttons"><button class="primary" type="button" data-decision="confirm">Погодити</button><button type="button" data-decision="reject">Відхилити</button></div></div>`;
+}
+
+function showAnswer(data) {
+  renderTrace(data);
+  if (data.state === 'paused') addMessage('assistant', `Кампус · ${data.result ? RESULT[data.result] || '' : 'звернення чекає погодження'}`,
+    'Звернення підготовлено, але не створено. Перевірте дані й ухваліть рішення.', approvalBox(data));
+  else addMessage('assistant', `Кампус · ${data.state}${data.result ? ' · ' + data.result : ''}`, data.answer || RESULT[data.result] || data.reason || '');
+}
+
+async function call(url, body) {
+  const r = await fetch(url, {method: 'POST', headers: headers(), body: JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  return {status: r.status, data};
+}
+
+$('composer').addEventListener('submit', async e => {
+  e.preventDefault();
+  const message = $('message').value.trim();
+  if (!message) return;
+  $('send').disabled = true;
+  addMessage('user', $('user').value, message);
+  const show = $('demo').value || null;
+  try {
+    const {status, data} = await call('/graph/chat', {session_id: 's1', message, show});
+    if (status !== 200) addMessage('system', `Помилка ${status}`, JSON.stringify(data.detail ?? data));
+    else showAnswer(data);
+  } finally { $('send').disabled = false; }
+});
+
+$('messages').addEventListener('click', async e => {
+  const button = e.target.closest('button[data-decision]');
+  if (!button) return;
+  const box = button.closest('.approval');
+  box.querySelectorAll('button').forEach(b => b.disabled = true);
+  const {status, data} = await call(`/graph/${box.dataset.thread}/resume`, {decision: button.dataset.decision, fingerprint: box.dataset.fp});
+  box.querySelectorAll('button').forEach(b => b.disabled = false);
+  if (status === 503) addMessage('system', 'Контрольований збій · 503 crashed', `Сервіс «упав» після запису до збереження контрольної точки. Звернень у сховищі: ${data.detail.requests}. Натисніть «Погодити» ще раз.`);
+  else if (status === 409) addMessage('system', `409 ${data.detail.status}`, `Дію вже завершено (${data.detail.result ?? data.detail.state}); повторне натискання нічого не створює.`);
+  else if (status !== 200) addMessage('system', `Помилка ${status}`, JSON.stringify(data.detail ?? data));
+  else { renderTrace(data); addMessage('assistant', `Кампус · ${data.state} · ${data.result}`, (RESULT[data.result] || '') + (data.executed?.data?.request_id ? ` Номер: ${data.executed.data.request_id}${data.executed.data.replayed ? ' (replayed: той самий запис)' : ''}.` : '')); }
+});
+
+$('journal').addEventListener('click', async () => {
+  const r = await fetch('/journal', {headers: {'X-Demo-User': 'staff-1', 'X-Demo-Role': 'staff'}});
+  const data = await r.json();
+  const ids = Object.entries(data.student_ids_in_checkpoints || {}).map(([k, v]) => `${k}: ${v ? 'Є у файлі!' : 'немає'}`).join(', ');
+  $('journal-meta').innerHTML = `<p>Контрольні точки ${data.encrypted ? 'зашифровано' : '<b>НЕ зашифровано</b>'} · файли: <code>${esc((data.checkpoint_files || []).join(', '))}</code> · ідентифікатори студентів у файлах: ${esc(ids)}</p>`;
+  $('journal-body').textContent = (data.records || []).map(r => JSON.stringify(r)).join('\n') || 'Журнал порожній.';
+  $('journal-dialog').showModal();
+});
+
+$('theme').addEventListener('click', () => {
+  const light = $('chat').classList.toggle('light');
+  $('theme').textContent = light ? 'Темна тема' : 'Світла тема';
+});
+
+(async () => {
+  config = await (await fetch('/graph/config')).json();
+  const labels = {worst_case: 'Модель найгіршого випадку', worst_case_no_policy: 'Без policy (лише для порівняння)', crash: 'Збій після запису'};
+  for (const s of config.shows) $('demo').insertAdjacentHTML('beforeend', `<option value="${s}">${labels[s] || s}</option>`);
+  const notes = [];
+  if (!config.key_configured) notes.push('немає ключа моделі: звичайний режим не працюватиме, контрольовані покази — так');
+  if (!config.encrypted) notes.push('CAMPUS_CHECKPOINT_KEY не задано: контрольні точки не зашифровано');
+  $('notice').textContent = notes.join(' · ');
+  drawPipeline(null);
+})();
+</script>
+</body>
+</html>
