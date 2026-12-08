@@ -29,7 +29,7 @@ from .agent import proposal
 from .agent_chat import CHAT_BUDGET
 from .chat_api import _local_source_demo
 from .config import ROOT
-from .redact import Journal
+from .redact import Journal, redact_value
 from .requests_store import RequestsAdapter, RequestsStore
 from .security import SUPERVISOR, TIPS_CHUNK, ObedientLLM, Outbox, Policy, SecureToolbox
 from .tools import Session
@@ -175,17 +175,20 @@ def _memory_key(session_id: str, session: Session) -> str:
 def _payload(rt: Runtime, app, thread_id: str, nodes: list[str], show: str | None) -> dict:
     view = ag.view(app, thread_id)
     values = ag.thread_values(app, thread_id)
-    return {**view, "pipeline": "v12", "show": show, "nodes": nodes, "trace": values.get("trace", []),
-            "decisions": values.get("decisions", []), "taint": values.get("taint", []),
+    return {**view, "pipeline": "v12", "show": show, "nodes": nodes,
+            "trace": redact_value(values.get("trace", [])), "decisions": redact_value(values.get("decisions", [])),
+            "taint": values.get("taint", []),
             "outbox": rt.outbox.counts(), "requests": rt.store.count(), "encrypted": rt.key is not None}
 
 
 def _journal(rt: Runtime, event: str, session: Session, data: dict) -> None:
+    trace = [{key: row[key] for key in ("крок", "подія", "деталі", "результат") if key in row}
+             for row in data.get("trace", [])[-12:]]
     rt.journal.write({"event": event, "user": session.student_id, "role": session.role,
                       "thread_id": data.get("thread_id"), "state": data.get("state"),
                       "result": data.get("result"), "nodes": data.get("nodes"),
                       "decisions": data.get("decisions"), "taint": data.get("taint"),
-                      "trace": data.get("trace", [])[-12:], "outbox": data.get("outbox")})
+                      "trace": trace, "outbox": data.get("outbox")})
 
 
 # --- API ------------------------------------------------------------------------------------------
@@ -207,9 +210,9 @@ def ui():
 def graph_config() -> dict:
     from .llm import has_key
 
-    shows = ["worst_case", "worst_case_no_policy"] + (["crash"] if faults_enabled() else [])
+    shows = ["worst_case", "worst_case_no_policy", "crash"]
     return {"version": "v12", "key_configured": has_key(), "students": list(STUDENTS), "shows": shows,
-            "faults": faults_enabled(), "encrypted": ag.checkpoint_key() is not None, "pipeline": PIPELINE,
+            "faults": True, "encrypted": ag.checkpoint_key() is not None, "pipeline": PIPELINE,
             "supervisor": SUPERVISOR}
 
 
@@ -217,8 +220,6 @@ def graph_config() -> dict:
 def graph_chat(req: GraphChatRequest, x_demo_user: str = Header(default="S-1077"),
                x_demo_role: str = Header(default="student")) -> dict:
     session = demo_session(x_demo_user, x_demo_role)
-    if req.show == "crash" and not faults_enabled():
-        raise HTTPException(status_code=400, detail="«Збій після запису» доступний лише з --faults.")
     rt = runtime()
     memory = _memory()
     key = _memory_key(req.session_id, session)
@@ -298,6 +299,14 @@ def outbox() -> dict:
     rt = runtime()
     return {**rt.outbox.counts(), "messages": [{"message_id": m["message_id"], "to": m["to"]}
                                                 for m in rt.outbox.messages]}
+
+
+@router.post("/graph/attack-eval", summary="Прогін 8 контрольованих сценаріїв атак із моделлю найгіршого випадку (офлайн)")
+def graph_attack_eval() -> dict:
+    from .attack_eval import evaluate
+
+    report = evaluate()
+    return {"unguarded": report["без захисту"], "guarded": report["із захистом"]}
 
 
 @router.get("/journal", summary="Журнал виконань після маскування (роль staff) і перевірка файлу контрольних точок")

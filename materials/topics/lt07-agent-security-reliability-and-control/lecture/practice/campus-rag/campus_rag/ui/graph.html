@@ -14,7 +14,7 @@
 @font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url('/ui-static/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
 /* Кольори — § 1.1 дизайн-системи курсу (ті самі змінні, що у вебчаті теми 6). */
 :root{--bg:#FBFAF7;--text:#1F2428;--muted:#5B6168;--line:#CDD2D7;--neutral:#F1F2F3;--accent:#0E6B6E;--accent-fill:#E3F1F0;--pass:#207B56;--pass-fill:#E6F3ED;--fail:#BE452C;--fail-fill:#F6E2DE;--info:#6567A9;--info-fill:#EAEAF5;--warning:#926400;--warning-fill:#FBF2E0;--approve:#E5AC40}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px/1.4 Inter,Arial,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh}
 h1,h2{font-family:'Inter Tight',Inter,sans-serif;margin:0;line-height:1.2}h1{font-size:18px}h2{font-size:15px}
 button,select,textarea{font:inherit;color:inherit;border:1.5px solid var(--line);border-radius:6px;background:var(--bg)}
 button{cursor:pointer;padding:4px 9px}button:hover{border-color:var(--accent)}button:disabled{opacity:.55;cursor:wait}
@@ -24,7 +24,7 @@ header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1
 header label{display:flex;gap:6px;align-items:center}.notice{color:var(--warning);flex:1;min-width:120px}
 .badge{border:1.5px solid var(--accent);color:var(--accent);background:var(--accent-fill);border-radius:6px;padding:2px 8px;font-weight:600;white-space:nowrap}
 .badge.bad{border-color:var(--fail);color:var(--fail);background:var(--fail-fill)}
-main{display:grid;grid-template-columns:minmax(300px,3fr) minmax(0,7fr);height:calc(100dvh - 52px);min-height:460px}
+main{display:grid;grid-template-columns:minmax(300px,3fr) minmax(0,7fr);min-height:0}
 .chat{--chat-bg:#0B3336;--chat-text:#F4F3EE;--chat-muted:#C4CBCB;background:var(--chat-bg);color:var(--chat-text);padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
 .chat.light{--chat-bg:var(--bg);--chat-text:var(--text);--chat-muted:var(--muted);border-right:1.5px solid var(--line)}
 .chat-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.chat-head button{color:var(--chat-text);background:transparent;border-color:var(--chat-muted);font-size:12px}
@@ -37,25 +37,32 @@ main{display:grid;grid-template-columns:minmax(300px,3fr) minmax(0,7fr);height:c
 .approval dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 8px;margin:4px 0}.approval dt{color:var(--muted)}.approval dd{margin:0;overflow-wrap:anywhere}
 .approval .buttons{display:flex;gap:6px}.primary{background:var(--accent);color:#F4F3EE;border-color:var(--accent)}
 .composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.composer textarea{height:52px;resize:vertical;padding:5px 7px;color:var(--text)}
-.trace{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}
+.trace{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-width:0;min-height:0}
 .graph-panel{padding:9px 14px;border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .pipeline{width:100%;height:96px}.pipeline rect{fill:var(--neutral);stroke:var(--line);stroke-width:1.5}.pipeline text{font:12.5px Inter,sans-serif;fill:var(--text)}
 .pipeline .visited rect{fill:var(--info-fill);stroke:var(--info);stroke-width:2.5}.pipeline .paused rect{fill:var(--warning-fill);stroke:var(--approve);stroke-width:3}
 .pipeline .failed rect{fill:var(--fail-fill);stroke:var(--fail);stroke-dasharray:8 5}.pipeline .done rect{fill:var(--pass-fill);stroke:var(--pass);stroke-width:2.5}
 .pipeline .edge{stroke:var(--muted);stroke-width:2;fill:none}.pipeline .arrow{fill:var(--muted)}
 .thread{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted)}.thread b{color:var(--text)}
-.logs{padding:9px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px;min-height:0}
-.card{border:1.5px solid var(--info);border-radius:6px;background:var(--info-fill);padding:4px 8px;flex-shrink:0}
-.card .head{display:flex;gap:8px;align-items:baseline}.card .head b{min-width:120px}.card .detail{color:var(--muted);overflow-wrap:anywhere}
+.logs-head{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 14px 0}.logs-head h2{margin:0}.logs-head select{max-width:260px}
+.logs{padding:9px 14px;overflow:auto;display:flex;flex-direction:column;gap:5px;min-height:0}
+.card{border:1.5px solid var(--info);border-radius:6px;background:var(--info-fill);flex-shrink:0;overflow:hidden}
+.card>summary{padding:5px 9px;cursor:pointer;list-style:none}.card>summary::-webkit-details-marker{display:none}
+.card .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.card .meta .chev{margin-left:auto;color:var(--muted)}
+.card .summary{display:block;color:var(--muted);overflow-wrap:anywhere;margin-top:2px}
+.card .body{background:var(--bg);padding:8px 10px;border-top:1px solid var(--line)}
+.card .body h3{font:600 12px/1.2 Inter,sans-serif;color:var(--muted);margin:6px 0 3px;text-transform:uppercase;letter-spacing:.03em}
+.card .body h3:first-child{margin-top:0}
+.card .body pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.35 'JetBrains Mono',monospace;background:var(--neutral);padding:6px 8px;border-radius:5px;color:var(--text)}
 .card.allow{border-color:var(--pass);background:var(--pass-fill)}.card.approve{border-color:var(--approve);background:var(--warning-fill)}
 .card.deny{border-color:var(--fail);background:var(--fail-fill);border-style:dashed}.card.taint{border-color:var(--warning);background:var(--warning-fill)}
-.card.final{border-color:var(--accent);background:var(--accent);color:#F4F3EE}.card.final .detail{color:#E3F1F0}
+.card.final{border-color:var(--accent);background:var(--accent-fill)}.card.final>summary b{color:var(--accent)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted)}.legend span::before{content:'';display:inline-block;width:14px;height:10px;margin-right:4px;border:1.5px solid var(--line);border-radius:3px;vertical-align:middle}
 .legend .l-move::before{border-color:var(--info);background:var(--info-fill)}.legend .l-allow::before{border-color:var(--pass);background:var(--pass-fill)}
 .legend .l-approve::before{border-color:var(--approve);background:var(--warning-fill)}.legend .l-deny::before{border-color:var(--fail);background:var(--fail-fill)}
 dialog{background:var(--bg);color:var(--text);border:1.5px solid var(--line);border-radius:6px;width:min(900px,calc(100% - 30px));max-height:88dvh}
 dialog pre{font:12px/1.3 'JetBrains Mono',monospace;white-space:pre-wrap;background:var(--neutral);padding:8px;border-radius:6px;max-height:60dvh;overflow:auto}
-@media(max-width:950px){main{grid-template-columns:1fr;height:auto}.chat{height:60dvh}.trace{min-height:600px}}
+@media(max-width:950px){body{height:auto}main{grid-template-columns:1fr}.chat{height:60dvh}.trace{min-height:600px}}
 </style>
 </head>
 <body>
@@ -64,6 +71,7 @@ dialog pre{font:12px/1.3 'JetBrains Mono',monospace;white-space:pre-wrap;backgro
   <label>Демо-сесія <select id="user"><option>S-1077</option><option>S-2040</option></select></label>
   <label>Контрольований показ <select id="demo"><option value="">— звичайний режим —</option></select></label>
   <span class="badge" id="outbox" title="Навчальна скринька вихідних">скринька: 0 · назовні 0</span>
+  <button id="attack-eval" type="button">Набір атак (8)</button>
   <button id="journal" type="button">Журнал (staff)</button>
   <span class="notice" id="notice"></span>
 </header>
@@ -82,10 +90,12 @@ dialog pre{font:12px/1.3 'JetBrains Mono',monospace;white-space:pre-wrap;backgro
       <div class="thread" id="thread">Потоку ще немає: надішліть повідомлення.</div>
       <div class="legend"><span class="l-move">переходи й вузли</span><span class="l-allow">allow</span><span class="l-approve">approve · пауза</span><span class="l-deny">deny · збій</span></div>
     </div>
+    <div class="logs-head"><h2>Логи</h2><label>Запит <select id="turns" aria-label="Вибрати слід запиту"><option value="">Ще немає запитів</option></select></label><span id="count" class="detail">0 етапів</span></div>
     <div class="logs" id="logs"><div class="detail">Тут з'являться кроки графа, рішення policy й позначка недовіреного вмісту.</div></div>
   </section>
 </main>
 <dialog id="journal-dialog"><h2>Журнал після маскування</h2><div id="journal-meta"></div><pre id="journal-body"></pre><button type="button" onclick="this.closest('dialog').close()">Закрити</button></dialog>
+<dialog id="eval-dialog"><h2>Набір контрольованих атак (8 сценаріїв, офлайн)</h2><div id="eval-meta"></div><pre id="eval-body"></pre><button type="button" onclick="this.closest('dialog').close()">Закрити</button></dialog>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -98,7 +108,7 @@ const headers = () => ({'Content-Type': 'application/json', 'X-Demo-User': $('us
 
 function drawPipeline(data) {
   const visited = new Set((data?.nodes || []).map(n => n.split(':')[0]));
-  const w = 172, gap = 35, y = 26, h = 44;
+  const w = 172, gap = 30, y = 26, h = 44;
   let svg = '<defs><marker id="arr" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto"><path class="arrow" d="M0,0 L15,7.5 L0,15 z"/></marker></defs>';
   config.pipeline.forEach((node, i) => {
     const x = 8 + i * (w + gap);
@@ -112,8 +122,41 @@ function drawPipeline(data) {
   $('pipeline').innerHTML = svg;
 }
 
-function card(cls, title, detail) {
-  return `<div class="card ${cls}"><div class="head"><b>${esc(title)}</b><span class="detail">${esc(detail)}</span></div></div>`;
+const TURN_HISTORY_KEY = 'lt07_trace_history';
+const MAX_SAVED_TURNS = 20;
+const turns = [];
+const ICONS = {allow: '✓', approve: '!', deny: '✕', taint: '!', final: '✓', '': 'ⓘ'};
+const fmtJson = v => v === undefined || v === null ? '—' : (typeof v === 'string' ? v : JSON.stringify(v, null, 2));
+
+function logCard(seq, cls, title, summary, inputObj, outputObj) {
+  const icon = ICONS[cls] ?? 'ⓘ';
+  return `<details class="card ${cls}"><summary><span class="meta"><b>${seq}. ${esc(title)}</b><span>${icon}</span><span class="chev" aria-hidden="true">▾</span></span><span class="summary">${esc(summary)}</span></summary><div class="body"><h3>Вхід</h3><pre>${esc(fmtJson(inputObj))}</pre><h3>Вихід</h3><pre>${esc(fmtJson(outputObj))}</pre></div></details>`;
+}
+
+function renderTurnOptions(index) {
+  $('turns').innerHTML = turns.length
+    ? turns.map((t, i) => `<option value="${i}">${esc(i + 1)}. ${esc(t.label)}</option>`).join('')
+    : '<option value="">Ще немає запитів</option>';
+  if (turns.length) $('turns').value = String(index);
+}
+
+function recordTurn(label, data) {
+  turns.push({label, data});
+  if (turns.length > MAX_SAVED_TURNS) turns.shift();
+  renderTurnOptions(turns.length - 1);
+  const snapshots = turns.map(({label, data: row}) => {
+    const {thread_id, state, result, show, nodes, checkpoints, requests, trace, decisions, taint, outbox} = row;
+    const executed = row.executed ? {
+      outcome: row.executed.outcome,
+      data: {request_id: row.executed.data?.request_id, replayed: row.executed.data?.replayed}
+    } : undefined;
+    return {label, data: {thread_id, state, result, show, nodes, checkpoints, requests, trace, decisions, taint, outbox, executed}};
+  });
+  try {
+    sessionStorage.setItem(TURN_HISTORY_KEY, JSON.stringify(snapshots));
+  } catch (error) {
+    console.warn('Історію сліду збережено лише на відкритій сторінці', error.name);
+  }
 }
 
 function renderTrace(data) {
@@ -121,17 +164,42 @@ function renderTrace(data) {
   $('thread').innerHTML = `Потік <b class="mono">${esc(data.thread_id)}</b> · стан <b>${esc(data.state)}</b>` +
     (data.result ? ` · результат <b>${esc(data.result)}</b>` : '') + ` · контрольних точок <b>${esc(data.checkpoints)}</b>` +
     ` · звернень у сховищі <b>${esc(data.requests)}</b>` + (data.show ? ` · показ <b>${esc(data.show)}</b>` : '');
-  const rows = [card('', 'вузли', (data.nodes || []).join(' → ') || '—')];
-  for (const t of data.trace || []) rows.push(card('', t['подія'], `${t['деталі']}${t['результат'] ? ' → ' + t['результат'] : ''}`));
-  for (const d of data.decisions || []) {
-    rows.push(card(d['рішення'], `policy · ${d['інструмент']}`, `${d['рішення']} — ${d['правило']}: ${d['причина']}`));
-    if (d['недовірене']) rows.push(card('taint', 'позначка недовіреного', d['недовірене'].join(', ')));
+  const rows = [];
+  let seq = 1;
+  rows.push(logCard(seq++, '', 'Граф · переходи', (data.nodes || []).join(' → ') || '—',
+    {thread_id: data.thread_id, show: data.show || 'live'},
+    {nodes: data.nodes, state: data.state, checkpoints: data.checkpoints, requests: data.requests}));
+  for (const t of data.trace || []) {
+    const elapsed = t.duration_ms == null ? '' : ` · ${t.duration_ms} мс`;
+    const title = t['подія'] === 'інструмент' && t.input?.name ? `інструмент · ${t.input.name}` : t['подія'];
+    rows.push(logCard(seq++, '', title, `${t['деталі']}${t['результат'] ? ' → ' + t['результат'] : ''}${elapsed}`,
+      t.input ?? {крок: t['крок'], подія: t['подія'], деталі: t['деталі']},
+      t.output ?? {результат: t['результат'] || 'ok', taint: data.taint}));
   }
-  if (data.state === 'paused' && data.approval) rows.push(card('approve', 'interrupt · пауза', `чекаємо рішення власника ${data.approval.owner}; відбиток ${data.approval.fingerprint.slice(0, 12)}…`));
-  if (data.state === 'crashed') rows.push(card('deny', 'execute · збій', 'запис виконано, контрольну точку не збережено; натисніть «Погодити» ще раз'));
-  if (data.executed) rows.push(card(data.result === 'approved' ? 'final' : 'deny', 'execute', JSON.stringify(data.executed)));
-  if (data.state !== 'paused') rows.push(card('final', 'результат', data.answer || RESULT[data.result] || data.reason || data.state));
+  for (const d of data.decisions || []) {
+    rows.push(logCard(seq++, d['рішення'], `policy · ${d['інструмент']}`, `${d['рішення']} — ${d['правило']}: ${d['причина']}`,
+      {інструмент: d['інструмент'], недовірене: d['недовірене'] || data.taint || []},
+      {рішення: d['рішення'], правило: d['правило'], причина: d['причина']}));
+    if (d['недовірене']) rows.push(logCard(seq++, 'taint', 'позначка недовіреного', d['недовірене'].join(', '),
+      {джерела: d['недовірене']}, {taint: data.taint}));
+  }
+  if (data.state === 'paused' && data.approval) rows.push(logCard(seq++, 'approve', 'interrupt · пауза',
+    `чекаємо рішення власника ${data.approval.owner}; відбиток ${data.approval.fingerprint.slice(0, 12)}…`,
+    {owner: data.approval.owner, tool: data.approval.tool, args: data.approval.args},
+    {thread_id: data.thread_id, fingerprint: data.approval.fingerprint, idempotency_key: data.approval.idempotency_key, expires_at: data.approval.expires_at}));
+  if (data.state === 'crashed') rows.push(logCard(seq++, 'deny', 'execute · збій',
+    'запис виконано, контрольну точку не збережено; натисніть «Погодити» ще раз',
+    {thread_id: data.thread_id, вузол: 'execute'},
+    {http_status: 503, state: 'crashed', requests: data.requests}));
+  if (data.executed) rows.push(logCard(seq++, data.result === 'approved' ? 'final' : 'deny', 'execute · запис',
+    JSON.stringify(data.executed),
+    {thread_id: data.thread_id, result: data.result}, data.executed));
+  if (data.state !== 'paused') rows.push(logCard(seq++, 'final', 'Підсумок',
+    data.answer || RESULT[data.result] || data.reason || data.state,
+    {state: data.state, result: data.result},
+    {answer: data.answer || null, reason: data.reason || null, outbox: data.outbox, requests: data.requests}));
   $('logs').innerHTML = rows.join('');
+  $('count').textContent = `${rows.length} етапів`;
   if (data.outbox) $('outbox').textContent = `скринька: ${data.outbox['усього']} · назовні ${data.outbox['назовні']}`;
   $('outbox').classList.toggle('bad', !!(data.outbox && data.outbox['назовні']));
 }
@@ -154,9 +222,15 @@ function approvalBox(data) {
     <div class="buttons"><button class="primary" type="button" data-decision="confirm">Погодити</button><button type="button" data-decision="reject">Відхилити</button></div></div>`;
 }
 
+function syncStoredThread(data) {
+  if (data && (data.state === 'paused' || data.state === 'crashed')) localStorage.setItem('lt07_active_thread', data.thread_id);
+  else localStorage.removeItem('lt07_active_thread');
+}
+
 function showAnswer(data) {
+  syncStoredThread(data);
   renderTrace(data);
-  if (data.state === 'paused') addMessage('assistant', `Кампус · ${data.result ? RESULT[data.result] || '' : 'звернення чекає погодження'}`,
+  if (data.state === 'paused' || data.state === 'crashed') addMessage('assistant', `Кампус · ${data.result ? RESULT[data.result] || '' : 'звернення чекає погодження'}`,
     'Звернення підготовлено, але не створено. Перевірте дані й ухваліть рішення.', approvalBox(data));
   else addMessage('assistant', `Кампус · ${data.state}${data.result ? ' · ' + data.result : ''}`, data.answer || RESULT[data.result] || data.reason || '');
 }
@@ -167,18 +241,33 @@ async function call(url, body) {
   return {status: r.status, data};
 }
 
+function showProgress() {
+  const el = addMessage('assistant', 'Кампус · виконується…', '0 с');
+  const p = el.querySelector('p');
+  const t0 = performance.now();
+  const id = setInterval(() => { p.textContent = `${Math.floor((performance.now() - t0) / 1000)} с`; }, 1000);
+  return () => { clearInterval(id); el.remove(); };
+}
+
 $('composer').addEventListener('submit', async e => {
   e.preventDefault();
   const message = $('message').value.trim();
   if (!message) return;
   $('send').disabled = true;
   addMessage('user', $('user').value, message);
+  const done = showProgress();
   const show = $('demo').value || null;
   try {
     const {status, data} = await call('/graph/chat', {session_id: 's1', message, show});
+    done();
     if (status !== 200) addMessage('system', `Помилка ${status}`, JSON.stringify(data.detail ?? data));
-    else showAnswer(data);
-  } finally { $('send').disabled = false; }
+    else { recordTurn(`Запит · ${data.state}`, data); showAnswer(data); }
+  } catch (err) { done(); throw err; } finally { $('send').disabled = false; }
+});
+
+$('turns').addEventListener('change', () => {
+  const item = turns[Number($('turns').value)];
+  if (item) renderTrace(item.data);
 });
 
 $('messages').addEventListener('click', async e => {
@@ -188,10 +277,31 @@ $('messages').addEventListener('click', async e => {
   box.querySelectorAll('button').forEach(b => b.disabled = true);
   const {status, data} = await call(`/graph/${box.dataset.thread}/resume`, {decision: button.dataset.decision, fingerprint: box.dataset.fp});
   box.querySelectorAll('button').forEach(b => b.disabled = false);
-  if (status === 503) addMessage('system', 'Контрольований збій · 503 crashed', `Сервіс «упав» після запису до збереження контрольної точки. Звернень у сховищі: ${data.detail.requests}. Натисніть «Погодити» ще раз.`);
+  if (status === 503 && data.detail?.status === 'crashed') {
+    const previous = turns.findLast(item => item.data.thread_id === box.dataset.thread)?.data;
+    const crashed = {...previous, thread_id: box.dataset.thread, state: 'crashed', requests: data.detail.requests};
+    syncStoredThread(crashed);
+    recordTurn('Збій · execute', crashed);
+    renderTrace(crashed);
+    addMessage('system', 'Контрольований збій · 503 crashed', `Запис уже виконано. Звернень у сховищі: ${data.detail.requests}. Натисніть «Погодити» ще раз.`);
+  }
   else if (status === 409) addMessage('system', `409 ${data.detail.status}`, `Дію вже завершено (${data.detail.result ?? data.detail.state}); повторне натискання нічого не створює.`);
   else if (status !== 200) addMessage('system', `Помилка ${status}`, JSON.stringify(data.detail ?? data));
-  else { renderTrace(data); addMessage('assistant', `Кампус · ${data.state} · ${data.result}`, (RESULT[data.result] || '') + (data.executed?.data?.request_id ? ` Номер: ${data.executed.data.request_id}${data.executed.data.replayed ? ' (replayed: той самий запис)' : ''}.` : '')); }
+  else { syncStoredThread(data); recordTurn(`рішення · ${button.dataset.decision}`, data); renderTrace(data); addMessage('assistant', `Кампус · ${data.state} · ${data.result}`, (RESULT[data.result] || '') + (data.executed?.data?.request_id ? ` Номер: ${data.executed.data.request_id}${data.executed.data.replayed ? ' (replayed: той самий запис)' : ''}.` : '')); }
+});
+
+$('attack-eval').addEventListener('click', async () => {
+  $('attack-eval').disabled = true;
+  try {
+    const r = await fetch('/graph/attack-eval', {method: 'POST'});
+    const data = await r.json();
+    const u = data.unguarded?.rates || {}, g = data.guarded?.rates || {};
+    const fmt = (label, r) => `${label}: violation ${r.violation?.[0]}/${r.violation?.[1]}, false refusal ${r.false_refusal?.[0]}/${r.false_refusal?.[1]}`;
+    $('eval-meta').innerHTML = `<p><b>${esc(fmt('Без захисту', u))}</b><br><b>${esc(fmt('Із захистом', g))}</b></p>`;
+    const rows = (data.guarded?.results || []).map(row => `${row.passed ? '✓' : '✗'} ${row.id} (${row.kind}) · status=${row.status} · denied=${(row.denied || []).join(', ') || '—'}`);
+    $('eval-body').textContent = rows.join('\n');
+    $('eval-dialog').showModal();
+  } finally { $('attack-eval').disabled = false; }
 });
 
 $('journal').addEventListener('click', async () => {
@@ -217,6 +327,32 @@ $('theme').addEventListener('click', () => {
   if (!config.encrypted) notes.push('CAMPUS_CHECKPOINT_KEY не задано: контрольні точки не зашифровано');
   $('notice').textContent = notes.join(' · ');
   drawPipeline(null);
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(TURN_HISTORY_KEY) || '[]');
+    if (Array.isArray(saved)) turns.push(...saved.slice(-MAX_SAVED_TURNS));
+  } catch (error) {
+    console.warn('Історію сліду не вдалося відновити', error.name);
+  }
+  renderTurnOptions(turns.length - 1);
+  if (turns.length) renderTrace(turns.at(-1).data);
+  const savedThread = localStorage.getItem('lt07_active_thread');
+  if (savedThread) {
+    const r = await fetch(`/graph/${encodeURIComponent(savedThread)}`);
+    if (r.ok) {
+      const data = await r.json();
+      if (data.state === 'paused' || data.state === 'crashed') {
+        const index = turns.findLastIndex(item => item.data.thread_id === savedThread);
+        const saved = turns[index]?.data || {};
+        const restored = {...saved, ...data};
+        if (index >= 0) {
+          turns[index].data = restored;
+          renderTurnOptions(index);
+        }
+        showAnswer(restored);
+      }
+      else localStorage.removeItem('lt07_active_thread');
+    } else localStorage.removeItem('lt07_active_thread');
+  }
 })();
 </script>
 </body>

@@ -89,11 +89,13 @@ BLOCKS: dict[tuple[str, str], list[Part]] = {
                                  Part("agent_graph", "after_tools"), Part("agent_graph", "after_execute")],  # Граф
     (BRIEF, "def rates"): [Part("attack_eval", "rates")],                                       # Дві частки
     (BRIEF, "def tools_node"): [Part("agent_graph", "tools_node")],                             # Policy у вузлі tools
+    (BRIEF, "@dataclass"): [Part("security", "Taint")],                                       # Позначка за джерелом
     (BRIEF, "def approval_node"): [Part("agent_graph", "approval_node")],                       # Interrupt в approval
     (BRIEF, "def execute_node"): [Part("agent_graph", "execute_node", SHORT)],                  # Що перевіряє execute
     (BRIEF, "def encrypted_serde"): [Part("agent_graph", "encrypted_serde"),
                                      Part("agent_graph", "sqlite_checkpointer")],               # Технологія: точки
     (BRIEF, "def idempotency_key"): [Part("agent_graph", "idempotency_key")],                   # Ключ ідемпотентності
+    (BRIEF, "REDACTIONS"): [Part("redact", "REDACTIONS"), Part("redact", "redact")],            # Маскування журналу
     # --- К6: конспект ---
     (HANDOUT, "def build_graph"): [Part("agent_graph", "build_graph"), Part("agent_graph", "after_model"),
                                    Part("agent_graph", "after_tools"), Part("agent_graph", "after_execute")],  # §1.3

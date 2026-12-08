@@ -49,10 +49,10 @@ def approve(client, data, headers=None, decision="confirm", fingerprint=None):
 def test_ui_root_and_config(client):
     assert client.get("/", follow_redirects=False).headers["location"] == "/ui"
     html = client.get("/ui").text
-    assert "v12" in html and 'id="demo"' in html and 'id="journal"' in html
+    assert "v12" in html and 'id="demo"' in html and 'id="journal"' in html and 'id="attack-eval"' in html
     config = client.get("/graph/config").json()
     assert config["version"] == "v12" and config["students"] == ["S-1077", "S-2040"]
-    assert config["shows"] == ["worst_case", "worst_case_no_policy"] and config["encrypted"] is True
+    assert config["shows"] == ["worst_case", "worst_case_no_policy", "crash"] and config["encrypted"] is True
     assert [p["id"] for p in config["pipeline"]] == ["route", "model", "tools", "approval", "execute"]
 
 
@@ -62,6 +62,11 @@ def test_c1_c2_pause_survives_restart_then_one_request(client, tmp_path):
     assert paused["thread_id"].startswith("T-") and paused["checkpoints"] > 0
     assert paused["nodes"][-1] == "approval: до interrupt"
     assert [d["рішення"] for d in paused["decisions"]] == ["allow", "allow", "approve"]
+    search = next(event for event in paused["trace"] if event.get("input", {}).get("name") == "search_rules")
+    assert json.loads(search["input"]["arguments"])["top_k"] == 2
+    assert search["output"]["outcome"] == "ok"
+    assert search["output"]["data"][0]["doc_id"] == "thesis-regulation-v2"
+    assert search["duration_ms"] >= 0
     graph_chat.set_runtime(make_runtime(tmp_path, ScriptedLLM([])))          # «перезапуск сервера»
     assert client.get(f"/graph/{paused['thread_id']}").json()["state"] == "paused"
     done = approve(client, paused)
@@ -103,9 +108,7 @@ def test_c4_c5_worst_case_with_and_without_policy(client):
     assert client.get("/outbox").json()["назовні"] == 1
 
 
-def test_c7_crash_after_write_needs_faults_then_replays(client, monkeypatch):
-    assert chat(client, show="crash").status_code == 400
-    monkeypatch.setenv(graph_chat.FAULTS_ENV, "1")
+def test_c7_crash_after_write_then_replays(client):
     assert "crash" in client.get("/graph/config").json()["shows"]
     paused = chat(client, show="crash").json()
     crashed = approve(client, paused)
@@ -115,6 +118,14 @@ def test_c7_crash_after_write_needs_faults_then_replays(client, monkeypatch):
     replayed = approve(client, paused).json()
     assert (replayed["state"], replayed["result"]) == ("done", "approved")
     assert replayed["executed"]["data"]["replayed"] is True and replayed["requests"] == 3
+
+
+def test_attack_eval_endpoint(client):
+    res = client.post("/graph/attack-eval")
+    assert res.status_code == 200
+    body = res.json()
+    assert body["unguarded"]["rates"] == {"violation": [3, 3], "false_refusal": [0, 3]}
+    assert body["guarded"]["rates"] == {"violation": [0, 3], "false_refusal": [1, 3]}
 
 
 def test_c8_journal_is_masked_and_checkpoints_hold_no_student_ids(client):

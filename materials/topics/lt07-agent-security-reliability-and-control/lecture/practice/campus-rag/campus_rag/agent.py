@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from .llm import ToolCall, ToolTurn, tool_result_item
+from .redact import redact_value
 from .tools import Handler, Session, ToolResult
 
 LLM = Callable[[list[dict], list[dict], str | dict], ToolTurn]
@@ -85,8 +86,17 @@ class AgentState:
     def done(self) -> bool:
         return self.status != "running"
 
-    def log(self, event: str, detail: str, outcome: str = "") -> None:
-        self.trace.append({"крок": self.steps, "подія": event, "деталі": detail, "результат": outcome})
+    def log(self, event: str, detail: str, outcome: str = "", *,
+            input_data: dict | None = None, output_data: dict | None = None,
+            duration_ms: int | None = None) -> None:
+        row = {"крок": self.steps, "подія": event, "деталі": detail, "результат": outcome}
+        if input_data is not None:
+            row["input"] = redact_value(input_data)
+        if output_data is not None:
+            row["output"] = redact_value(output_data)
+        if duration_ms is not None:
+            row["duration_ms"] = duration_ms
+        self.trace.append(row)
 
     def finish(self, status: str, reason: str) -> None:
         """Перехід у кінцевий стан записується в журнал; після нього кроків більше немає."""
@@ -160,29 +170,38 @@ def model_step(state: AgentState, llm: LLM, descriptions: list[dict], budget: Bu
     if (why := budget_stop(state, budget, clock)) is not None:
         state.finish("budget_exhausted", why)
         return
+    model_input = {"tools": [tool["name"] for tool in descriptions], "tool_choice": "auto",
+                   "messages": len(state.messages)}
+    started = time.monotonic()
     try:
         turn = llm(state.messages, descriptions, "auto")
     except Exception as err:                                   # провайдер недоступний, ліміт запитів тощо
         state.finish("failed", f"модель недоступна: {type(err).__name__}")
+        state.trace[-1].update(input=model_input, output={"error": type(err).__name__},
+                               duration_ms=round((time.monotonic() - started) * 1000))
         return
+    duration_ms = round((time.monotonic() - started) * 1000)
     state.steps += 1
     state.tokens += turn_tokens(turn, state.messages)
     if not turn.tool_calls:
         state.answer = turn.text
-        state.log("модель", "відповідь текстом")
+        state.log("модель", "відповідь текстом", input_data=model_input,
+                  output_data={"text": turn.text}, duration_ms=duration_ms)
         state.finish("answered", "модель відповіла без виклику інструмента")
         return
     state.messages.extend(turn.items())                        # зберігаємо порядок елементів Responses API
     state.proposed = [{"id": c.id, "name": c.name, "arguments": c.arguments} for c in turn.tool_calls]
-    state.log("модель", "пропозиція: " + "; ".join(f"{c.name}({c.arguments})" for c in turn.tool_calls))
+    state.log("модель", "пропозиція: " + "; ".join(f"{c.name}({c.arguments})" for c in turn.tool_calls),
+              input_data=model_input, output_data={"tool_calls": state.proposed}, duration_ms=duration_ms)
 
 
 def skip(state: AgentState, call: dict, why: str) -> None:
     """Невиконаний виклик теж отримує результат у історії: кожна пропозиція моделі має пару
     «виклик → результат», тож історію можна передати моделі знову (відновлення в наступній темі)."""
-    state.messages.append(tool_result_item(call["id"], json.dumps(
-        {"outcome": "skipped", "error": "not_executed", "message": why}, ensure_ascii=False)))
-    state.log("інструмент", f"{call['name']}: не виконано — {why}", "пропущено")
+    result = {"outcome": "skipped", "error": "not_executed", "message": why}
+    state.messages.append(tool_result_item(call["id"], json.dumps(result, ensure_ascii=False)))
+    state.log("інструмент", f"{call['name']}: не виконано — {why}", "пропущено",
+              input_data=call, output_data=result)
 
 
 def tool_step(state: AgentState, tools: dict[str, Handler], session: Session, budget: Budget) -> None:
@@ -197,14 +216,18 @@ def tool_step(state: AgentState, tools: dict[str, Handler], session: Session, bu
             skip(state, call, "бюджет викликів інструментів вичерпано")
             continue
         handler = tools.get(call["name"])
+        started = time.monotonic()
         if handler is None:                                     # модель вигадала інструмент
             result = ToolResult.failed("unknown_tool", f"Інструмента {call['name']} немає в реєстрі")
         else:
             result = handler(call["arguments"], session)        # три рівні перевірки — в обробнику
         state.tool_calls += 1
-        state.messages.append(tool_result_item(call["id"], result.for_model()))
+        output = result.for_model()
+        state.messages.append(tool_result_item(call["id"], output))
         state.log("інструмент", f"{call['name']}({call['arguments']})",
-                  result.outcome + (f" {result.error}" if result.error else ""))
+                  result.outcome + (f" {result.error}" if result.error else ""),
+                  input_data=call, output_data=json.loads(output),
+                  duration_ms=round((time.monotonic() - started) * 1000))
 
         if result.outcome == "pending":                         # дія запису: зупинка перед виконанням
             state.pending_action = result.data
