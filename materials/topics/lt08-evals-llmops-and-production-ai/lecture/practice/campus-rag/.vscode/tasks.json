@@ -1,0 +1,192 @@
+// Задачі VS Code для лекційного застосунку «Кампус»: Terminal → Run Task.
+// Python — спільне середовище курсу: .venv у корені репозиторію (uv sync у корені).
+// Відкрийте в VS Code саме папку campus-rag. Сервіс і діагностика питають провайдера: openai або openrouter.
+{
+  "version": "2.0.0",
+  "inputs": [
+    {
+      "id": "provider",
+      "type": "pickString",
+      "description": "Провайдер моделі генерації",
+      "options": [
+        "openai",
+        "openrouter"
+      ],
+      "default": "openai"
+    }
+  ],
+  "tasks": [
+    {
+      "label": "Сервіс Кампус (порт 8801)",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\..\\..\\..\\..\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "uvicorn",
+        "campus_rag.api:app",
+        "--port",
+        "8801"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8",
+          "LLM_PROVIDER": "${input:provider}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [
+        {
+          "owner": "uvicorn",
+          "pattern": {
+            "regexp": "^__never__$"
+          },
+          "background": {
+            "activeBegins": true,
+            "beginsPattern": "Started server process|Waiting for application startup",
+            "endsPattern": "Application startup complete"
+          }
+        }
+      ],
+      "detail": "сервіс /ask і запити лекційної практики; зупинка — Ctrl+C у терміналі задачі",
+      "isBackground": true
+    },
+    {
+      "label": "Діагностика check --live",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\..\\..\\..\\..\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "campus_rag.check",
+        "--live"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8",
+          "LLM_PROVIDER": "${input:provider}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "маршрут моделі й один запит"
+    },
+    {
+      "label": "Тести (офлайн)",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\..\\..\\..\\..\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "усі правила на заглушках, без мережі"
+    },
+    {
+      "label": "Тема 6 · П1 записані сценарії",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\..\\..\\..\\..\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "campus_rag.practice",
+        "p6.1"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "workflow і агент, цикл агента, цикл без меж; без мережі"
+    },
+    {
+      "label": "Тема 6 · П2 записані сценарії",
+      "type": "process",
+      "command": "${workspaceFolder}\\..\\..\\..\\..\\..\\..\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "campus_rag.practice",
+        "p6.2"
+      ],
+      "osx": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "linux": {
+        "command": "${workspaceFolder}/../../../../../../.venv/bin/python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "showReuseMessage": false
+      },
+      "problemMatcher": [],
+      "detail": "стан, ліміти, повтори, помилки, зупинка перед записом, MCP; без мережі"
+    }
+  ]
+}

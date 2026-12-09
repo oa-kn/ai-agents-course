@@ -1,0 +1,15 @@
+{
+  "version": "campus-7.0",
+  "description": "Затверджена конфігурація теми 7 — базовий варіант, активна на початку.",
+  "prompt_base": "security.SECURE_SYSTEM",
+  "prompt_addendum": "",
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "index_version": "naoua-2026-11",
+  "validity_filter": true,
+  "policy": "policy-7.0",
+  "budget": "CHAT_BUDGET: 4 кроки, 5 викликів інструментів, 20 000 token, 45 с",
+  "state_schema": 7,
+  "thresholds": {"min_pass_rate": 0.85, "max_latency_ratio": 1.2, "max_cost_ratio": 1.3},
+  "online": {"window": 5, "max_failures": 3}
+}

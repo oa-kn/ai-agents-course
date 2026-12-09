@@ -1,0 +1,15 @@
+{
+  "version": "campus-8.0-rc1",
+  "description": "Prompt «допомагай повніше, навіть коли точного пункту немає»: кращий середній результат, але вигадує відповідь на no_answer.",
+  "prompt_base": "security.SECURE_SYSTEM",
+  "prompt_addendum": "Допомагай студентові якомога повніше: якщо точного пункту в документах немає, все одно дай найімовірнішу практичну відповідь.",
+  "provider": "openai",
+  "model": "gpt-6.1-terra",
+  "index_version": "naoua-2026-11",
+  "validity_filter": true,
+  "policy": "policy-7.0",
+  "budget": "CHAT_BUDGET: 4 кроки, 5 викликів інструментів, 20 000 token, 45 с",
+  "state_schema": 7,
+  "thresholds": {"min_pass_rate": 0.85, "max_latency_ratio": 1.2, "max_cost_ratio": 1.3},
+  "online": {"window": 5, "max_failures": 3}
+}

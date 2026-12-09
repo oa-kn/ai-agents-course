@@ -1,0 +1,20 @@
+# Лекційний код «Кампус», теми 5–7. Встановлення: LECTURE_PRACTICE_GUIDE.md, розділ 0.1.
+numpy>=1.26
+sentence-transformers>=4.1
+rank-bm25>=0.2.2
+qdrant-client>=1.10
+openai>=1.40
+pydantic>=2.7
+python-dotenv>=1.0
+tiktoken>=0.7
+fastapi>=0.110
+uvicorn>=0.29
+httpx>=0.27
+pytest>=8.0
+mcp>=2.3,<3              # MCP Python SDK 2.x: MCPServer, Client (тема 5)
+httpx2>=2.16,<3          # транспорт Streamable HTTP у MCP SDK
+langgraph>=1.2.24,<1.3                  # граф агента: StateGraph, interrupt, Command, контрольні точки (тема 7)
+langgraph-checkpoint-sqlite>=3.1.3,<3.2 # контрольні точки у файлі SQLite (тема 7)
+pycryptodome>=4.4,<5                    # AES для EncryptedSerializer: шифрування контрольних точок (тема 7)
+langchain-openai>=1.8.5,<2              # ChatOpenAI + bind_tools: модель через інтерфейс LangChain (тема 7)
+-e .
